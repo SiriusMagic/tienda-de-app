@@ -36,7 +36,6 @@
     <string name="fail_unknown">unknown error</string>
     <string name="settings">Settings</string>
     <string name="back">Back</string>
-    <string name="theme">Theme</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_black">Black</string>
@@ -47,7 +46,6 @@
     <string name="show_new_hint">Also shows the family apps you do not have yet.</string>
     <string name="check_on_open">Check on open</string>
     <string name="check_on_open_hint">Downloads the catalog every time you open Store. Off, it uses the last one until you tap Reload.</string>
-    <string name="about">About</string>
     <string name="about_version">Store %1$s</string>
     <string name="about_signature">Signature (SHA‑256). Store only installs apps with this same signature:</string>
     <string name="about_privacy">No ads or analytics. Store sends nothing: it only downloads the catalog and the apps from raw.githubusercontent.com.</string>
@@ -64,4 +62,5 @@
     <string name="cancel">Cancel</string>
     <string name="verified">Verified</string>
     <string name="downloading_of">%1$d%% of %2$s</string>
+    <string name="accent_green">Green</string>
 </resources>

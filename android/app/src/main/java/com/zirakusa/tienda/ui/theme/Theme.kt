@@ -11,6 +11,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.zirakusa.tienda.BuildConfig
+import com.zirakusa.tienda.R
+import com.zirakusa.familia.ColorMath
+import com.zirakusa.familia.Familia
+import com.zirakusa.familia.FamiliaApp
+import com.zirakusa.familia.FamiliaColors
+import com.zirakusa.familia.FamiliaHost
 
 /** The app's colours for one mode. [accentText] is the accent for text and thin lines (darker on light screens). */
 data class Palette(val background: Color, val card: Color, val chip: Color, val text: Color, val muted: Color,
@@ -30,9 +39,11 @@ object StoreColors {
     val Chip get() = palette.chip
     val Text get() = palette.text
     val Muted get() = palette.muted
-    val AccentText get() = palette.accentText
-    val Accent = Color(0xFF3DDC97)
-    val OnAccent = Color(0xFF06170F)
+    /** Tienda's green, unless «Mío» is chosen in Temas y personalización (family module, from Stone). */
+    val AccentText get() = Familia.customAccent?.let { if (palette.light) ColorMath.deep(it) else it } ?: palette.accentText
+    val Accent get() = Familia.accent(Green)
+    val OnAccent get() = Familia.onAccent(Green, Color(0xFF06170F))
+    val Green = Color(0xFF3DDC97)
     /** Errors: the bright red at night, a darker one on light screens (easier to read). */
     val Danger get() = if (palette.light) Color(0xFFC62828) else Color(0xFFFF6B6B)
     val Warning = Color(0xFFF5C518)
@@ -45,6 +56,7 @@ object StoreColors {
 }
 
 @Composable fun StoreTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+    Familia.loadOnce(LocalContext.current)
     StoreColors.use(dark)
     val c = StoreColors
     val scheme = if (!c.isLight) darkColorScheme(primary = c.Accent, onPrimary = c.OnAccent, background = c.Background,
@@ -52,5 +64,14 @@ object StoreColors {
         error = c.Danger)
     else lightColorScheme(primary = c.Accent, onPrimary = c.OnAccent, background = c.Background, surface = c.Card,
         surfaceContainer = c.Card, onBackground = c.Text, onSurface = c.Text, onSurfaceVariant = c.Muted, error = c.Danger)
-    MaterialTheme(scheme) { CompositionLocalProvider(LocalContentColor provides c.Text, content = content) }
+    MaterialTheme(scheme) { CompositionLocalProvider(LocalContentColor provides c.Text) { FamiliaHost(familiaApp(), familiaColors(), content) } }
+}
+
+/** Tienda for the family's shared settings (module `familia`, from Stone): it has no Modo MCP. */
+@Composable private fun familiaApp() = FamiliaApp(stringResource(R.string.app_name), BuildConfig.VERSION_NAME, "SiriusMagic/tienda-de-app",
+    stringResource(R.string.about_privacy), mcp = false)
+
+/** Tienda's colours, so the shared pages look like the rest of it. */
+@Composable private fun familiaColors() = StoreColors.let { c ->
+    FamiliaColors(c.Background, c.Card, c.Chip, c.Text, c.Muted, c.Accent, c.OnAccent, c.AccentText, c.Danger, c.isLight)
 }

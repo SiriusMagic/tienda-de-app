@@ -37,7 +37,6 @@
     <string name="fail_unknown">error desconocido</string>
     <string name="settings">Ajustes</string>
     <string name="back">Atrás</string>
-    <string name="theme">Tema</string>
     <string name="theme_system">Sistema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_black">Negro</string>
@@ -48,7 +47,6 @@
     <string name="show_new_hint">Muestra también las apps de la familia que aún no tienes.</string>
     <string name="check_on_open">Buscar novedades al abrir</string>
     <string name="check_on_open_hint">Descarga el catálogo cada vez que abres Store. Si lo apagas, usa el último hasta que toques Recargar.</string>
-    <string name="about">Acerca de</string>
     <string name="about_version">Store %1$s</string>
     <string name="about_signature">Firma (SHA‑256). Store solo instala apps con esta misma firma:</string>
     <string name="about_privacy">Sin anuncios ni estadísticas. Store no envía nada: solo descarga el catálogo y las apps de raw.githubusercontent.com.</string>
@@ -65,4 +63,5 @@
     <string name="cancel">Cancelar</string>
     <string name="verified">Verificada</string>
     <string name="downloading_of">%1$d %% de %2$s</string>
+    <string name="accent_green">Verde</string>
 </resources>

@@ -5,3 +5,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "Tienda"
 include(":app")
+include(":familia")
