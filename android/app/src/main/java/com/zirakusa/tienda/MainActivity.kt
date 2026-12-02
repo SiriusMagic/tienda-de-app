@@ -19,9 +19,14 @@ import com.zirakusa.tienda.ui.screens.AppsScreen
 import com.zirakusa.tienda.ui.screens.IconCard
 import com.zirakusa.tienda.ui.screens.SettingsScreen
 import com.zirakusa.tienda.ui.theme.StoreTheme
+import android.content.Context
+import com.zirakusa.familia.Languages
 
 /** Creates the state with the real engine and its settings, and paints «Apps» or «Ajustes». Coming back (Settings, an install) reads everything again. */
 class MainActivity : ComponentActivity() {
+    /** Ajustes › Idioma (family module, as in Stone). */
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Languages.wrap(newBase))
+
     private lateinit var state: StoreState
 
     override fun onCreate(savedInstanceState: Bundle?) {

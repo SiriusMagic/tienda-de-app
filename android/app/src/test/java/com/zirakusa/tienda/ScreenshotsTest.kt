@@ -3,6 +3,7 @@ package com.zirakusa.tienda
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performClick
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.matcher.ViewMatchers.isRoot
@@ -43,10 +44,16 @@ class ScreenshotsTest {
         compose.onNodeWithContentDescription("Ajustes").performClick()
         compose.onNodeWithText("Solo con Wi‑Fi").assertExists()
         compose.onNodeWithText("Store 0.1.0").assertExists()
-        compose.onNodeWithText("Osa Mayor").assertExists()
         shot("settings")
         compose.onNodeWithText("Mostrar no instaladas").performClick()
         assertEquals(false, state.showNotInstalled)
+        // The family's settings from Stone (module familia); Tienda has no Modo MCP.
+        listOf("Pantalla inmersiva", "Idioma", "Opiniones y sugerencias", "Sobre Store").forEach { compose.onNodeWithText(it).performScrollTo().assertExists() }
+        compose.onNodeWithText("Modo MCP").assertDoesNotExist()
+        compose.onNodeWithText("Temas y personalización").performScrollTo().performClick()
+        compose.onNodeWithText("Osa Mayor").performScrollTo().assertExists()
+        shot("settings-look")
+        compose.onNodeWithContentDescription("Atrás").performScrollTo().performClick()
         compose.onNodeWithContentDescription("Atrás").performClick()
         compose.onNodeWithText("Instalar").assertDoesNotExist()
         shot("apps-installed-only")
