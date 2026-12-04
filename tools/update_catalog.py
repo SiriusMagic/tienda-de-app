@@ -9,6 +9,9 @@ Para cada app busca el APK que existe en su carpeta (`android/<Prefijo>-<versió
 versionName del propio APK con `aapt2 dump badging` (si no hay aapt2, del `build.gradle.kts` confirmado en git) y toma
 las novedades de la sección de esa versión en su CHANGELOG.md. También el tamaño del APK, su categoría y su icono de
 fábrica, que dibuja en `icons/<id>.png` (tools/icons.py). Nunca escribe en los otros repos.
+
+Una app en pausa (su carpeta no está en este entorno, como Inicio) conserva su entrada del catalog.json anterior y su
+icono: Tienda la sigue ofreciendo en su última versión publicada. Una app sin carpeta y sin entrada previa es un error.
 """
 import json
 import os
@@ -139,8 +142,19 @@ def main():
     check = "--check" in sys.argv
     tool = aapt2()
     apps = []
+    previous = {}
+    catalog_path = os.path.join(ROOT, "catalog.json")
+    if os.path.exists(catalog_path):
+        previous = {a["id"]: a for a in json.load(open(catalog_path, encoding="utf-8")).get("apps", [])}
     for app_id, name, local, repo, apk_dir, pattern, package, color in APPS:
         folder = os.path.join(HOME, local)
+        if not os.path.isdir(folder):
+            old = previous.get(app_id)
+            if old is None or old.get("package") != package:
+                raise SystemExit(f"{local}: no está en este entorno y no hay una entrada anterior de «{name}» en catalog.json")
+            print(f"{name}: en pausa (sin carpeta {local}); se mantiene {old['versionName']} del catálogo anterior")
+            apps.append(old)
+            continue
         version, file_name = find_apk(folder, apk_dir, pattern)
         apk_path = os.path.join(folder, apk_dir, file_name)
         pkg, code, vname = badging(tool, apk_path) if tool else from_gradle(folder, apk_dir)
