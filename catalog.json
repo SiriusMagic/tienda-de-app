@@ -260,6 +260,19 @@
       "size": 1957628,
       "category": "Tienda",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/tienda.png"
+    },
+    {
+      "id": "arka-prueba",
+      "name": "ARKA Prueba",
+      "package": "com.zirakusa.arka.benchmark",
+      "versionCode": 2,
+      "versionName": "1.0.1",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/arka-prueba-mcp/main/android/ArkaPrueba-1.0.1.apk",
+      "notes": "Corregido: pantalla en blanco en algunos dispositivos (tema y colores explícitos).",
+      "color": "#1565C0",
+      "size": 1499415,
+      "category": "Herramientas",
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/arka-prueba.png"
     }
   ]
 }
