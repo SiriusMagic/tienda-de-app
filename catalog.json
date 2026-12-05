@@ -265,12 +265,12 @@
       "id": "arka-prueba",
       "name": "ARKA Prueba",
       "package": "com.zirakusa.arka.benchmark",
-      "versionCode": 4,
-      "versionName": "1.0.3",
-      "apk": "https://raw.githubusercontent.com/SiriusMagic/arka-prueba-mcp/main/android/ArkaPrueba-1.0.3.apk",
-      "notes": "Corregido: pantalla en blanco definitivo — sin coroutines en Activity; usa Thread + Handler puro.",
+      "versionCode": 5,
+      "versionName": "1.0.4",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/arka-prueba-mcp/main/android/ArkaPrueba-1.0.4.apk",
+      "notes": "Migrado a Jetpack Compose + ComponentActivity (igual que Arka): elimina el bug de pantalla en blanco definitivamente.",
       "color": "#1565C0",
-      "size": 1499423,
+      "size": 11519552,
       "category": "Herramientas",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/arka-prueba.png"
     }
