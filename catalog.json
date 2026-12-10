@@ -260,19 +260,6 @@
       "size": 1957628,
       "category": "Tienda",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/tienda.png"
-    },
-    {
-      "id": "arka-prueba",
-      "name": "ARKA Prueba",
-      "package": "com.zirakusa.arka.benchmark",
-      "versionCode": 7,
-      "versionName": "1.0.6",
-      "apk": "https://raw.githubusercontent.com/SiriusMagic/arka-prueba-mcp/main/android/ArkaPrueba-1.0.6.apk",
-      "notes": "UI de 5 modos: Rápido, Escalabilidad (~15 min), Ráfagas, Resistencia (60 min), Memoria (~3 min).",
-      "color": "#1565C0",
-      "size": 11552320,
-      "category": "Herramientas",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/arka-prueba.png"
     }
   ]
 }

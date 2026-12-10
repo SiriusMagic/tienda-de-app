@@ -50,8 +50,6 @@ APPS = [
     ("inicio", "Inicio", "laucher-mcp", "Laucher-mcp", "android", "Inicio-{v}.apk", "com.zirakusa.launcher", "#F06292"),
     # Tienda: este repo, en GitHub `tienda-de-app` (antes Contactos-mcp; la app prueba los dos nombres).
     ("tienda", "Store", os.path.basename(ROOT), "tienda-de-app", "android", "Tienda-{v}.apk", "com.zirakusa.tienda", "#3DDC97"),
-    # ARKA Prueba: benchmark del motor de despacho, herramienta de desarrollo.
-    ("arka-prueba", "ARKA Prueba", "arka-prueba-mcp", "arka-prueba-mcp", "android", "ArkaPrueba-{v}.apk", "com.zirakusa.arka.benchmark", "#1565C0"),
 ]
 
 
@@ -62,7 +60,6 @@ CATEGORIES = {
     "qr": "Herramientas", "redes": "Herramientas", "brujula": "Herramientas", "nivel": "Herramientas",
     "calculadora": "Herramientas", "filem": "Archivos", "luma": "Fotografía", "grabadora": "Audio", "inicio": "Personalización",
     "tienda": "Tienda",
-    "arka-prueba": "Herramientas",
 }
 ICONS = os.path.join(ROOT, "icons")
 STORE_REPO = "tienda-de-app"
