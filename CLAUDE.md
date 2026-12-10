@@ -20,5 +20,5 @@
 - «Desinstalar» solo abre el diálogo de Android tras un toque (la persona confirma ahí); nunca para Store misma.
 - Privacidad: sin anuncios ni estadísticas; solo guarda el último catálogo (fuera de copias). No envía nada.
 - Prohibido: `eval`, motores de scripts, `QUERY_ALL_PACKAGES`, SQL concatenado.
-- Firma: la de depuración del entorno, igual que el resto de la familia y Gateway Hub.
+- Firma: la de depuración del entorno, igual que el resto de la familia.
 - Toda función nueva de la familia llega con su herramienta MCP y su intención en Arka, o con su motivo en `laucher-mcp/MCP-MAPA.md` (`FAMILIA.md` §13). Tienda no tiene Modo MCP a propósito.
