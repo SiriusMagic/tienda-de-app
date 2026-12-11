@@ -120,14 +120,17 @@ class ScreenshotsTest {
         shot("apps-light")
     }
 
-    /** An app's page like Google Play's: screenshots in a row, «Acerca de esta app», «Información de la app»; a tap opens the viewer. */
+    /** An app's page like Google Play's: screenshots in a row (a tap opens the viewer), then «Acerca de esta app →» opens the full about page. */
     @Test fun appPage() {
         val shots = listOf(0xFF1E3A5F, 0xFF3DDC97, 0xFFFF9A1F).mapIndexed { i, c ->
             "https://raw.githubusercontent.com/SiriusMagic/Reloj/main/fastlane/metadata/android/en-US/images/phoneScreenshots/$i.png" to c.toInt()
         }
         val reloj = sampleCatalog.apps[1].copy(screenshots = shots.map { it.first }, summary = "La hora, alarmas y cronómetro",
             description = "Reloj de la familia: alarmas, temporizador y cronómetro, sin anuncios ni rastreo. ".repeat(4),
-            minSdk = 26, updated = "2026-12-06", license = "Apache-2.0")
+            minSdk = 26, updated = "2026-12-06", license = "Apache-2.0", tags = listOf("Alarmas", "Sin anuncios"), offeredBy = "SiriusMagic",
+            released = "2026-11-01", abis = listOf("arm64-v8a", "armeabi-v7a"),
+            permissions = listOf("android.permission.POST_NOTIFICATIONS", "android.permission.WAKE_LOCK", "android.permission.RECEIVE_BOOT_COMPLETED"),
+            safety = com.zirakusa.tienda.data.DataSafety(emptyList(), emptyList(), null))
         val engine = object : Engine by FakeEngine(com.zirakusa.tienda.data.Catalog(listOf(sampleCatalog.apps[0], reloj) + sampleCatalog.apps.drop(2))) {
             override suspend fun screenshot(url: String) = android.graphics.Bitmap.createBitmap(540, 1170, android.graphics.Bitmap.Config.ARGB_8888)
                 .apply { eraseColor(shots.first { it.first == url }.second) }
@@ -136,9 +139,7 @@ class ScreenshotsTest {
         show(state)
         compose.onNodeWithText("Reloj").performClick()
         compose.onNodeWithText("Acerca de esta app").performScrollTo().assertExists()
-        compose.onNodeWithText("Ver más").performScrollTo().assertExists()
-        compose.onNodeWithText("Android 8.0 o superior").performScrollTo().assertExists()
-        compose.onNodeWithText("Apache-2.0").performScrollTo().assertExists()
+        compose.onNodeWithText("Sin anuncios").assertExists()
         compose.onNodeWithText("Novedades de 0.3.2").performScrollTo()
         shot("app-page")
         compose.onNodeWithContentDescription("Captura 2 de 3").performScrollTo().performClick()
@@ -148,5 +149,21 @@ class ScreenshotsTest {
         compose.onNode(androidx.compose.ui.test.isDialog()).captureRoboImage("build/screenshots/tienda-screenshot-viewer.png")
         compose.onNodeWithContentDescription("Cerrar").performClick()
         assertEquals(null, state.gallery)
+
+        // «Acerca de esta app →» opens the whole page: info, permissions behind «Ver más», compatibility, data safety.
+        compose.onNodeWithText("Acerca de esta app").performScrollTo().performClick()
+        assertEquals("com.zirakusa.reloj", state.aboutRow?.app?.packageName)
+        compose.onNodeWithText("La hora, alarmas y cronómetro").assertExists()
+        compose.onNodeWithText("Android 8.0 o superior").performScrollTo().assertExists()
+        compose.onNodeWithText("SiriusMagic").performScrollTo().assertExists()
+        compose.onNodeWithText("Apache-2.0").performScrollTo().assertExists()
+        shot("about")
+        compose.onNodeWithText("Ver más").performScrollTo().performClick()
+        compose.onNodeWithText("• Mostrar notificaciones").performScrollTo().assertExists()
+        compose.onNodeWithText("Funciona en tu dispositivo").performScrollTo().assertExists()
+        compose.onNodeWithText("No envía datos fuera del teléfono").performScrollTo().assertExists()
+        shot("about-safety")
+        compose.onNodeWithContentDescription("Atrás").performClick()
+        assertEquals(null, state.aboutRow)
     }
 }

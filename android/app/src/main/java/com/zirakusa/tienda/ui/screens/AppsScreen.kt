@@ -37,9 +37,10 @@ import com.zirakusa.tienda.ui.Page
 import com.zirakusa.tienda.ui.StoreState
 import com.zirakusa.tienda.ui.theme.StoreColors
 
-/** «Apps»: the header with «Actualizar todo», «Recargar» and Ajustes, the notices, and one row per app (pull down to reload). */
+/** «Apps» (or one app's «Acerca de esta app» page while it is open): the header with «Actualizar todo», «Recargar» and Ajustes, the notices, and one row per app (pull down to reload). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable fun AppsScreen(state: StoreState) {
+    state.aboutRow?.let { AboutScreen(state, it); return }
     Column(Modifier.fillMaxSize().background(StoreColors.Background).safeDrawingPadding()) {
         Header(state)
         if (!state.canInstall) AllowCard(state::allowInstalls)

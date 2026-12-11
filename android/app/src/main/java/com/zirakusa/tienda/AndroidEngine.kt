@@ -86,6 +86,8 @@ class AndroidEngine(
             if (file.exists()) android.graphics.BitmapFactory.decodeFile(file.path) else null
         }
 
+    override fun device() = com.zirakusa.tienda.data.Device(android.os.Build.VERSION.SDK_INT, android.os.Build.SUPPORTED_ABIS.toList())
+
     /** Screenshots are kept by URL (a new picture has a new name in the app's repo) and decoded at about the screen's width. */
     override suspend fun screenshot(url: String): android.graphics.Bitmap? = withContext(Dispatchers.IO) {
         if (!AllowedHost.allowed(url)) return@withContext null

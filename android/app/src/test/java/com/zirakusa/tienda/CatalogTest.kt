@@ -3,7 +3,9 @@ package com.zirakusa.tienda
 import com.zirakusa.tienda.data.AllowedHost
 import com.zirakusa.tienda.data.CatalogException
 import com.zirakusa.tienda.data.CatalogParser
+import com.zirakusa.tienda.data.DataSafety
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -89,6 +91,25 @@ class CatalogTest {
         val o = odd.apps.single()
         assertEquals(emptyList<String>(), o.screenshots); assertEquals(0, o.minSdk); assertEquals("", o.updated)
         assertEquals("", o.license); assertEquals(80, o.summary.length)
+    }
+
+    /** «Acerca de esta app»: tags, who offers it, release date, permissions, ABIs and data safety; odd values are dropped. */
+    @Test fun theAboutFieldsAreOptionalAndChecked() {
+        val plain = CatalogParser.parse("""{"apps":[$good]}""").apps.single()
+        assertEquals(emptyList<String>(), plain.tags); assertEquals("", plain.offeredBy); assertEquals("", plain.released)
+        assertEquals(emptyList<String>(), plain.permissions); assertEquals(emptyList<String>(), plain.abis); assertNull(plain.safety)
+        val rich = CatalogParser.parse("""{"apps":[${good.dropLast(1)},"tags":["Reloj","Alarmas","Reloj","","${"t".repeat(31)}",3,"a","b","c","d"],
+            "offeredBy":"SiriusMagic","released":"2026-11-01",
+            "permissions":["android.permission.INTERNET","android.permission.FOREGROUND_SERVICE_DATA_SYNC","<script>","com.x.y.Z"],
+            "abis":["arm64-v8a","mips","x86_64"],
+            "safety":{"shared":["Título de la canción, con iTunes"],"collected":[],"encrypted":true}}]}""").apps.single()
+        assertEquals(listOf("Reloj", "Alarmas", "a", "b", "c"), rich.tags)
+        assertEquals("SiriusMagic", rich.offeredBy); assertEquals("2026-11-01", rich.released)
+        assertEquals(listOf("android.permission.INTERNET", "android.permission.FOREGROUND_SERVICE_DATA_SYNC", "com.x.y.Z"), rich.permissions)
+        assertEquals(listOf("arm64-v8a", "x86_64"), rich.abis)
+        assertEquals(DataSafety(listOf("Título de la canción, con iTunes"), emptyList(), true), rich.safety)
+        val local = CatalogParser.parse("""{"apps":[${good.dropLast(1)},"released":"1/11/2026","safety":{"encrypted":"yes"}}]}""").apps.single()
+        assertEquals("", local.released); assertEquals(DataSafety(emptyList(), emptyList(), null), local.safety)
     }
 
     @Test fun repeatedIdOrPackageKeepsTheFirst() {

@@ -2,6 +2,7 @@ package com.zirakusa.tienda
 
 import com.zirakusa.tienda.data.Catalog
 import com.zirakusa.tienda.data.CatalogApp
+import com.zirakusa.tienda.data.Device
 import com.zirakusa.tienda.data.Installed
 import com.zirakusa.tienda.ui.Engine
 import com.zirakusa.tienda.ui.Failure
@@ -33,6 +34,7 @@ class FakeEngine(
     var failWith: Map<String, Failure> = emptyMap(),
     var offline: Boolean = false,
     var wifi: Boolean = true,
+    var phone: Device = Device(34, listOf("arm64-v8a", "armeabi-v7a", "armeabi")),
 ) : Engine {
     val log = mutableListOf<String>()
     override fun cachedCatalog(): Catalog? = null
@@ -53,4 +55,5 @@ class FakeEngine(
     override suspend fun icon(app: CatalogApp): android.graphics.Bitmap? = null
     override suspend fun screenshot(url: String): android.graphics.Bitmap? = null
     override fun uninstall(packageName: String) { log += "uninstall $packageName" }
+    override fun device() = phone
 }

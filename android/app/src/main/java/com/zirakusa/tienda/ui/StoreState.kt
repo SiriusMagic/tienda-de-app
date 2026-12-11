@@ -56,6 +56,8 @@ interface Engine {
     suspend fun icon(app: CatalogApp): android.graphics.Bitmap?
     /** One of an app's screenshots (a [CatalogApp.screenshots] URL), kept in the cache and scaled down; null = not loaded. */
     suspend fun screenshot(url: String): android.graphics.Bitmap?
+    /** This phone's Android version and CPU, for «Compatibilidad para este dispositivo». */
+    fun device(): com.zirakusa.tienda.data.Device
     /** Android's «¿Desinstalar?» for [packageName] (only ever after a tap; the person confirms in Android's dialog). */
     fun uninstall(packageName: String)
 }
@@ -83,6 +85,10 @@ class StoreState(private val engine: Engine, private val scope: CoroutineScope, 
     var expanded by mutableStateOf<String?>(null)
     /** The screenshot open full screen (an app's page, like Google Play's); null = none. */
     var gallery by mutableStateOf<Gallery?>(null); private set
+    /** The app whose «Acerca de esta app» page is open (its package); null = the list. */
+    var about by mutableStateOf<String?>(null); private set
+    val aboutRow: AppRow? get() = about?.let { pkg -> rows.firstOrNull { it.app.packageName == pkg } }
+    val device by lazy { engine.device() }
     var canInstall by mutableStateOf(true); private set
     private var catalog: Catalog? = null
     /** The «Instalar / Actualizar todo» running now (Cancelar stops it while it downloads). */
@@ -163,6 +169,10 @@ class StoreState(private val engine: Engine, private val scope: CoroutineScope, 
         if (index in row.app.screenshots.indices) gallery = Gallery(row.app.packageName, row.app.screenshots, index)
     }
     fun closeScreenshot() { gallery = null }
+
+    /** «Acerca de esta app →» opens the app's whole page; Atrás goes back to the list. */
+    fun openAbout(row: AppRow) { about = row.app.packageName }
+    fun closeAbout() { about = null; gallery = null }
 
     /** «Desinstalar» in a row's details (never Store itself, never while installing). */
     fun uninstall(row: AppRow) { if (!busy && row.installed != null && row.app.packageName != selfPackage) engine.uninstall(row.app.packageName) }

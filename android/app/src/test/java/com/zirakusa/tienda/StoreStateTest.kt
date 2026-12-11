@@ -175,4 +175,17 @@ class StoreStateTest {
         state.closeScreenshot(); assertNull(state.gallery)
         state.openScreenshot(state.rows.single { it.app.id == "clima" }, 0); assertNull(state.gallery)
     }
+
+    /** «Acerca de esta app» opens one app's page by package, survives a reload, and closing it closes the viewer too. */
+    @Test fun aboutOpensAndCloses() {
+        val engine = FakeEngine()
+        val state = StoreState(engine, scope, "com.zirakusa.tienda").apply { start() }
+        assertNull(state.aboutRow)
+        state.openAbout(state.rows.single { it.app.id == "reloj" })
+        assertEquals("com.zirakusa.reloj", state.aboutRow?.app?.packageName)
+        state.refresh()
+        assertEquals("com.zirakusa.reloj", state.aboutRow?.app?.packageName)
+        state.closeAbout(); assertNull(state.about); assertNull(state.aboutRow); assertNull(state.gallery)
+        assertEquals(34, state.device.sdk)
+    }
 }

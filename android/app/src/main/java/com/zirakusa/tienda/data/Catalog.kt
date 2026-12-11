@@ -9,7 +9,9 @@ import org.json.JSONObject
  * bytes (0 = unknown), [category] («Herramientas»…) and [icon], a PNG on [AllowedHost] (null = the initial).
  * The app page (like Google Play's): [screenshots] (pictures on [AllowedHost], the same ones F-Droid shows, from the app's
  * fastlane folder), [summary] and [description] («Acerca de esta app»), [minSdk] (0 = unknown), [updated] («YYYY-MM-DD»,
- * empty = unknown) and [license] (an SPDX id such as «Apache-2.0», empty = unknown).
+ * empty = unknown) and [license] (an SPDX id such as «Apache-2.0», empty = unknown). «Acerca de esta app» adds [tags]
+ * (chips), [offeredBy], [released] (first release, «YYYY-MM-DD»), [permissions] (the manifest's uses-permission names),
+ * [abis] (native code; empty = runs on any) and [safety] (what leaves the phone; null = the catalog doesn't say).
  */
 data class CatalogApp(
     val id: String,
@@ -29,7 +31,19 @@ data class CatalogApp(
     val minSdk: Int = 0,
     val updated: String = "",
     val license: String = "",
+    val tags: List<String> = emptyList(),
+    val offeredBy: String = "",
+    val released: String = "",
+    val permissions: List<String> = emptyList(),
+    val abis: List<String> = emptyList(),
+    val safety: DataSafety? = null,
 )
+
+/**
+ * «Seguridad de los datos», written by the developer in each app's repo: what the app [shared] (sends to others, in plain
+ * words), what it [collected] (keeps on a server), and whether what it sends travels [encrypted] (null = sends nothing).
+ */
+data class DataSafety(val shared: List<String>, val collected: List<String>, val encrypted: Boolean?)
 
 /** The apps that passed every check, and what was wrong with the ones left out (for the log of an agent, not the user). */
 data class Catalog(val apps: List<CatalogApp>, val skipped: List<String> = emptyList())
@@ -51,6 +65,8 @@ object CatalogParser {
     const val MAX_SCREENSHOTS = 8
     private val PICTURE = Regex("\\.(png|jpe?g|webp)$")
     private val DATE = Regex("^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$")
+    private val PERMISSION = Regex("^[A-Za-z][A-Za-z0-9_.]{0,119}$")
+    private val ABI = Regex("^(arm64-v8a|armeabi-v7a|armeabi|x86|x86_64|riscv64)$")
     private val LICENSE = Regex("^[A-Za-z0-9.+\\-]{1,40}$")
 
     fun parse(text: String): Catalog {
@@ -106,7 +122,18 @@ object CatalogParser {
         val minSdk = (o.opt("minSdk") as? Number)?.toInt()?.takeIf { it in 1..99 } ?: 0
         val updated = (o.opt("updated") as? String)?.trim()?.takeIf { DATE.matches(it) }.orEmpty()
         val license = (o.opt("license") as? String)?.trim()?.takeIf { LICENSE.matches(it) }.orEmpty()
+        fun words(key: String, max: Int, length: Int, from: JSONObject = o): List<String> =
+            from.optJSONArray(key)?.let { list -> (0 until list.length()).mapNotNull { (list.opt(it) as? String)?.trim() } }.orEmpty()
+                .filter { it.isNotEmpty() && it.length <= length }.distinct().take(max)
+        val tags = words("tags", 5, 30)
+        val offeredBy = (o.opt("offeredBy") as? String).orEmpty().trim().take(60)
+        val released = (o.opt("released") as? String)?.trim()?.takeIf { DATE.matches(it) }.orEmpty()
+        val permissions = words("permissions", 60, 120).filter { PERMISSION.matches(it) }
+        val abis = words("abis", 6, 12).filter { ABI.matches(it) }
+        val safety = o.optJSONObject("safety")?.let {
+            DataSafety(words("shared", 8, 120, it), words("collected", 8, 120, it), it.opt("encrypted") as? Boolean)
+        }
         return CatalogApp(id, name, pkg, code, versionName, apk, notes, color, size, category, icon,
-            shots, summary, description, minSdk, updated, license)
+            shots, summary, description, minSdk, updated, license, tags, offeredBy, released, permissions, abis, safety)
     }
 }

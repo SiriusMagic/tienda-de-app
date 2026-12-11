@@ -22,7 +22,7 @@ import sys
 import urllib.error
 import urllib.request
 
-import app_page  # tools/app_page.py: capturas, descripción, Android mínimo, fecha y licencia (de fastlane)
+import app_page  # tools/app_page.py: capturas, descripción, Android, fechas, licencia, permisos y seguridad de los datos
 import icons  # tools/icons.py: el icono de fábrica de cada app como PNG (pip install cairosvg)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

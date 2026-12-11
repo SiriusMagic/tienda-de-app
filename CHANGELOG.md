@@ -5,6 +5,13 @@
   **«Información de la app»**: versión, actualización, tamaño de descarga, Android requerido y licencia.
 - Las capturas y textos salen de la carpeta `fastlane` de cada app, la misma que usa F-Droid (`tools/app_page.py`).
   Cada parte que el catálogo no trae simplemente no se muestra, así que el catálogo actual sigue igual.
+- **«Acerca de esta app →»** abre una página completa, como en Google Play: el resumen en letra grande, la descripción
+  entera, etiquetas, **«Información de la app»** (versión, actualización, tamaño, SO requerido, ofrecido por, fecha de
+  lanzamiento, licencia y **permisos** en palabras con «Ver más»), **«Compatibilidad para este dispositivo»** (según el
+  Android y el procesador del teléfono) y **«Seguridad de los datos»** (qué envía a otros servicios, qué recopila y si
+  va cifrado). Se cierra con la flecha o con el gesto de atrás.
+- Permisos y procesadores salen del APK o del manifiesto; etiquetas, lanzamiento y seguridad de los datos, de
+  `tienda/ficha.json` en cada app (la escribe el desarrollador y Store lo dice). Sin reseñas ni valoraciones.
 
 # Tienda 0.4.1 (Store)
 
