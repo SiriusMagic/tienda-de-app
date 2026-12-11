@@ -14,6 +14,19 @@ object Formats {
         return "$text ${units[unit]}"
     }
 
+    /** «YYYY-MM-DD» as the phone writes a date («6 dic 2026», «Dec 6, 2026»); empty when it is not such a date. */
+    fun date(iso: String, locale: Locale = Locale.getDefault()): String {
+        val parsed = runCatching { java.time.LocalDate.parse(iso) }.getOrNull() ?: return ""
+        return java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(locale).format(parsed)
+    }
+
+    /** The Android version a minSdk needs («Android 8.0 o superior» is built on screen); empty when unknown. */
+    fun android(minSdk: Int): String = ANDROID[minSdk] ?: if (minSdk > 36) "API $minSdk" else ""
+
+    private val ANDROID = mapOf(21 to "5.0", 22 to "5.1", 23 to "6.0", 24 to "7.0", 25 to "7.1", 26 to "8.0", 27 to "8.1",
+        28 to "9", 29 to "10", 30 to "11", 31 to "12", 32 to "12L", 33 to "13", 34 to "14", 35 to "15", 36 to "16")
+        .mapValues { "Android ${it.value}" }
+
     /** 0..100 from a 0..1 progress (unknown or out of range → 0..100). */
     fun percent(progress: Float): Int = (progress * 100).toInt().coerceIn(0, 100)
 }

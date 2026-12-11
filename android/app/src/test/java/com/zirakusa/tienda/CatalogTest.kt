@@ -1,9 +1,12 @@
 package com.zirakusa.tienda
 
+import com.zirakusa.tienda.data.AgeRating
 import com.zirakusa.tienda.data.AllowedHost
 import com.zirakusa.tienda.data.CatalogException
 import com.zirakusa.tienda.data.CatalogParser
+import com.zirakusa.tienda.data.DataSafety
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -67,6 +70,49 @@ class CatalogTest {
         val c = CatalogParser.parse("""{"apps":[${(bad + other).joinToString(",")}]}""")
         assertEquals(listOf("notas"), c.apps.map { it.id })
         assertEquals(bad.size, c.skipped.size)
+    }
+
+    /** The app page: screenshots (only pictures on the allowed hosts, at most 8), about, minSdk, date and licence. */
+    @Test fun thePageFieldsAreOptionalAndChecked() {
+        val plain = CatalogParser.parse("""{"apps":[$good]}""").apps.single()
+        assertEquals(emptyList<String>(), plain.screenshots); assertEquals("", plain.description)
+        assertEquals(0, plain.minSdk); assertEquals("", plain.updated); assertEquals("", plain.license)
+        val shot = "https://raw.githubusercontent.com/SiriusMagic/Reloj-mcp/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1-inicio.png"
+        val shots = (listOf(shot, shot, "https://example.com/a.png", "http://raw.githubusercontent.com/SiriusMagic/x/main/b.png",
+            shot.replace(".png", ".txt")) + (2..10).map { shot.replace("1-inicio", "$it-otra") }).joinToString(",") { "\"$it\"" }
+        val rich = CatalogParser.parse("""{"apps":[${good.dropLast(1)},"screenshots":[$shots,7],"summary":"Un reloj","description":"Largo",
+            "minSdk":26,"updated":"2026-12-06","license":"Apache-2.0"}]}""").apps.single()
+        assertEquals(CatalogParser.MAX_SCREENSHOTS, rich.screenshots.size)
+        assertEquals(shot, rich.screenshots.first()); assertTrue(rich.screenshots.all { AllowedHost.allowed(it) && it.endsWith(".png") })
+        assertEquals("Un reloj", rich.summary); assertEquals("Largo", rich.description)
+        assertEquals(26, rich.minSdk); assertEquals("2026-12-06", rich.updated); assertEquals("Apache-2.0", rich.license)
+        val odd = CatalogParser.parse("""{"apps":[${good.dropLast(1)},"screenshots":"x","minSdk":"26","updated":"6/12/2026",
+            "license":"<b>MIT</b>","summary":"${"a".repeat(200)}"}]}""")
+        assertEquals(emptyList<String>(), odd.skipped)
+        val o = odd.apps.single()
+        assertEquals(emptyList<String>(), o.screenshots); assertEquals(0, o.minSdk); assertEquals("", o.updated)
+        assertEquals("", o.license); assertEquals(80, o.summary.length)
+    }
+
+    /** «Acerca de esta app»: tags, who offers it, release date, permissions, ABIs and data safety; odd values are dropped. */
+    @Test fun theAboutFieldsAreOptionalAndChecked() {
+        val plain = CatalogParser.parse("""{"apps":[$good]}""").apps.single()
+        assertEquals(emptyList<String>(), plain.tags); assertEquals("", plain.offeredBy); assertEquals("", plain.released)
+        assertEquals(emptyList<String>(), plain.permissions); assertEquals(emptyList<String>(), plain.abis); assertNull(plain.safety)
+        val rich = CatalogParser.parse("""{"apps":[${good.dropLast(1)},"tags":["Reloj","Alarmas","Reloj","","${"t".repeat(31)}",3,"a","b","c","d"],
+            "offeredBy":"SiriusMagic","released":"2026-11-01",
+            "permissions":["android.permission.INTERNET","android.permission.FOREGROUND_SERVICE_DATA_SYNC","<script>","com.x.y.Z"],
+            "abis":["arm64-v8a","mips","x86_64"],
+            "safety":{"shared":["Título de la canción, con iTunes"],"collected":[],"encrypted":true},
+            "rating":{"age":13,"reason":"Chat con IA"}}]}""").apps.single()
+        assertEquals(listOf("Reloj", "Alarmas", "a", "b", "c"), rich.tags)
+        assertEquals("SiriusMagic", rich.offeredBy); assertEquals("2026-11-01", rich.released)
+        assertEquals(listOf("android.permission.INTERNET", "android.permission.FOREGROUND_SERVICE_DATA_SYNC", "com.x.y.Z"), rich.permissions)
+        assertEquals(listOf("arm64-v8a", "x86_64"), rich.abis)
+        assertEquals(DataSafety(listOf("Título de la canción, con iTunes"), emptyList(), true), rich.safety)
+        assertEquals(AgeRating(13, "Chat con IA"), rich.rating); assertNull(plain.rating)
+        val local = CatalogParser.parse("""{"apps":[${good.dropLast(1)},"released":"1/11/2026","safety":{"encrypted":"yes"},"rating":{"age":12}}]}""").apps.single()
+        assertNull(local.rating); assertEquals("", local.released); assertEquals(DataSafety(emptyList(), emptyList(), null), local.safety)
     }
 
     @Test fun repeatedIdOrPackageKeepsTheFirst() {

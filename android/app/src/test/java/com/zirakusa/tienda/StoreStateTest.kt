@@ -162,4 +162,30 @@ class StoreStateTest {
         clock += StoreState.STALE_MS; state.resumed()
         assertEquals(4, state.updates)                                    // later: read again, Clima can be updated
     }
+
+    /** A tap on a screenshot opens the full-screen viewer at that picture; an index outside the list opens nothing. */
+    @Test fun screenshotsOpenFullScreen() {
+        val shots = (1..3).map { "https://raw.githubusercontent.com/SiriusMagic/QR/main/fastlane/metadata/android/en-US/images/phoneScreenshots/$it.png" }
+        val qr = sampleCatalog.apps.last().copy(screenshots = shots)
+        val state = StoreState(FakeEngine(Catalog(sampleCatalog.apps.dropLast(1) + qr)), scope, "com.zirakusa.tienda").apply { start() }
+        val row = state.rows.single { it.app.id == "qr" }
+        state.openScreenshot(row, 5); assertNull(state.gallery)
+        state.openScreenshot(row, 1)
+        assertEquals("com.zirakusa.qr", state.gallery?.packageName); assertEquals(1, state.gallery?.index); assertEquals(shots, state.gallery?.screenshots)
+        state.closeScreenshot(); assertNull(state.gallery)
+        state.openScreenshot(state.rows.single { it.app.id == "clima" }, 0); assertNull(state.gallery)
+    }
+
+    /** «Acerca de esta app» opens one app's page by package, survives a reload, and closing it closes the viewer too. */
+    @Test fun aboutOpensAndCloses() {
+        val engine = FakeEngine()
+        val state = StoreState(engine, scope, "com.zirakusa.tienda").apply { start() }
+        assertNull(state.aboutRow)
+        state.openAbout(state.rows.single { it.app.id == "reloj" })
+        assertEquals("com.zirakusa.reloj", state.aboutRow?.app?.packageName)
+        state.refresh()
+        assertEquals("com.zirakusa.reloj", state.aboutRow?.app?.packageName)
+        state.closeAbout(); assertNull(state.about); assertNull(state.aboutRow); assertNull(state.gallery)
+        assertEquals(34, state.device.sdk)
+    }
 }

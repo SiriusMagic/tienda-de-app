@@ -8,7 +8,8 @@ Uso (después de cada versión de cualquier app):
 Para cada app busca el APK que existe en su carpeta (`android/<Prefijo>-<versión>.apk`), lee el paquete, versionCode y
 versionName del propio APK con `aapt2 dump badging` (si no hay aapt2, del `build.gradle.kts` confirmado en git) y toma
 las novedades de la sección de esa versión en su CHANGELOG.md. También el tamaño del APK, su categoría y su icono de
-fábrica, que dibuja en `icons/<id>.png` (tools/icons.py). Nunca escribe en los otros repos.
+fábrica, que dibuja en `icons/<id>.png` (tools/icons.py), y la ficha de tools/app_page.py: capturas y descripción de su
+carpeta fastlane (la misma de F-Droid), Android mínimo, fecha del APK y licencia. Nunca escribe en los otros repos.
 
 Una app en pausa (su carpeta no está en este entorno, como Inicio) conserva su entrada del catalog.json anterior y su
 icono: Tienda la sigue ofreciendo en su última versión publicada. Una app sin carpeta y sin entrada previa es un error.
@@ -21,6 +22,7 @@ import sys
 import urllib.error
 import urllib.request
 
+import app_page  # tools/app_page.py: capturas, descripción, Android, fechas, licencia, permisos y seguridad de los datos
 import icons  # tools/icons.py: el icono de fábrica de cada app como PNG (pip install cairosvg)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -174,6 +176,7 @@ def main():
             continue
         version, file_name = find_apk(folder, apk_dir, pattern)
         apk_path = os.path.join(folder, apk_dir, file_name)
+        badging_text = subprocess.run([tool, "dump", "badging", apk_path], capture_output=True, text=True).stdout if tool else ""
         pkg, code, vname = badging(tool, apk_path) if tool else from_gradle(folder, apk_dir)
         if pkg != package or vname != version:
             raise SystemExit(f"{file_name}: es {pkg} {vname}, se esperaba {package} {version}")
@@ -195,6 +198,7 @@ def main():
             "apk": url, "notes": notes(folder, vname), "color": color,
             "size": os.path.getsize(apk_path), "category": CATEGORIES[app_id],
             "icon": f"{BASE}{STORE_REPO}/main/icons/{app_id}.png",
+            **app_page.page(folder, BASE, repo, apk_dir, file_name, badging_text),
         })
     catalog = {"format": 1, "apps": apps}
     with open(os.path.join(ROOT, "catalog.json"), "w", encoding="utf-8") as f:
