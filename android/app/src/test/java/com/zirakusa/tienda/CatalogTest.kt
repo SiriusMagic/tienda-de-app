@@ -134,7 +134,7 @@ class CatalogTest {
         val file = listOf(File("../../catalog.json"), File("../catalog.json"), File("catalog.json")).first { it.exists() }
         val c = CatalogParser.parse(file.readText())
         assertEquals(emptyList<String>(), c.skipped)
-        assertEquals(20, c.apps.size)
+        assertEquals(19, c.apps.size)
         assertTrue(c.apps.all {
             AllowedHost.allowed(it.apk) && (it.apk.startsWith("https://raw.githubusercontent.com/SiriusMagic/") ||
                 it.apk.startsWith("https://media.githubusercontent.com/media/SiriusMagic/"))
@@ -144,7 +144,7 @@ class CatalogTest {
         assertTrue(c.apps.all { it.size > 0 && it.category.isNotBlank() })
         assertTrue(c.apps.all { it.icon == "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/${it.id}.png" })
         c.apps.forEach { a -> assertTrue(a.id, listOf(File("../../icons/${a.id}.png"), File("../icons/${a.id}.png")).any { it.exists() }) }
-        listOf("com.zirakusa.stone.kotlin.preview", "com.zirakusa.gatewayhub", "app.luma.gallery", "com.zirakusa.launcher", "com.zirakusa.grabadora")
+        listOf("com.zirakusa.stone.kotlin.preview", "com.zirakusa.gatewayhub", "app.luma.gallery", "com.zirakusa.grabadora")
             .forEach { pkg -> assertTrue(pkg, c.apps.any { it.packageName == pkg }) }
     }
 }

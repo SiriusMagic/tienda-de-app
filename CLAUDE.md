@@ -1,6 +1,6 @@
 # Tienda (la tienda de la familia): reglas para agentes
 
-- Lee `ARQUITECTURA.md` (y el contrato común `FAMILIA.md` del repo de Inicio) y abre solo los archivos que necesites.
+- Lee `ARQUITECTURA.md` y abre solo los archivos que necesites.
 - Pruebas: `cd android && ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleRelease` (debe pasar todo).
   Nunca desactives ni saltes una prueba. Lint sin avisos nuevos. Las pruebas no usan internet (`FakeEngine`).
 - Cada versión: sube `versionCode` y `versionName`, copia el APK a `android/Tienda-<versión>.apk` (borra el anterior),
@@ -22,4 +22,4 @@
 - Privacidad: sin anuncios ni estadísticas; solo guarda el último catálogo (fuera de copias). No envía nada.
 - Prohibido: `eval`, motores de scripts, `QUERY_ALL_PACKAGES`, SQL concatenado.
 - Firma: la de depuración del entorno, igual que el resto de la familia.
-- Toda función nueva de la familia llega con su herramienta MCP y su intención en Arka, o con su motivo en `laucher-mcp/MCP-MAPA.md` (`FAMILIA.md` §13). Tienda no tiene Modo MCP a propósito.
+- Tienda no tiene Modo MCP a propósito.

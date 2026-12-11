@@ -11,7 +11,7 @@ las novedades de la sección de esa versión en su CHANGELOG.md. También el tam
 fábrica, que dibuja en `icons/<id>.png` (tools/icons.py), y la ficha de tools/app_page.py: capturas y descripción de su
 carpeta fastlane (la misma de F-Droid), Android mínimo, fecha del APK y licencia. Nunca escribe en los otros repos.
 
-Una app en pausa (su carpeta no está en este entorno, como Inicio) conserva su entrada del catalog.json anterior y su
+Una app en pausa (su carpeta no está en este entorno) conserva su entrada del catalog.json anterior y su
 icono: Tienda la sigue ofreciendo en su última versión publicada. Una app sin carpeta y sin entrada previa es un error.
 """
 import json
@@ -51,7 +51,6 @@ APPS = [
     ("filem", "Filem", "filem.mcp", "Filem.mcp", "android", "Filem-{v}.apk", "com.zirakusa.filem", "#7FD49B"),
     ("luma", "Galería", "galer-a-mcp", "Galer-a-mcp", "android", "Luma-{v}.apk", "app.luma.gallery", "#B388FF"),
     ("grabadora", "Grabadora", "grabadora-mcp", "Grabadora-mcp", "android", "Grabadora-{v}.apk", "com.zirakusa.grabadora", "#E53935"),
-    ("inicio", "Inicio", "laucher-mcp", "Laucher-mcp", "android", "Inicio-{v}.apk", "com.zirakusa.launcher", "#F06292"),
     # Tienda: este repo, en GitHub `tienda-de-app` (antes Contactos-mcp; la app prueba los dos nombres).
     ("tienda", "Store", os.path.basename(ROOT), "tienda-de-app", "android", "Tienda-{v}.apk", "com.zirakusa.tienda", "#3DDC97"),
 ]
@@ -62,7 +61,7 @@ CATEGORIES = {
     "stone": "Música", "stone-video": "Video", "gateway-hub": "Asistente", "telefono": "Comunicación", "sms": "Comunicación",
     "reloj": "Herramientas", "calendario": "Productividad", "notas": "Productividad", "clima": "El tiempo", "camara": "Fotografía",
     "qr": "Herramientas", "redes": "Herramientas", "brujula": "Herramientas", "nivel": "Herramientas",
-    "calculadora": "Herramientas", "filem": "Archivos", "luma": "Fotografía", "grabadora": "Audio", "inicio": "Personalización",
+    "calculadora": "Herramientas", "filem": "Archivos", "luma": "Fotografía", "grabadora": "Audio",
     "tienda": "Tienda",
 }
 ICONS = os.path.join(ROOT, "icons")
@@ -120,8 +119,10 @@ def find_apk(folder, apk_dir, pattern):
         m = regex.match(f)
         if m:
             found.append((m.group(1), f))
-    if len(found) != 1:
-        raise SystemExit(f"{folder}/{apk_dir}: se esperaba un APK «{pattern}» y hay {len(found)}")
+    if not found:
+        raise SystemExit(f"{folder}/{apk_dir}: no hay ningún APK «{pattern}»")
+    # Se guardan las dos últimas versiones (la nueva y la anterior): se anuncia la más alta.
+    found.sort(key=lambda vf: tuple(int(x) for x in vf[0].split(".") if x.isdigit()), reverse=True)
     return found[0]
 
 
