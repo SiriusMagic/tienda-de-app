@@ -97,19 +97,28 @@ def from_gradle(folder, module):
     return pkg, code, name
 
 
-def apk_url(repo, apk_dir, file_name):
+def apk_url(repo, apk_dir, file_name, folder=None):
     """La dirección pública del APK. GitHub guarda algunos en LFS: raw devuelve entonces solo el puntero de 132 bytes,
-    así que se mira lo que sirve raw (no el repo local, que puede ir por delante) y, si es puntero, se usa media."""
+    así que se mira lo que sirve raw (no el repo local, que puede ir por delante) y, si es puntero, se usa media.
+    Si aún no está subido, decide la regla de LFS del repo local ([folder]): un APK en LFS nunca va por raw."""
     rel = f"{apk_dir}/{file_name}"
     raw = f"{BASE}{repo}/main/{rel}"
     try:
         with urllib.request.urlopen(urllib.request.Request(raw, headers={"Range": "bytes=0-63"}), timeout=30) as r:
             head = r.read(64)
     except urllib.error.HTTPError:
+        if folder and in_lfs(folder, rel):
+            return f"{LFS_BASE}{repo}/main/{rel}"
         return raw  # no existe aún: el --check lo dirá
     if head.startswith(b"version https://git-lfs.github.com/spec/"):
         return f"{LFS_BASE}{repo}/main/{rel}"
     return raw
+
+
+def in_lfs(folder, rel):
+    """True si el repo local guarda [rel] con Git LFS (según su .gitattributes)."""
+    out = subprocess.run(["git", "-C", folder, "check-attr", "filter", "--", rel], capture_output=True, text=True)
+    return out.returncode == 0 and out.stdout.strip().endswith(": filter: lfs")
 
 
 def find_apk(folder, apk_dir, pattern):
@@ -342,7 +351,7 @@ def main():
         pkg, code, vname = badging(tool, apk_path) if tool else from_gradle(folder, apk_dir)
         if pkg != package or vname != version:
             raise SystemExit(f"{file_name}: es {pkg} {vname}, se esperaba {package} {version}")
-        url = apk_url(repo, apk_dir, file_name)
+        url = apk_url(repo, apk_dir, file_name, folder)
         if check:
             try:
                 status = urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30).status

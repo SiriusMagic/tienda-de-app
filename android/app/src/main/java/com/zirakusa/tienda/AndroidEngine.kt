@@ -121,6 +121,8 @@ class AndroidEngine(
                         val percent = (p * 100).toInt()
                         if (percent != shown) { shown = percent; post { progress(p.coerceAtLeast(0f)) } }
                     }
+                    // raw gives only the pointer for a file kept with Git LFS: try the next address (media).
+                    if (Sources.isLfsPointer(head(file))) { failure = Failure(Problem.UNREADABLE); continue }
                     return@withContext null
                 } catch (_: BlockedHost) { return@withContext Failure(Problem.BAD_HOST)
                 } catch (_: TooBig) { return@withContext Failure(Problem.TOO_BIG)
@@ -128,6 +130,13 @@ class AndroidEngine(
             }
             failure
         }
+
+    /** The first bytes of [file] (fewer if it is shorter). */
+    private fun head(file: File): ByteArray {
+        val bytes = ByteArray(64)
+        val read = file.inputStream().use { it.read(bytes) }
+        return bytes.copyOf(read.coerceAtLeast(0))
+    }
 
     private fun post(block: () -> Unit) { main.post(block) }
 

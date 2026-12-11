@@ -1,3 +1,12 @@
+# Tienda 0.5.1 (Store)
+
+- **Arreglo: «Store no se instaló: el archivo no es un APK válido».** La dirección de Store 0.5.0 en el catálogo
+  apuntaba a una copia que GitHub sirve solo como «puntero» de 132 bytes (Git LFS), no al APK. El catálogo ya apunta
+  al archivo real, y Store, si vuelve a recibir un puntero, prueba sola la otra dirección de GitHub
+  (media.githubusercontent.com) antes de rendirse.
+- `tools/update_catalog.py` ya no escribe esa dirección cuando el APK aún no está subido: mira si el repo lo guarda en LFS.
+- Store no tiene Modo MCP a propósito.
+
 # Tienda 0.5.0 (Store)
 
 - **Ficha de cada app, como una tienda:** al tocar una app se ven sus capturas (si la app las publica), la versión, el
