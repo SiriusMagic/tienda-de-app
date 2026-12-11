@@ -16,8 +16,10 @@ icono: Tienda la sigue ofreciendo en su última versión publicada. Una app sin 
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 
@@ -129,7 +131,11 @@ def notes(folder, version):
     path = os.path.join(folder, "CHANGELOG.md")
     if not os.path.exists(path):
         return ""
-    lines = open(path, encoding="utf-8").read().splitlines()
+    return notes_from_text(open(path, encoding="utf-8").read(), version)
+
+
+def notes_from_text(text, version):
+    lines = text.splitlines()
     section, inside = [], False
     for line in lines:
         if line.startswith("#"):
@@ -139,10 +145,10 @@ def notes(folder, version):
             continue
         if inside:
             section.append(line)
-    text = " ".join(s.strip() for s in section)
+    body = " ".join(s.strip() for s in section)
     # Los títulos en negrita al principio de cada punto («- **Conectar todas** …»); si no hay, cualquier negrita.
     heads = [m.group(1) for s in section for m in [re.match(r"\s*-\s+\*\*([^*]+)\*\*", s)] if m]
-    bold = [b.strip().rstrip(":").strip() for b in (heads or re.findall(r"\*\*([^*]+)\*\*", text))]
+    bold = [b.strip().rstrip(":").strip() for b in (heads or re.findall(r"\*\*([^*]+)\*\*", body))]
     if bold:
         seen = []
         for b in bold:
@@ -150,7 +156,7 @@ def notes(folder, version):
                 seen.append(b)
         out = ", ".join(seen[:4])
     else:
-        first = text.lstrip("- ").replace("`", "")
+        first = body.lstrip("- ").replace("`", "")
         out = re.split(r"(?<=[.!?])\s", first, maxsplit=1)[0]
     out = out.replace("`", "")
     return out if len(out) <= 160 else out[:157].rstrip() + "…"
@@ -172,7 +178,11 @@ def about(folder):
     path = os.path.join(folder, "README.md")
     if not os.path.exists(path):
         return ""
-    lines = open(path, encoding="utf-8").read().splitlines()
+    return about_from_text(open(path, encoding="utf-8").read())
+
+
+def about_from_text(text):
+    lines = text.splitlines()
     para = []
     for line in lines:
         text = line.strip()
@@ -196,7 +206,121 @@ def screenshots(folder, repo):
     return [f"{BASE}{repo}/main/store/screenshots/{n}" for n in names]
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# Modo remoto (`--remote`): lo que corre solo en GitHub Actions cada pocas horas. No necesita las carpetas locales: lee
+# cada app de su repo público (raw) y solo publica un APK que de verdad se descarga. Si algo falla en una app, se queda
+# su entrada anterior del catalog.json: nunca se publica un APK que no baja o cuya firma no cuadra con el catálogo.
+# ---------------------------------------------------------------------------------------------------------------------
+
+def fetch(url):
+    """El texto de una dirección pública, o None si no existe (404); otros fallos suben como excepción."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "tienda-catalogo"}), timeout=60) as r:
+            return r.read().decode("utf-8")
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
+
+
+def remote_size(url):
+    """El tamaño que sirve la dirección del APK (0 si no responde 200)."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, method="HEAD", headers={"User-Agent": "tienda-catalogo"}), timeout=60) as r:
+            return int(r.headers.get("Content-Length") or 0) if r.status == 200 else 0
+    except urllib.error.HTTPError:
+        return 0
+
+
+def remote_screenshots(repo):
+    """Las capturas de store/screenshots/ en el repo (si las hay), como direcciones raw."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(
+                f"https://api.github.com/repos/SiriusMagic/{repo}/contents/store/screenshots?ref=main",
+                headers={"User-Agent": "tienda-catalogo", "Accept": "application/vnd.github+json"}), timeout=60) as r:
+            items = json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return []
+        raise
+    names = sorted(i["name"] for i in items if i.get("name", "").lower().endswith((".png", ".jpg")))[:8]
+    return [f"{BASE}{repo}/main/store/screenshots/{n}" for n in names]
+
+
+def remote_app(entry, previous, tool):
+    """Una app desde GitHub. Devuelve su entrada del catálogo, o None (y el motivo) si no se puede publicar ahora."""
+    app_id, name, _local, repo, apk_dir, pattern, package, color = entry
+    gradle = fetch(f"{BASE}{repo}/main/{apk_dir}/app/build.gradle.kts")
+    if gradle is None:
+        return None, "no hay build.gradle.kts en main"
+    pkg = re.search(r'applicationId\s*=\s*"([^"]+)"', gradle).group(1)
+    code = int(re.search(r"versionCode\s*=\s*(\d+)", gradle).group(1))
+    vname = re.search(r'versionName\s*=\s*"([^"]+)"', gradle).group(1)
+    if pkg != package:
+        return None, f"el paquete es {pkg}, se esperaba {package}"
+    file_name = pattern.format(v=vname)
+    url = apk_url(repo, apk_dir, file_name)
+    size = remote_size(url)
+    if size == 0:
+        return None, f"{file_name} todavía no descarga (¿falta subirlo a main?)"
+    # Lo que dice el propio APK manda: versión, paquete, SDK mínimo y permisos (aapt2 sobre el archivo descargado).
+    if tool is None:
+        return None, "sin aapt2: no se puede leer el APK"
+    with tempfile.TemporaryDirectory() as tmp:
+        apk = os.path.join(tmp, file_name)
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "tienda-catalogo"}), timeout=300) as r, open(apk, "wb") as f:
+            shutil.copyfileobj(r, f)
+        real_pkg, real_code, real_name = badging(tool, apk)
+        if (real_pkg, real_code, real_name) != (package, code, vname):
+            return None, f"el APK dice {real_pkg} {real_code} {real_name}, el gradle {package} {code} {vname}"
+        min_sdk, permissions = facts(tool, apk)
+    changelog = fetch(f"{BASE}{repo}/main/{apk_dir}/CHANGELOG.md") or fetch(f"{BASE}{repo}/main/CHANGELOG.md") or ""
+    readme = fetch(f"{BASE}{repo}/main/README.md") or fetch(f"{BASE}{repo}/main/{apk_dir}/README.md") or ""
+    return {
+        "id": app_id, "name": name, "package": pkg, "versionCode": code, "versionName": vname,
+        "apk": url, "notes": notes_from_text(changelog, vname), "color": color,
+        "size": size, "category": CATEGORIES[app_id],
+        "icon": f"{BASE}{STORE_REPO}/main/icons/{app_id}.png",
+        "developer": DEVELOPER, "minSdk": min_sdk, "permissions": permissions,
+        "about": about_from_text(readme)[:600], "screenshots": remote_screenshots(repo),
+    }, ""
+
+
+def main_remote():
+    tool = aapt2()
+    catalog_path = os.path.join(ROOT, "catalog.json")
+    previous = {}
+    if os.path.exists(catalog_path):
+        previous = {a["id"]: a for a in json.load(open(catalog_path, encoding="utf-8")).get("apps", [])}
+    apps, kept = [], []
+    for entry in APPS:
+        app_id = entry[0]
+        try:
+            app, why = remote_app(entry, previous.get(app_id), tool)
+        except Exception as e:  # una app rota no tumba el catálogo: se queda la anterior
+            app, why = None, f"error: {e}"
+        if app is None:
+            if app_id in previous:
+                apps.append(previous[app_id])
+                kept.append(f"{entry[1]}: {why} (se queda {previous[app_id]['versionName']})")
+            else:
+                kept.append(f"{entry[1]}: {why} (no está en el catálogo)")
+            continue
+        apps.append(app)
+    text = json.dumps({"format": 1, "apps": apps}, ensure_ascii=False, indent=2) + "\n"
+    old = open(catalog_path, encoding="utf-8").read() if os.path.exists(catalog_path) else ""
+    with open(catalog_path, "w", encoding="utf-8") as f:
+        f.write(text)
+    for line in kept:
+        print("omitida:", line)
+    print("changed" if text != old else "unchanged")
+    if not apps:
+        raise SystemExit("ninguna app se pudo leer")
+
+
 def main():
+    if "--remote" in sys.argv:
+        return main_remote()
     check = "--check" in sys.argv
     tool = aapt2()
     apps = []
