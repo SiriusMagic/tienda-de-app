@@ -69,6 +69,28 @@ class CatalogTest {
         assertEquals(bad.size, c.skipped.size)
     }
 
+    /** The app page: screenshots (only pictures on the allowed hosts, at most 8), about, minSdk, date and licence. */
+    @Test fun thePageFieldsAreOptionalAndChecked() {
+        val plain = CatalogParser.parse("""{"apps":[$good]}""").apps.single()
+        assertEquals(emptyList<String>(), plain.screenshots); assertEquals("", plain.description)
+        assertEquals(0, plain.minSdk); assertEquals("", plain.updated); assertEquals("", plain.license)
+        val shot = "https://raw.githubusercontent.com/SiriusMagic/Reloj-mcp/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1-inicio.png"
+        val shots = (listOf(shot, shot, "https://example.com/a.png", "http://raw.githubusercontent.com/SiriusMagic/x/main/b.png",
+            shot.replace(".png", ".txt")) + (2..10).map { shot.replace("1-inicio", "$it-otra") }).joinToString(",") { "\"$it\"" }
+        val rich = CatalogParser.parse("""{"apps":[${good.dropLast(1)},"screenshots":[$shots,7],"summary":"Un reloj","description":"Largo",
+            "minSdk":26,"updated":"2026-12-06","license":"Apache-2.0"}]}""").apps.single()
+        assertEquals(CatalogParser.MAX_SCREENSHOTS, rich.screenshots.size)
+        assertEquals(shot, rich.screenshots.first()); assertTrue(rich.screenshots.all { AllowedHost.allowed(it) && it.endsWith(".png") })
+        assertEquals("Un reloj", rich.summary); assertEquals("Largo", rich.description)
+        assertEquals(26, rich.minSdk); assertEquals("2026-12-06", rich.updated); assertEquals("Apache-2.0", rich.license)
+        val odd = CatalogParser.parse("""{"apps":[${good.dropLast(1)},"screenshots":"x","minSdk":"26","updated":"6/12/2026",
+            "license":"<b>MIT</b>","summary":"${"a".repeat(200)}"}]}""")
+        assertEquals(emptyList<String>(), odd.skipped)
+        val o = odd.apps.single()
+        assertEquals(emptyList<String>(), o.screenshots); assertEquals(0, o.minSdk); assertEquals("", o.updated)
+        assertEquals("", o.license); assertEquals(80, o.summary.length)
+    }
+
     @Test fun repeatedIdOrPackageKeepsTheFirst() {
         val samePackage = good.replace("\"id\":\"reloj\"", "\"id\":\"reloj2\"")
         val c = CatalogParser.parse("""{"apps":[$good,$good,$samePackage]}""")

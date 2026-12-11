@@ -1,3 +1,11 @@
+# Sin publicar (rama store-capturas)
+
+- **Ficha de cada app como en Google Play**: al tocar una app se ven sus **capturas** en fila (un toque las abre en
+  **pantalla completa**, deslizando entre ellas), las novedades, **«Acerca de esta app»** con «Ver más» e
+  **«Información de la app»**: versión, actualización, tamaño de descarga, Android requerido y licencia.
+- Las capturas y textos salen de la carpeta `fastlane` de cada app, la misma que usa F-Droid (`tools/app_page.py`).
+  Cada parte que el catálogo no trae simplemente no se muestra, así que el catálogo actual sigue igual.
+
 # Tienda 0.4.1 (Store)
 
 - **Apps en Git LFS**: Teléfono, SMS, Reloj, Redes, Nivel y Galería guardan su APK en Git LFS. Tienda ahora también

@@ -51,5 +51,6 @@ class FakeEngine(
     override fun onUnmeteredNetwork() = wifi
     override fun ownFingerprint() = "34b88716ba31a8ca170624c1c009c11dd23e182148731f0889c98404b34182d4"
     override suspend fun icon(app: CatalogApp): android.graphics.Bitmap? = null
+    override suspend fun screenshot(url: String): android.graphics.Bitmap? = null
     override fun uninstall(packageName: String) { log += "uninstall $packageName" }
 }

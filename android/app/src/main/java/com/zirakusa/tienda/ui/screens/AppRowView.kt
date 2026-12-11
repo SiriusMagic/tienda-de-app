@@ -40,7 +40,7 @@ import com.zirakusa.tienda.ui.theme.StoreColors
 
 /**
  * One app, like a store: its icon (a ring around it while it downloads), name, category and version, and small chips
- * (size, «Verificada»); a rounded button on the right. A tap opens its details: what is new, «Desinstalar» and the button.
+ * (size, «Verificada»); a rounded button on the right. A tap opens its page ([AppDetails]): screenshots, what is new, about, info.
  */
 @Composable fun AppRowView(state: StoreState, row: AppRow) {
     val app = row.app
@@ -72,19 +72,7 @@ import com.zirakusa.tienda.ui.theme.StoreColors
                 else -> MainButton(state, row, self)
             }
         }
-        if (open) Details(state, row, self)
-    }
-}
-
-/** Details: what changed in the new version, and «Desinstalar» next to the main button (like a store's app page). */
-@Composable private fun Details(state: StoreState, row: AppRow, self: Boolean) {
-    Column(Modifier.padding(start = 6.dp, end = 6.dp, top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(stringResource(R.string.notes_title, row.app.versionName), fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = StoreColors.AccentText)
-        Text(row.app.notes.ifBlank { stringResource(R.string.no_notes) }, fontSize = 14.sp, lineHeight = 20.sp)
-        if (row.installed != null && !self) Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Pill(R.string.uninstall, outlined = true, modifier = Modifier.weight(1f), enabled = !state.busy) { state.uninstall(row) }
-            Pill(if (row.state == RowState.UPDATE) R.string.update else R.string.open, modifier = Modifier.weight(1f), enabled = !state.busy) { state.act(row) }
-        }
+        if (open) AppDetails(state, row, self)
     }
 }
 
@@ -116,7 +104,7 @@ import com.zirakusa.tienda.ui.theme.StoreColors
 }
 
 /** A rounded button: filled (the main action) or outlined. */
-@Composable private fun Pill(label: Int, modifier: Modifier = Modifier, outlined: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) {
+@Composable internal fun Pill(label: Int, modifier: Modifier = Modifier, outlined: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) {
     if (outlined) OutlinedButton(onClick, modifier, enabled = enabled, shape = CircleShape,
         border = androidx.compose.foundation.BorderStroke(1.dp, if (enabled) StoreColors.Muted else StoreColors.Chip)) {
         Text(stringResource(label), color = if (enabled) StoreColors.AccentText else StoreColors.Muted, fontWeight = FontWeight.SemiBold)

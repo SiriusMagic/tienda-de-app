@@ -59,6 +59,7 @@ import com.zirakusa.tienda.ui.theme.StoreColors
             }
         }
     }
+    ScreenshotViewer(state)
 }
 
 @Composable private fun Header(state: StoreState) {

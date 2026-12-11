@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Handler
 import android.os.Looper
 import androidx.core.content.edit
+import com.zirakusa.tienda.data.AllowedHost
 import com.zirakusa.tienda.data.ApkCheck
 import com.zirakusa.tienda.data.Catalog
 import com.zirakusa.tienda.data.CatalogApp
@@ -36,6 +37,7 @@ class AndroidEngine(
     private val main = Handler(Looper.getMainLooper())
     private val apks get() = File(context.cacheDir, "apks").apply { mkdirs() }
     private val icons get() = File(context.cacheDir, "icons").apply { mkdirs() }
+    private val shots get() = File(context.cacheDir, "shots").apply { mkdirs() }
 
     /** Leftovers of an install that was cut short (Tienda updating itself restarts the app). */
     fun cleanUp() { apks.listFiles()?.forEach { it.delete() } }
@@ -84,6 +86,23 @@ class AndroidEngine(
             if (file.exists()) android.graphics.BitmapFactory.decodeFile(file.path) else null
         }
 
+    /** Screenshots are kept by URL (a new picture has a new name in the app's repo) and decoded at about the screen's width. */
+    override suspend fun screenshot(url: String): android.graphics.Bitmap? = withContext(Dispatchers.IO) {
+        if (!AllowedHost.allowed(url)) return@withContext null
+        val name = java.security.MessageDigest.getInstance("SHA-256").digest(url.toByteArray())
+            .joinToString("") { "%02x".format(it) }.take(32)
+        val file = File(shots, name)
+        if (!file.exists()) runCatching { Sources.candidates(url).firstNotNullOf { u -> runCatching { net.download(u, file, SHOT_BYTES) {}; u }.getOrNull() } }
+            .onFailure { file.delete() }
+        if (!file.exists()) return@withContext null
+        val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        android.graphics.BitmapFactory.decodeFile(file.path, bounds)
+        var sample = 1
+        while (bounds.outWidth / (sample * 2) >= SHOT_PX) sample *= 2
+        android.graphics.BitmapFactory.decodeFile(file.path, android.graphics.BitmapFactory.Options().apply { inSampleSize = sample })
+            ?: run { file.delete(); null }
+    }
+
     override suspend fun install(app: CatalogApp, onJob: (Phase, Float) -> Unit): Failure? {
         if (!platform.canInstall()) return Failure(Problem.NOT_ALLOWED)
         val file = File(apks, "${app.id}.apk")
@@ -122,5 +141,8 @@ class AndroidEngine(
 
     private fun post(block: () -> Unit) { main.post(block) }
 
-    private companion object { const val ICON_PX = 144; const val ICON_BYTES = 512L * 1024 }
+    private companion object {
+        const val ICON_PX = 144; const val ICON_BYTES = 512L * 1024
+        const val SHOT_PX = 1080; const val SHOT_BYTES = 3L * 1024 * 1024
+    }
 }
