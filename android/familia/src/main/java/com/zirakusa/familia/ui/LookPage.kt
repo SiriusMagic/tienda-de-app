@@ -63,6 +63,7 @@ import kotlin.math.roundToInt
     LookPreview()
     if (theme != null) LookCard(stringResource(R.string.familia_theme), theme)
     LookCard(stringResource(R.string.familia_accent), accent)
+    LookCard(stringResource(R.string.familia_surface)) { SurfaceChoices() }
     if (LocalFamiliaApp.current.letterSize) LookCard(stringResource(R.string.familia_letter_size)) { LetterSize() }
     extra?.invoke(this)
     icon?.invoke()
@@ -73,7 +74,8 @@ import kotlin.math.roundToInt
 /** A titled card of the look page. */
 @Composable fun LookCard(title: String, content: @Composable ColumnScope.() -> Unit) {
     val c = LocalFamiliaColors.current
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(c.card).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxWidth().familiaSurface(Familia.surface, RoundedCornerShape(24.dp), c.card).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(title, fontSize = 18.sp, color = c.text)
         content()
     }
@@ -92,7 +94,8 @@ import kotlin.math.roundToInt
                 Text(stringResource(R.string.familia_preview_line), fontSize = 13.sp, color = c.muted)
             }
         }
-        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(c.card).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().familiaSurface(Familia.surface, RoundedCornerShape(16.dp), c.card).padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.familia_preview_card), Modifier.weight(1f), fontSize = 15.sp, color = c.text)
             Box(Modifier.clip(CircleShape).background(c.accent).padding(horizontal = 14.dp, vertical = 6.dp)) {
                 Text(stringResource(R.string.familia_preview_button), fontSize = 13.sp, color = c.onAccent)

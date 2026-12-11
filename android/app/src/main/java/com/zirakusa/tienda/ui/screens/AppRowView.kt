@@ -32,6 +32,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zirakusa.familia.Familia
+import com.zirakusa.familia.ui.familiaSurface
 import com.zirakusa.tienda.R
 import com.zirakusa.tienda.data.AppRow
 import com.zirakusa.tienda.data.Formats
@@ -51,7 +53,7 @@ import com.zirakusa.tienda.ui.theme.StoreColors
     val job = state.job?.takeIf { it.packageName == app.packageName }
     val queued = app.packageName in state.queue
     val open = state.expanded == app.packageName
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(if (open) StoreColors.Card else Color.Transparent)
+    Column(Modifier.fillMaxWidth().familiaSurface(Familia.surface, RoundedCornerShape(22.dp), if (open) StoreColors.Card else Color.Transparent)
         .clickable { state.toggleNotes(row) }.padding(horizontal = 6.dp, vertical = 10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             AppIcon(state, row, 56.dp, job)

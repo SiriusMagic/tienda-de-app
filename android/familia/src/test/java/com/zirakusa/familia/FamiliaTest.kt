@@ -1,6 +1,7 @@
 package com.zirakusa.familia
 
 import androidx.compose.ui.graphics.Color
+import com.zirakusa.familia.ui.SurfaceStyle
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -29,6 +30,22 @@ class FamiliaTest {
         assertEquals("en", again.language)
         again.customAccent = null
         assertNull(FamiliaSettings(values).customAccent)
+    }
+
+    @Test fun surfaceStyleIsSavedAndUnknownOnesFallBackToNone() {
+        val values = MemoryValues()
+        assertEquals(SurfaceStyle.NONE, FamiliaSettings(values).surface)
+        FamiliaSettings(values).surface = SurfaceStyle.ALUMINIUM
+        assertEquals(SurfaceStyle.ALUMINIUM, FamiliaSettings(values).surface)
+        values.put("surface", "NO_SUCH_STYLE")
+        assertEquals(SurfaceStyle.NONE, FamiliaSettings(values).surface)
+    }
+
+    @Test fun tenStylesPlusNoneAreOffered() {
+        assertEquals(11, SurfaceStyle.entries.size)
+        assertEquals(SurfaceStyle.NONE, SurfaceStyle.entries.first())
+        assertEquals(listOf("Clear", "Frosted", "Liquid", "Satin", "Smoked", "Amber", "Pearl", "Obsidian", "Chrome", "Aluminium"),
+            SurfaceStyle.entries.drop(1).map { it.label })
     }
 
     @Test fun badSavedValuesFallBack() {
