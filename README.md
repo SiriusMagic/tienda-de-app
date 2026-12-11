@@ -1,7 +1,7 @@
 # Tienda (la tienda de la familia)
 
 Instala y actualiza las apps de la familia (Stone, Stone Video, Gateway Hub, Teléfono, SMS, Reloj, Calendario, Notas,
-Clima, Cámara, QR, Redes, Brújula, Nivel, Calculadora, Filem, Luma, Inicio y la propia Tienda) desde sus repos de GitHub,
+Clima, Cámara, QR, Redes, Brújula, Nivel, Calculadora, Filem, Luma y la propia Tienda) desde sus repos de GitHub,
 sin copiar APK a mano.
 
 ## Estado (0.4.1)

@@ -1,7 +1,6 @@
 // «Familia»: the settings every app of the family shares, taken from Stone (Temas y personalización, Pantalla
 // inmersiva, Idioma, Modo MCP, Opiniones y sugerencias with «Agitar para reportar», and «Sobre <App>»).
-// The canonical copy lives in Inicio (laucher-mcp/android/familia); tools/sync_familia.py copies it to every app.
-// Never edit it inside another app: change it in Inicio and sync.
+// Shared family settings: edit them here.
 plugins {
     id("com.android.library")
     kotlin("android")
