@@ -19,6 +19,13 @@ class CompatTest {
         assertEquals(Compat.UNKNOWN, Compatibility.check(phone, 0, emptyList()))
     }
 
+    @Test fun thePhoneIsNamedLikeGooglePlay() {
+        assertEquals("Infinix X6873", Device.name("INFINIX", "Infinix X6873"))
+        assertEquals("Samsung SM-A155M", Device.name("samsung", "SM-A155M"))
+        assertEquals("Google Pixel 7", Device.name("Google", "Pixel 7"))
+        assertEquals("", Device.name("", ""))
+    }
+
     @Test fun permissionsReadAsWordsOnce() {
         val lines = Permissions.lines(listOf("android.permission.INTERNET", "android.permission.FOREGROUND_SERVICE",
             "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK", "android.permission.BLUETOOTH_SCAN", "com.vendor.badge.BADGE_COUNT_READ", "com.zirakusa.family.permission.ACT",

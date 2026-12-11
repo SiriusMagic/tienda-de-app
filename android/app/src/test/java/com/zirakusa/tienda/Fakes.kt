@@ -34,7 +34,7 @@ class FakeEngine(
     var failWith: Map<String, Failure> = emptyMap(),
     var offline: Boolean = false,
     var wifi: Boolean = true,
-    var phone: Device = Device(34, listOf("arm64-v8a", "armeabi-v7a", "armeabi")),
+    var phone: Device = Device(34, listOf("arm64-v8a", "armeabi-v7a", "armeabi"), "Infinix X6873"),
 ) : Engine {
     val log = mutableListOf<String>()
     override fun cachedCatalog(): Catalog? = null

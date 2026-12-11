@@ -6,7 +6,7 @@ sirve desde `main`). También el Android mínimo, la fecha del APK y la licencia
 
 Para «Acerca de esta app»: los permisos (del APK o del manifiesto), los procesadores (ABIs, del APK o de abiFilters),
 la fecha de lanzamiento (el primer commit del repositorio) y, de tienda/ficha.json en la app, las etiquetas, quién la
-ofrece y «Seguridad de los datos» (qué comparte, qué recopila, si va cifrado). Esa ficha la escribe el desarrollador:
+ofrece, la clasificación por edad y «Seguridad de los datos» (qué comparte, qué recopila, si va cifrado). Esa ficha la escribe el desarrollador:
 Store la muestra con una nota que lo dice. Lo que no encuentra no se escribe, y Store simplemente no muestra esa parte.
 """
 import json
@@ -105,6 +105,15 @@ def safety(data):
             **({"encrypted": cifrado} if isinstance(cifrado, bool) else {})}
 
 
+def rating(data):
+    """«clasificacion»: {"edad": 3|10|13|17, "motivo": "…"}; la indica el desarrollador (Store lo dice)."""
+    c = data.get("clasificacion")
+    if not isinstance(c, dict) or c.get("edad") not in (3, 10, 13, 17) or isinstance(c.get("edad"), bool):
+        return None
+    motivo = c.get("motivo") if isinstance(c.get("motivo"), str) else ""
+    return {"age": c["edad"], **({"reason": motivo.strip()[:120]} if motivo.strip() else {})}
+
+
 def permissions(folder, apk_dir, badging_text):
     """Los permisos que pide la app (uses-permission), del APK si se pudo leer, si no del manifiesto."""
     found = re.findall(r"uses-permission(?:-sdk-23)?: name='([^']+)'", badging_text or "")
@@ -153,5 +162,6 @@ def page(folder, base, repo, apk_dir, apk_file, badging_text=""):
         "permissions": permissions(folder, apk_dir, badging_text),
         "abis": abis(folder, apk_dir, badging_text),
         "safety": safety(data),
+        "rating": rating(data),
     })
     return {k: v for k, v in fields.items() if v}

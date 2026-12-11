@@ -79,9 +79,9 @@
     <string name="info_released">Released on</string>
     <string name="info_permissions">App permissions</string>
     <string name="permissions_none">None</string>
-    <string name="compat_title">Compatibility for your device</string>
-    <string name="compat_works">This app works on your device</string>
-    <string name="compat_old">Needs %1$s or later; your phone has %2$s</string>
+    <string name="compat_title">Compatibility for active devices</string>
+    <string name="compat_works">Works on your device</string>
+    <string name="compat_old">Needs %1$s; your phone has %2$s</string>
     <string name="compat_cpu">Not built for your phone\'s processor</string>
     <string name="compat_unknown">The catalog doesn\'t say which phones it runs on</string>
     <string name="safety_title">Data safety</string>
@@ -119,4 +119,19 @@
     <string name="perm_REQUEST_INSTALL_PACKAGES">Request to install apps</string>
     <string name="perm_SET_ALARM">Set alarms</string>
     <string name="perm_family">Connect with the other apps in the family</string>
+    <string name="details">Details</string>
+    <string name="compat_info">Store compares this phone\'s Android version and processor with what the app needs.</string>
+    <string name="compat_info_open">What this means</string>
+    <string name="compat_this_device">%1$s (this device)</string>
+    <string name="compat_this_device_unnamed">This device</string>
+    <string name="compat_label">Compatibility</string>
+    <string name="compat_no">Doesn\'t work on your device</string>
+    <string name="compat_reason">Reason</string>
+    <string name="rating_3">Everyone</string>
+    <string name="rating_10">Ages 10 and up</string>
+    <string name="rating_13">Teen</string>
+    <string name="rating_17">Ages 17 and up</string>
+    <string name="rating_more">More info</string>
+    <string name="rating_less">Less info</string>
+    <string name="rating_note">Rating given by the developer; no rating body has reviewed it.</string>
 </resources>

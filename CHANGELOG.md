@@ -12,6 +12,11 @@
   va cifrado). Se cierra con la flecha o con el gesto de atrás.
 - Permisos y procesadores salen del APK o del manifiesto; etiquetas, lanzamiento y seguridad de los datos, de
   `tienda/ficha.json` en cada app (la escribe el desarrollador y Store lo dice). Sin reseñas ni valoraciones.
+- La página se parece más a Google Play: se titula «Detalles», separa los apartados con líneas, dice «Android 8.0 y
+  versiones posteriores», y **«Compatibilidad para dispositivos activos»** muestra el modelo del teléfono
+  («Infinix X6873 (este dispositivo)») con Compatibilidad, Versión, Tamaño de descarga y SO requerido; la (i) explica qué
+  se compara. **Clasificación por edad** (Todos, +10, Adolescentes, +17) con «Más información», si la app la indica.
+  No hay «Descargas»: Store no tiene servidor y GitHub no cuenta las descargas de estos APK.
 
 # Tienda 0.4.1 (Store)
 

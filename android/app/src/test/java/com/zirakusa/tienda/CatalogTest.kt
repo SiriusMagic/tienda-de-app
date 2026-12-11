@@ -1,5 +1,6 @@
 package com.zirakusa.tienda
 
+import com.zirakusa.tienda.data.AgeRating
 import com.zirakusa.tienda.data.AllowedHost
 import com.zirakusa.tienda.data.CatalogException
 import com.zirakusa.tienda.data.CatalogParser
@@ -102,14 +103,16 @@ class CatalogTest {
             "offeredBy":"SiriusMagic","released":"2026-11-01",
             "permissions":["android.permission.INTERNET","android.permission.FOREGROUND_SERVICE_DATA_SYNC","<script>","com.x.y.Z"],
             "abis":["arm64-v8a","mips","x86_64"],
-            "safety":{"shared":["Título de la canción, con iTunes"],"collected":[],"encrypted":true}}]}""").apps.single()
+            "safety":{"shared":["Título de la canción, con iTunes"],"collected":[],"encrypted":true},
+            "rating":{"age":13,"reason":"Chat con IA"}}]}""").apps.single()
         assertEquals(listOf("Reloj", "Alarmas", "a", "b", "c"), rich.tags)
         assertEquals("SiriusMagic", rich.offeredBy); assertEquals("2026-11-01", rich.released)
         assertEquals(listOf("android.permission.INTERNET", "android.permission.FOREGROUND_SERVICE_DATA_SYNC", "com.x.y.Z"), rich.permissions)
         assertEquals(listOf("arm64-v8a", "x86_64"), rich.abis)
         assertEquals(DataSafety(listOf("Título de la canción, con iTunes"), emptyList(), true), rich.safety)
-        val local = CatalogParser.parse("""{"apps":[${good.dropLast(1)},"released":"1/11/2026","safety":{"encrypted":"yes"}}]}""").apps.single()
-        assertEquals("", local.released); assertEquals(DataSafety(emptyList(), emptyList(), null), local.safety)
+        assertEquals(AgeRating(13, "Chat con IA"), rich.rating); assertNull(plain.rating)
+        val local = CatalogParser.parse("""{"apps":[${good.dropLast(1)},"released":"1/11/2026","safety":{"encrypted":"yes"},"rating":{"age":12}}]}""").apps.single()
+        assertNull(local.rating); assertEquals("", local.released); assertEquals(DataSafety(emptyList(), emptyList(), null), local.safety)
     }
 
     @Test fun repeatedIdOrPackageKeepsTheFirst() {

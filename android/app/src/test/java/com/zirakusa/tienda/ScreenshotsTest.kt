@@ -2,6 +2,7 @@ package com.zirakusa.tienda
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performClick
@@ -130,7 +131,8 @@ class ScreenshotsTest {
             minSdk = 26, updated = "2026-12-06", license = "Apache-2.0", tags = listOf("Alarmas", "Sin anuncios"), offeredBy = "SiriusMagic",
             released = "2026-11-01", abis = listOf("arm64-v8a", "armeabi-v7a"),
             permissions = listOf("android.permission.POST_NOTIFICATIONS", "android.permission.WAKE_LOCK", "android.permission.RECEIVE_BOOT_COMPLETED"),
-            safety = com.zirakusa.tienda.data.DataSafety(emptyList(), emptyList(), null))
+            safety = com.zirakusa.tienda.data.DataSafety(emptyList(), emptyList(), null),
+            rating = com.zirakusa.tienda.data.AgeRating(3, "Sin chat ni compras"))
         val engine = object : Engine by FakeEngine(com.zirakusa.tienda.data.Catalog(listOf(sampleCatalog.apps[0], reloj) + sampleCatalog.apps.drop(2))) {
             override suspend fun screenshot(url: String) = android.graphics.Bitmap.createBitmap(540, 1170, android.graphics.Bitmap.Config.ARGB_8888)
                 .apply { eraseColor(shots.first { it.first == url }.second) }
@@ -154,12 +156,15 @@ class ScreenshotsTest {
         compose.onNodeWithText("Acerca de esta app").performScrollTo().performClick()
         assertEquals("com.zirakusa.reloj", state.aboutRow?.app?.packageName)
         compose.onNodeWithText("La hora, alarmas y cronómetro").assertExists()
-        compose.onNodeWithText("Android 8.0 o superior").performScrollTo().assertExists()
+        compose.onNodeWithText("Todos").assertExists()
+        compose.onNodeWithText("Más información").performClick()
+        compose.onAllNodesWithText("Android 8.0 y versiones posteriores")[0].performScrollTo().assertExists()   // info and compatibility
         compose.onNodeWithText("SiriusMagic").performScrollTo().assertExists()
         compose.onNodeWithText("Apache-2.0").performScrollTo().assertExists()
         shot("about")
         compose.onNodeWithText("Ver más").performScrollTo().performClick()
         compose.onNodeWithText("• Mostrar notificaciones").performScrollTo().assertExists()
+        compose.onNodeWithText("Infinix X6873 (este dispositivo)").performScrollTo().assertExists()
         compose.onNodeWithText("Funciona en tu dispositivo").performScrollTo().assertExists()
         compose.onNodeWithText("No envía datos fuera del teléfono").performScrollTo().assertExists()
         shot("about-safety")

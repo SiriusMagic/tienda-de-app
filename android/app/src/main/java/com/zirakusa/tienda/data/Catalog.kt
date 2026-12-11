@@ -37,7 +37,13 @@ data class CatalogApp(
     val permissions: List<String> = emptyList(),
     val abis: List<String> = emptyList(),
     val safety: DataSafety? = null,
+    val rating: AgeRating? = null,
 )
+
+/** The developer's own age rating (no rating body reviews it): [age] is 3, 10, 13 or 17, [reason] a short line. */
+data class AgeRating(val age: Int, val reason: String) {
+    companion object { val AGES = setOf(3, 10, 13, 17) }
+}
 
 /**
  * «Seguridad de los datos», written by the developer in each app's repo: what the app [shared] (sends to others, in plain
@@ -133,7 +139,11 @@ object CatalogParser {
         val safety = o.optJSONObject("safety")?.let {
             DataSafety(words("shared", 8, 120, it), words("collected", 8, 120, it), it.opt("encrypted") as? Boolean)
         }
+        val rating = o.optJSONObject("rating")?.let {
+            val age = (it.opt("age") as? Number)?.toInt()?.takeIf { a -> a in AgeRating.AGES } ?: return@let null
+            AgeRating(age, (it.opt("reason") as? String).orEmpty().trim().take(120))
+        }
         return CatalogApp(id, name, pkg, code, versionName, apk, notes, color, size, category, icon,
-            shots, summary, description, minSdk, updated, license, tags, offeredBy, released, permissions, abis, safety)
+            shots, summary, description, minSdk, updated, license, tags, offeredBy, released, permissions, abis, safety, rating)
     }
 }

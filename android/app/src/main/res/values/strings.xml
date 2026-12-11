@@ -72,7 +72,7 @@
     <string name="info_updated">Actualización</string>
     <string name="info_size">Tamaño de descarga</string>
     <string name="info_android">SO requerido</string>
-    <string name="info_android_value">%1$s o superior</string>
+    <string name="info_android_value">%1$s y versiones posteriores</string>
     <string name="info_license">Licencia</string>
     <string name="screenshot_n">Captura %1$d de %2$d</string>
     <string name="about_open">Abre la página completa de la app</string>
@@ -80,9 +80,9 @@
     <string name="info_released">Fecha de lanzamiento</string>
     <string name="info_permissions">Permisos de la app</string>
     <string name="permissions_none">Ninguno</string>
-    <string name="compat_title">Compatibilidad para este dispositivo</string>
+    <string name="compat_title">Compatibilidad para dispositivos activos</string>
     <string name="compat_works">Funciona en tu dispositivo</string>
-    <string name="compat_old">Necesita %1$s o superior; tu teléfono tiene %2$s</string>
+    <string name="compat_old">Necesita %1$s; tu teléfono tiene %2$s</string>
     <string name="compat_cpu">No está hecha para el procesador de tu teléfono</string>
     <string name="compat_unknown">El catálogo no indica con qué teléfonos funciona</string>
     <string name="safety_title">Seguridad de los datos</string>
@@ -120,4 +120,19 @@
     <string name="perm_REQUEST_INSTALL_PACKAGES">Pedir instalar apps</string>
     <string name="perm_SET_ALARM">Poner alarmas</string>
     <string name="perm_family">Conectarse con las otras apps de la familia</string>
+    <string name="details">Detalles</string>
+    <string name="compat_info">Store compara el Android y el procesador de este teléfono con lo que necesita la app.</string>
+    <string name="compat_info_open">Qué significa</string>
+    <string name="compat_this_device">%1$s (este dispositivo)</string>
+    <string name="compat_this_device_unnamed">Este dispositivo</string>
+    <string name="compat_label">Compatibilidad</string>
+    <string name="compat_no">No funciona en tu dispositivo</string>
+    <string name="compat_reason">Motivo</string>
+    <string name="rating_3">Todos</string>
+    <string name="rating_10">Mayores de 10 años</string>
+    <string name="rating_13">Adolescentes</string>
+    <string name="rating_17">Mayores de 17 años</string>
+    <string name="rating_more">Más información</string>
+    <string name="rating_less">Menos información</string>
+    <string name="rating_note">Clasificación indicada por el desarrollador; ninguna entidad de clasificación la ha revisado.</string>
 </resources>
