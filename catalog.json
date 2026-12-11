@@ -5,12 +5,12 @@
       "id": "stone",
       "name": "Stone",
       "package": "com.zirakusa.stone.kotlin.preview",
-      "versionCode": 88,
-      "versionName": "1.8.15",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Stone/main/android-native/Stone-1.8.15-optimized.apk",
-      "notes": "Reproduce los .mmpt2., Ajustes › Convertidor., Ya no hay que elegir carpeta ni calidad al abrir la app., Limitaciones de esta versión",
+      "versionCode": 92,
+      "versionName": "1.8.19",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Stone/main/android-native/Stone-1.8.19-optimized.apk",
+      "notes": "Solo su propio motor: reproduce .mmpt2 y .mmpt5., Videos .mmpt5 con el códec propio (Ajustes › Convertidor)., Nuevo check de selección.",
       "color": "#8E7CF0",
-      "size": 12346990,
+      "size": 8341226,
       "category": "Música",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/stone.png",
       "developer": "Zirakusa",
@@ -33,7 +33,7 @@
         "android.permission.WRITE_SETTINGS",
         "com.zirakusa.stone.kotlin.preview.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
-      "about": "Reproductor de música y video para Android (Kotlin + Jetpack Compose + Media3). Sus herramientas MCP llegan a Arka (Gateway Hub) solo por IPC nativo firmado: sin servidor, relay ni tokens.",
+      "about": "Reproductor de música y video para Android (Kotlin + Jetpack Compose) con su propio motor en Rust: solo reproduce sus formatos .mmpt2 (audio) y .mmpt5 (video). Sus herramientas MCP llegan a Arka (Gateway Hub) solo por IPC nativo firmado: sin servidor, relay ni tokens.",
       "screenshots": []
     },
     {
