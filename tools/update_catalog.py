@@ -117,8 +117,10 @@ def find_apk(folder, apk_dir, pattern):
         m = regex.match(f)
         if m:
             found.append((m.group(1), f))
-    if len(found) != 1:
-        raise SystemExit(f"{folder}/{apk_dir}: se esperaba un APK «{pattern}» y hay {len(found)}")
+    if not found:
+        raise SystemExit(f"{folder}/{apk_dir}: no hay ningún APK «{pattern}»")
+    # Se guardan las dos últimas versiones (la nueva y la anterior): se anuncia la más alta.
+    found.sort(key=lambda vf: tuple(int(x) for x in vf[0].split(".") if x.isdigit()), reverse=True)
     return found[0]
 
 
