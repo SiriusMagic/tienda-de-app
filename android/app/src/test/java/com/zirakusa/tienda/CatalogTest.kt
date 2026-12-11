@@ -41,6 +41,23 @@ class CatalogTest {
         assertEquals(null, CatalogParser.parse("""{"apps":[${good.dropLast(1)},"icon":"$icon.svg"}]}""").apps.single().icon)
     }
 
+    @Test fun storePageFieldsAreOptionalAndChecked() {
+        val plain = CatalogParser.parse("""{"apps":[$good]}""").apps.single()
+        assertEquals("", plain.developer); assertEquals(0, plain.minSdk); assertEquals(emptyList<String>(), plain.permissions)
+        assertEquals("", plain.about); assertEquals(emptyList<String>(), plain.screenshots)
+        val shot = "https://raw.githubusercontent.com/SiriusMagic/Reloj-mcp/main/store/screenshots/1.png"
+        val rich = CatalogParser.parse("""{"apps":[${good.dropLast(1)},"developer":"Zirakusa","minSdk":26,
+            "permissions":["android.permission.INTERNET","bad permission!","android.permission.INTERNET"],
+            "about":"Un reloj.","screenshots":["$shot","https://example.com/x.png","$shot.gif"]}]}""").apps.single()
+        assertEquals("Zirakusa", rich.developer); assertEquals(26, rich.minSdk)
+        assertEquals(listOf("android.permission.INTERNET"), rich.permissions)
+        assertEquals("Un reloj.", rich.about); assertEquals(listOf(shot), rich.screenshots)
+        // Wrong values are ignored; the app still shows.
+        val odd = CatalogParser.parse("""{"apps":[${good.dropLast(1)},"minSdk":"26","screenshots":"x","permissions":5}]}""")
+        assertEquals(emptyList<String>(), odd.skipped)
+        assertEquals(0, odd.apps.single().minSdk); assertEquals(emptyList<String>(), odd.apps.single().screenshots)
+    }
+
     @Test fun notesAreOptional() {
         val c = CatalogParser.parse("""{"apps":[${good.replace(Regex("\"notes\":\"[^\"]*\","), "")}]}""")
         assertEquals("", c.apps.single().notes)

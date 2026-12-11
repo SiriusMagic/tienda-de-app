@@ -4,6 +4,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -25,6 +27,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -76,15 +79,65 @@ import com.zirakusa.tienda.ui.theme.StoreColors
     }
 }
 
-/** Details: what changed in the new version, and «Desinstalar» next to the main button (like a store's app page). */
+/**
+ * Details, like a store's app page: the real screenshots, the facts (version, size, requirements, developer), the
+ * description, what is new, the permissions, and the buttons. Only what the catalog really has is shown: no download
+ * counts and no ratings (Tienda has no statistics or reviews).
+ */
 @Composable private fun Details(state: StoreState, row: AppRow, self: Boolean) {
-    Column(Modifier.padding(start = 6.dp, end = 6.dp, top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(stringResource(R.string.notes_title, row.app.versionName), fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = StoreColors.AccentText)
-        Text(row.app.notes.ifBlank { stringResource(R.string.no_notes) }, fontSize = 14.sp, lineHeight = 20.sp)
+    val app = row.app
+    Column(Modifier.padding(start = 6.dp, end = 6.dp, top = 12.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        if (app.screenshots.isNotEmpty()) LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            items(app.screenshots) { url -> Screenshot(state, url, app.name) }
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Fact(R.string.version_label, app.versionName)
+            Formats.size(app.size).takeIf { it.isNotEmpty() }?.let { Fact(R.string.size_label, it) }
+            requirements(app.minSdk)?.let { Fact(R.string.requires_label, it) }
+            app.developer.takeIf { it.isNotBlank() }?.let { Fact(R.string.developer_label, it) }
+        }
+        if (app.about.isNotBlank()) Section(stringResource(R.string.about_title)) { Body(app.about) }
+        Section(stringResource(R.string.notes_title, app.versionName)) { Body(app.notes.ifBlank { stringResource(R.string.no_notes) }) }
+        Section(stringResource(R.string.permissions_title)) {
+            Body(if (app.permissions.isEmpty()) stringResource(R.string.no_permissions)
+                 else app.permissions.joinToString("\n") { Formats.permissionName(it) })
+        }
         if (row.installed != null && !self) Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Pill(R.string.uninstall, outlined = true, modifier = Modifier.weight(1f), enabled = !state.busy) { state.uninstall(row) }
             Pill(if (row.state == RowState.UPDATE) R.string.update else R.string.open, modifier = Modifier.weight(1f), enabled = !state.busy) { state.act(row) }
         }
+    }
+}
+
+@Composable private fun Section(title: String, content: @Composable () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(title, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = StoreColors.AccentText)
+        content()
+    }
+}
+
+@Composable private fun Body(text: String) = Text(text, fontSize = 14.sp, lineHeight = 20.sp)
+
+@Composable private fun Fact(label: Int, value: String) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(stringResource(label), color = StoreColors.Muted, fontSize = 14.sp)
+        Text(value, fontSize = 14.sp, textAlign = TextAlign.End, modifier = Modifier.padding(start = 12.dp))
+    }
+}
+
+/** «SO requerido»: the Android version when known, else the API level; null when the catalog has none. */
+@Composable private fun requirements(api: Int): String? = when {
+    api <= 0 -> null
+    Formats.androidVersion(api).isEmpty() -> stringResource(R.string.requires_api, api)
+    else -> stringResource(R.string.requires_android, Formats.androidVersion(api))
+}
+
+/** One real screenshot, in its own shape (phones are tall); nothing while it loads or when it cannot be fetched. */
+@Composable private fun Screenshot(state: StoreState, url: String, name: String) {
+    val bitmap by produceState<ImageBitmap?>(null, url) { value = state.screenshot(url)?.asImageBitmap() }
+    bitmap?.let { b ->
+        Image(b, stringResource(R.string.screenshot_of, name),
+            Modifier.height(280.dp).aspectRatio((b.width.toFloat() / b.height).coerceIn(0.4f, 1.2f)).clip(RoundedCornerShape(14.dp)))
     }
 }
 

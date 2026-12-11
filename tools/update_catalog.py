@@ -156,6 +156,46 @@ def notes(folder, version):
     return out if len(out) <= 160 else out[:157].rstrip() + "…"
 
 
+DEVELOPER = "Zirakusa"  # el nombre del paquete de la familia (com.zirakusa.*); cambiarlo aquí cambia la ficha
+
+
+def facts(tool, apk):
+    """Real facts from the APK: the lowest Android it runs on, and the permissions it asks for (no guesses)."""
+    out = subprocess.run([tool, "dump", "badging", apk], capture_output=True, text=True, check=True).stdout
+    sdk = re.search(r"minSdkVersion:'(\d+)'", out)
+    perms = re.findall(r"uses-permission: name='([^']+)'", out)
+    return (int(sdk.group(1)) if sdk else 0), sorted(set(perms))
+
+
+def about(folder):
+    """The first paragraph of the app's own README (after its title), as the app's description; empty if none."""
+    path = os.path.join(folder, "README.md")
+    if not os.path.exists(path):
+        return ""
+    lines = open(path, encoding="utf-8").read().splitlines()
+    para = []
+    for line in lines:
+        text = line.strip()
+        if not text or text.startswith("#"):
+            if para:
+                break
+            continue
+        if text.startswith(("|", "- ", "* ", "```", ">")):
+            break
+        para.append(text)
+    text = re.sub(r"[`*_]|\[([^\]]+)\]\([^)]+\)", lambda m: m.group(1) if m.group(0).startswith("[") else "", " ".join(para))
+    return text.strip()[:600]
+
+
+def screenshots(folder, repo):
+    """Real screenshots the app keeps in store/screenshots/ (PNG or JPG), as raw URLs. None yet means none shown."""
+    folder_shots = os.path.join(folder, "store", "screenshots")
+    if not os.path.isdir(folder_shots):
+        return []
+    names = sorted(n for n in os.listdir(folder_shots) if n.lower().endswith((".png", ".jpg")))[:8]
+    return [f"{BASE}{repo}/main/store/screenshots/{n}" for n in names]
+
+
 def main():
     check = "--check" in sys.argv
     tool = aapt2()
@@ -191,11 +231,14 @@ def main():
         if not os.path.exists(icon_path) or open(icon_path, "rb").read() != png:
             with open(icon_path, "wb") as f:
                 f.write(png)
+        min_sdk, permissions = facts(tool, apk_path) if tool else (0, [])
         apps.append({
             "id": app_id, "name": name, "package": pkg, "versionCode": code, "versionName": vname,
             "apk": url, "notes": notes(folder, vname), "color": color,
             "size": os.path.getsize(apk_path), "category": CATEGORIES[app_id],
             "icon": f"{BASE}{STORE_REPO}/main/icons/{app_id}.png",
+            "developer": DEVELOPER, "minSdk": min_sdk, "permissions": permissions,
+            "about": about(folder), "screenshots": screenshots(folder, repo),
         })
     catalog = {"format": 1, "apps": apps}
     with open(os.path.join(ROOT, "catalog.json"), "w", encoding="utf-8") as f:

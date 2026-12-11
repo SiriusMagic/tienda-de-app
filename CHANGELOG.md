@@ -1,3 +1,13 @@
+# Tienda 0.5.0 (Store)
+
+- **Ficha de cada app, como una tienda:** al tocar una app se ven sus capturas (si la app las publica), la versión, el
+  tamaño, el SO requerido (la versión mínima de Android), el desarrollador, «Acerca de esta app» (la primera frase del
+  README de la app), las novedades y los permisos que pide.
+- **Solo datos reales:** nada de descargas, valoraciones ni opiniones: Tienda no tiene estadísticas ni servidor de
+  opiniones, así que esos apartados no aparecen. Cada dato sale del APK, del repositorio o del catálogo.
+- El catálogo (`catalog.json`) guarda la versión mínima y los permisos, leídos del APK con `aapt2`, y las capturas que
+  cada app tenga en `store/screenshots/`. Las capturas solo se descargan de GitHub, como los iconos.
+
 # Tienda 0.4.1 (Store)
 
 - **Apps en Git LFS**: Teléfono, SMS, Reloj, Redes, Nivel y Galería guardan su APK en Git LFS. Tienda ahora también

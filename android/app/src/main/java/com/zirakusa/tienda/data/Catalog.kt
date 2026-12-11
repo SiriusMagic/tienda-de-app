@@ -20,6 +20,13 @@ data class CatalogApp(
     val size: Long = 0,
     val category: String = "",
     val icon: String? = null,
+    /** The store page: who publishes it, the lowest Android (0 = unknown), what it asks for, its README's first paragraph and
+     *  its real screenshots (PNG/JPG on [AllowedHost], at most 8). Everything optional; nothing here is invented. */
+    val developer: String = "",
+    val minSdk: Int = 0,
+    val permissions: List<String> = emptyList(),
+    val about: String = "",
+    val screenshots: List<String> = emptyList(),
 )
 
 /** The apps that passed every check, and what was wrong with the ones left out (for the log of an agent, not the user). */
@@ -39,6 +46,7 @@ object CatalogParser {
     private val VERSION = Regex("^[0-9A-Za-z][0-9A-Za-z.+\\-]{0,31}$")
     const val MAX_BYTES = 512 * 1024
     private const val MAX_APPS = 200
+    private val PERMISSION = Regex("^[A-Za-z][A-Za-z0-9_.]{0,119}$")
 
     fun parse(text: String): Catalog {
         if (text.length > MAX_BYTES) throw CatalogException("catalog too big")
@@ -84,6 +92,18 @@ object CatalogParser {
         val size = (o.opt("size") as? Number)?.toLong()?.takeIf { it in 1..ApkCheck.MAX_BYTES } ?: 0L
         val category = (o.opt("category") as? String).orEmpty().trim().take(30)
         val icon = (o.opt("icon") as? String)?.trim()?.takeIf { AllowedHost.allowed(it) && it.lowercase().endsWith(".png") }
-        return CatalogApp(id, name, pkg, code, versionName, apk, notes, color, size, category, icon)
+        val developer = (o.opt("developer") as? String).orEmpty().trim().take(40)
+        val minSdk = (o.opt("minSdk") as? Number)?.toInt()?.takeIf { it in 1..200 } ?: 0
+        val permissions = o.optJSONArray("permissions")?.let { list ->
+            (0 until minOf(list.length(), 60)).mapNotNull { list.optString(it, null)?.trim()?.takeIf { p -> PERMISSION.matches(p) } }
+        }.orEmpty().distinct()
+        val about = (o.opt("about") as? String).orEmpty().trim().take(600)
+        val screenshots = o.optJSONArray("screenshots")?.let { list ->
+            (0 until minOf(list.length(), 8)).mapNotNull { list.optString(it, null)?.trim()?.takeIf { u ->
+                AllowedHost.allowed(u) && (u.lowercase().endsWith(".png") || u.lowercase().endsWith(".jpg"))
+            } }
+        }.orEmpty()
+        return CatalogApp(id, name, pkg, code, versionName, apk, notes, color, size, category, icon,
+            developer, minSdk, permissions, about, screenshots)
     }
 }

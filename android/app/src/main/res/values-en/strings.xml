@@ -63,4 +63,14 @@
     <string name="verified">Verified</string>
     <string name="downloading_of">%1$d%% of %2$s</string>
     <string name="accent_green">Green</string>
+    <string name="version_label">Version</string>
+    <string name="size_label">Size</string>
+    <string name="requires_label">Requires</string>
+    <string name="requires_android">Android %1$s and later</string>
+    <string name="requires_api">Android (API %1$d) and later</string>
+    <string name="developer_label">Developer</string>
+    <string name="about_title">About this app</string>
+    <string name="permissions_title">Permissions</string>
+    <string name="no_permissions">None</string>
+    <string name="screenshot_of">Screenshot of %1$s</string>
 </resources>

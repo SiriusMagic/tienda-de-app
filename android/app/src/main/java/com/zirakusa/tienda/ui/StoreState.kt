@@ -54,6 +54,8 @@ interface Engine {
     fun ownFingerprint(): String?
     /** The app's icon: the installed one, else the catalog's PNG (kept in the cache); null = show the initial. */
     suspend fun icon(app: CatalogApp): android.graphics.Bitmap?
+    /** One real screenshot of the store page (PNG/JPG on [AllowedHost], kept in the cache); null = not shown. */
+    suspend fun screenshot(url: String): android.graphics.Bitmap?
     /** Android's «¿Desinstalar?» for [packageName] (only ever after a tap; the person confirms in Android's dialog). */
     fun uninstall(packageName: String)
 }
@@ -152,6 +154,8 @@ class StoreState(private val engine: Engine, private val scope: CoroutineScope, 
     fun allowInstalls() = engine.allowInstalls()
 
     suspend fun icon(app: CatalogApp) = engine.icon(app)
+
+    suspend fun screenshot(url: String) = engine.screenshot(url)
 
     /** «Desinstalar» in a row's details (never Store itself, never while installing). */
     fun uninstall(row: AppRow) { if (!busy && row.installed != null && row.app.packageName != selfPackage) engine.uninstall(row.app.packageName) }

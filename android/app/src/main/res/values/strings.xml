@@ -64,4 +64,14 @@
     <string name="verified">Verificada</string>
     <string name="downloading_of">%1$d %% de %2$s</string>
     <string name="accent_green">Verde</string>
+    <string name="version_label">Versión</string>
+    <string name="size_label">Tamaño</string>
+    <string name="requires_label">SO requerido</string>
+    <string name="requires_android">Android %1$s y versiones posteriores</string>
+    <string name="requires_api">Android (API %1$d) y versiones posteriores</string>
+    <string name="developer_label">Desarrollador</string>
+    <string name="about_title">Acerca de esta app</string>
+    <string name="permissions_title">Permisos</string>
+    <string name="no_permissions">Ninguno</string>
+    <string name="screenshot_of">Captura de %1$s</string>
 </resources>
