@@ -24,7 +24,7 @@
     <string name="catalog_network">The catalog could not be loaded. Check the connection and tap Reload.</string>
     <string name="catalog_invalid">The downloaded catalog is not valid. Try again later.</string>
     <string name="fail_network">%1$s could not be downloaded. Check the connection and try again.</string>
-    <string name="fail_bad_host">%1$s was not downloaded: the address is not on raw.githubusercontent.com.</string>
+    <string name="fail_bad_host">%1$s was not downloaded: the address is not on GitHub (raw or media).</string>
     <string name="fail_too_big">%1$s was not installed: the file is too big.</string>
     <string name="fail_unreadable">%1$s was not installed: the file is not a valid APK or its signature could not be read.</string>
     <string name="fail_wrong_package">%1$s was not installed: the APK belongs to another app (its package is not the catalog\'s).</string>
@@ -48,7 +48,7 @@
     <string name="check_on_open_hint">Downloads the catalog every time you open Store. Off, it uses the last one until you tap Reload.</string>
     <string name="about_version">Store %1$s</string>
     <string name="about_signature">Signature (SHA‑256). Store only installs apps with this same signature:</string>
-    <string name="about_privacy">No ads or analytics. Store sends nothing: it only downloads the catalog and the apps from raw.githubusercontent.com.</string>
+    <string name="about_privacy">No ads or analytics. Store sends nothing: it only downloads the catalog and the apps from GitHub (raw and media).</string>
     <string name="icon_title">App icon</string>
     <string name="icon_spark">Star</string>
     <string name="icon_astronaut">Astronaut</string>

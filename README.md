@@ -4,23 +4,23 @@ Instala y actualiza las apps de la familia (Stone, Stone Video, Gateway Hub, Tel
 Clima, Cámara, QR, Redes, Brújula, Nivel, Calculadora, Filem, Luma, Inicio y la propia Tienda) desde sus repos de GitHub,
 sin copiar APK a mano.
 
-## Estado (0.1.0)
+## Estado (0.4.1)
 
 - **Apps:** una fila por app con su color, «Instalada 0.3.1 · Nueva 0.3.2» y el botón **Instalar**, **Actualizar** o
   **Abrir**. Al tocar una fila, sus novedades.
 - **Actualizar todo:** una app tras otra (Tienda, la última). **Recargar** con el botón o deslizando hacia abajo.
-- **Seguro:** solo descarga de `raw.githubusercontent.com` por https. Antes de instalar comprueba que el APK es la app y
+- **Seguro:** solo descarga de `raw.githubusercontent.com` (y de `media.githubusercontent.com`, para los APK en Git LFS) por https. Antes de instalar comprueba que el APK es la app y
   la versión del catálogo y que está **firmado igual que Tienda**; si no, no se instala y lo explica. El APK descargado
   se borra siempre.
 - Sin anuncios ni estadísticas.
 
-APK: [`android/Tienda-0.1.0.apk`](android/Tienda-0.1.0.apk) (`com.zirakusa.tienda`, firmado como el resto de la familia).
+APK: [`android/Tienda-0.4.1.apk`](android/Tienda-0.4.1.apk) (`com.zirakusa.tienda`, firmado como el resto de la familia).
 
 ## Primeros pasos
 
 1. Este repo ya se llama `tienda-de-app` en GitHub (antes `Contactos-mcp`). La app prueba primero el nombre nuevo y
    después el viejo, así que funcionan las dos.
-2. **Instala Tienda a mano una vez**: descarga `android/Tienda-0.1.0.apk` en el teléfono y ábrelo.
+2. **Instala Tienda a mano una vez**: descarga `android/Tienda-0.4.1.apk` en el teléfono y ábrelo.
 3. Al pulsar Instalar o Actualizar por primera vez, Tienda te lleva a Ajustes: **permite «Instalar apps desconocidas»**
    para Tienda. Desde ahí, Tienda se actualiza sola (con un toque) como las demás.
 

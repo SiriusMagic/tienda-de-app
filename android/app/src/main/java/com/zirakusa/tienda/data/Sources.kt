@@ -3,11 +3,14 @@ package com.zirakusa.tienda.data
 import java.net.URI
 
 /**
- * The only place Tienda may talk to: [HOST], over https. Every URL (catalog, APKs, redirects) passes through [allowed]
- * before a request goes out; anything else is refused.
+ * The only places Tienda may talk to, over https: [RAW] (plain files) and [MEDIA] (the real content of files kept with
+ * Git LFS, which raw serves only as a pointer). Both are GitHub's own. Every URL (catalog, APKs, redirects) passes
+ * through [allowed] before a request goes out; anything else is refused.
  */
 object AllowedHost {
-    const val HOST = "raw.githubusercontent.com"
+    const val RAW = "raw.githubusercontent.com"
+    const val MEDIA = "media.githubusercontent.com"
+    val HOSTS = setOf(RAW, MEDIA)
 
     fun allowed(url: String): Boolean {
         if (url.length > 2048 || url.any { it.isWhitespace() || it.code < 0x20 }) return false
@@ -15,14 +18,14 @@ object AllowedHost {
         return uri.isAbsolute && !uri.isOpaque &&
             uri.scheme.equals("https", ignoreCase = true) &&
             uri.rawUserInfo == null &&
-            uri.host?.equals(HOST, ignoreCase = true) == true &&
+            uri.host?.lowercase() in HOSTS &&
             (uri.port == -1 || uri.port == 443) &&
             uri.rawPath.orEmpty().startsWith("/") && !uri.rawPath.contains("/../") && uri.rawPath.length > 1
     }
 }
 
 /**
- * Where the catalog lives. [BASE] is the one constant: the family's GitHub account on [AllowedHost.HOST]. The repo was
+ * Where the catalog lives. [BASE] is the one constant: the family's GitHub account on [AllowedHost.RAW]. The repo was
  * renamed from Contactos-mcp to tienda-de-app, so the new name is tried first and the old one second.
  */
 object Sources {

@@ -11,8 +11,9 @@
 - Reglas puras (catálogo, versiones y estado de cada fila, direcciones permitidas, orden de «Actualizar todo», firma)
   en `data/`, sin Android y con pruebas. Las pantallas solo pintan y avisan. Todo lo de Android vive en `Platform`,
   `Installer`, `Net` y `AndroidEngine`.
-- Internet: solo `Net`, solo https y solo `raw.githubusercontent.com` (`AllowedHost`, también en cada redirección).
-  Nunca otra dirección, aunque venga en el catálogo. La dirección base es una sola constante (`Sources.BASE`).
+- Internet: solo `Net`, solo https y solo `raw.githubusercontent.com` y `media.githubusercontent.com/media/` (este último
+  solo para los APK que Git LFS guarda; `AllowedHost`, también en cada redirección). Nunca otra dirección, aunque venga en
+  el catálogo. La dirección base es una sola constante (`Sources.BASE`).
 - Firma obligatoria: antes de instalar, `ApkCheck.verify` (mismo paquete, mismo versionCode y exactamente la misma firma
   que Tienda). **Nunca** se instala algo con otra firma, ni se añade una forma de saltarse la comprobación.
 - Tienda nunca instala sola: siempre tras un toque del usuario («Instalar», «Actualizar», «Actualizar todo»), con el

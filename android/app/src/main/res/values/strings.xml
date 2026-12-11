@@ -25,7 +25,7 @@
     <string name="catalog_network">No se pudo cargar el catálogo. Revisa la conexión y toca Recargar.</string>
     <string name="catalog_invalid">El catálogo descargado no es válido. Inténtalo más tarde.</string>
     <string name="fail_network">No se pudo descargar %1$s. Revisa la conexión e inténtalo otra vez.</string>
-    <string name="fail_bad_host">%1$s no se descargó: la dirección no es de raw.githubusercontent.com.</string>
+    <string name="fail_bad_host">%1$s no se descargó: la dirección no es de GitHub (raw o media).</string>
     <string name="fail_too_big">%1$s no se instaló: el archivo es demasiado grande.</string>
     <string name="fail_unreadable">%1$s no se instaló: el archivo no es un APK válido o no se pudo leer su firma.</string>
     <string name="fail_wrong_package">%1$s no se instaló: el APK es de otra app (su paquete no es el del catálogo).</string>
@@ -49,7 +49,7 @@
     <string name="check_on_open_hint">Descarga el catálogo cada vez que abres Store. Si lo apagas, usa el último hasta que toques Recargar.</string>
     <string name="about_version">Store %1$s</string>
     <string name="about_signature">Firma (SHA‑256). Store solo instala apps con esta misma firma:</string>
-    <string name="about_privacy">Sin anuncios ni estadísticas. Store no envía nada: solo descarga el catálogo y las apps de raw.githubusercontent.com.</string>
+    <string name="about_privacy">Sin anuncios ni estadísticas. Store no envía nada: solo descarga el catálogo y las apps de GitHub (raw y media).</string>
     <string name="icon_title">Icono de la app</string>
     <string name="icon_spark">Estrella</string>
     <string name="icon_astronaut">Astronauta</string>

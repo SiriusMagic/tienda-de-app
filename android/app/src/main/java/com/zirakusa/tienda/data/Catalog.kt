@@ -75,7 +75,7 @@ object CatalogParser {
         val code = codeValue.toLong().also { require(it > 0) { "bad versionCode" } }
         val versionName = text("versionName").also { require(VERSION.matches(it)) { "bad versionName" } }
         val apk = text("apk").also {
-            require(AllowedHost.allowed(it)) { "apk not on ${AllowedHost.HOST}" }
+            require(AllowedHost.allowed(it)) { "apk not on an allowed GitHub host" }
             require(it.lowercase().endsWith(".apk")) { "apk is not an .apk" }
         }
         val notes = (o.opt("notes") as? String).orEmpty().trim().take(500)

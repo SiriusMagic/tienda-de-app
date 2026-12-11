@@ -26,6 +26,8 @@ import icons  # tools/icons.py: el icono de fábrica de cada app como PNG (pip i
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.dirname(ROOT)  # las carpetas de la familia viven junto a esta
 BASE = "https://raw.githubusercontent.com/SiriusMagic/"  # el mismo que Sources.BASE en la app
+# Las APK que Git LFS guarda: raw.githubusercontent.com solo devuelve el puntero, así que van por aquí (AllowedHost.MEDIA).
+LFS_BASE = "https://media.githubusercontent.com/media/SiriusMagic/"
 
 # id, nombre, carpeta local, repo en GitHub, carpeta del APK, nombre del APK (con {v}), paquete, color
 APPS = [
@@ -94,6 +96,21 @@ def from_gradle(folder, module):
     return pkg, code, name
 
 
+def apk_url(repo, apk_dir, file_name):
+    """La dirección pública del APK. GitHub guarda algunos en LFS: raw devuelve entonces solo el puntero de 132 bytes,
+    así que se mira lo que sirve raw (no el repo local, que puede ir por delante) y, si es puntero, se usa media."""
+    rel = f"{apk_dir}/{file_name}"
+    raw = f"{BASE}{repo}/main/{rel}"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(raw, headers={"Range": "bytes=0-63"}), timeout=30) as r:
+            head = r.read(64)
+    except urllib.error.HTTPError:
+        return raw  # no existe aún: el --check lo dirá
+    if head.startswith(b"version https://git-lfs.github.com/spec/"):
+        return f"{LFS_BASE}{repo}/main/{rel}"
+    return raw
+
+
 def find_apk(folder, apk_dir, pattern):
     regex = re.compile("^" + re.escape(pattern).replace(re.escape("{v}"), r"([0-9][0-9.]*)") + "$")
     found = []
@@ -160,7 +177,7 @@ def main():
         pkg, code, vname = badging(tool, apk_path) if tool else from_gradle(folder, apk_dir)
         if pkg != package or vname != version:
             raise SystemExit(f"{file_name}: es {pkg} {vname}, se esperaba {package} {version}")
-        url = f"{BASE}{repo}/main/{apk_dir}/{file_name}"
+        url = apk_url(repo, apk_dir, file_name)
         if check:
             try:
                 status = urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30).status
