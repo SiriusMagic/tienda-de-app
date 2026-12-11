@@ -11,8 +11,9 @@
 - Reglas puras (catálogo, versiones y estado de cada fila, direcciones permitidas, orden de «Actualizar todo», firma)
   en `data/`, sin Android y con pruebas. Las pantallas solo pintan y avisan. Todo lo de Android vive en `Platform`,
   `Installer`, `Net` y `AndroidEngine`.
-- Internet: solo `Net`, solo https y solo `raw.githubusercontent.com` (`AllowedHost`, también en cada redirección).
-  Nunca otra dirección, aunque venga en el catálogo. La dirección base es una sola constante (`Sources.BASE`).
+- Internet: solo `Net`, solo https y solo `raw.githubusercontent.com` y `media.githubusercontent.com/media/` (este último
+  solo para los APK que Git LFS guarda; `AllowedHost`, también en cada redirección). Nunca otra dirección, aunque venga en
+  el catálogo. La dirección base es una sola constante (`Sources.BASE`).
 - Firma obligatoria: antes de instalar, `ApkCheck.verify` (mismo paquete, mismo versionCode y exactamente la misma firma
   que Tienda). **Nunca** se instala algo con otra firma, ni se añade una forma de saltarse la comprobación.
 - Tienda nunca instala sola: siempre tras un toque del usuario («Instalar», «Actualizar», «Actualizar todo»), con el
@@ -20,5 +21,5 @@
 - «Desinstalar» solo abre el diálogo de Android tras un toque (la persona confirma ahí); nunca para Store misma.
 - Privacidad: sin anuncios ni estadísticas; solo guarda el último catálogo (fuera de copias). No envía nada.
 - Prohibido: `eval`, motores de scripts, `QUERY_ALL_PACKAGES`, SQL concatenado.
-- Firma: la de depuración del entorno, igual que el resto de la familia y Gateway Hub.
+- Firma: la de depuración del entorno, igual que el resto de la familia.
 - Toda función nueva de la familia llega con su herramienta MCP y su intención en Arka, o con su motivo en `laucher-mcp/MCP-MAPA.md` (`FAMILIA.md` §13). Tienda no tiene Modo MCP a propósito.

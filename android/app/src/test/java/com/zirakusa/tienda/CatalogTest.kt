@@ -89,7 +89,10 @@ class CatalogTest {
         val c = CatalogParser.parse(file.readText())
         assertEquals(emptyList<String>(), c.skipped)
         assertEquals(20, c.apps.size)
-        assertTrue(c.apps.all { AllowedHost.allowed(it.apk) && it.apk.startsWith("https://raw.githubusercontent.com/SiriusMagic/") })
+        assertTrue(c.apps.all {
+            AllowedHost.allowed(it.apk) && (it.apk.startsWith("https://raw.githubusercontent.com/SiriusMagic/") ||
+                it.apk.startsWith("https://media.githubusercontent.com/media/SiriusMagic/"))
+        })
         assertTrue(c.apps.all { it.apk.endsWith("-${it.versionName}.apk") || it.apk.endsWith("-${it.versionName}-optimized.apk") })
         assertEquals("com.zirakusa.tienda", c.apps.last().packageName)
         assertTrue(c.apps.all { it.size > 0 && it.category.isNotBlank() })

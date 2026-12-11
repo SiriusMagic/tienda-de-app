@@ -1,3 +1,9 @@
+# Tienda 0.4.1 (Store)
+
+- **Apps en Git LFS**: Teléfono, SMS, Reloj, Redes, Nivel y Galería guardan su APK en Git LFS. Tienda ahora también
+  descarga de `media.githubusercontent.com` (solo esa ruta `/media/`, por https), y `catalog.json` apunta ahí esos APK.
+  Antes no se podían instalar: `raw` solo devuelve el puntero de LFS, no el APK.
+
 # Tienda 0.4.0 (Store)
 
 - **Ajustes de Stone, compartidos por toda la familia** (módulo `familia`, el mismo código en todas las apps): Ajustes

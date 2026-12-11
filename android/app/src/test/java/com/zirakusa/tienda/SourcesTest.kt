@@ -34,6 +34,18 @@ class SourcesTest {
         ).forEach { assertFalse(it, AllowedHost.allowed(it)) }
     }
 
+    /** Git LFS files come from media.githubusercontent.com (the path has «/media/»); only that exact host is added. */
+    @Test fun lfsHostIsAllowedAndNothingElseIs() {
+        assertTrue(AllowedHost.allowed("https://media.githubusercontent.com/media/SiriusMagic/Reloj-mcp/main/android/Reloj-0.8.0.apk"))
+        listOf(
+            "https://media.githubusercontent.com.evil.com/media/a.apk",
+            "https://evil.com/media.githubusercontent.com/a.apk",
+            "https://media.githubusercontent.com@evil.com/a.apk",
+            "http://media.githubusercontent.com/media/a.apk",
+            "https://media.githubusercontent.com:8443/media/a.apk",
+        ).forEach { assertFalse(it, AllowedHost.allowed(it)) }
+    }
+
     @Test fun catalogTriesTheNewRepoNameFirst() {
         assertEquals(listOf(
             "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/catalog.json",

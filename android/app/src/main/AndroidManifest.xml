@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Only to download catalog.json and the family's APKs from raw.githubusercontent.com (https). -->
+    <!-- Only to download catalog.json and the family's APKs from raw.githubusercontent.com and media.githubusercontent.com (https). -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Only to know whether the network is Wi‑Fi (Ajustes › «Solo con Wi‑Fi»). -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
