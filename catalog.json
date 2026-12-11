@@ -12,7 +12,29 @@
       "color": "#8E7CF0",
       "size": 12346990,
       "category": "Música",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/stone.png"
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/stone.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING",
+        "android.permission.INTERNET",
+        "android.permission.MANAGE_EXTERNAL_STORAGE",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.WAKE_LOCK",
+        "android.permission.WRITE_SETTINGS",
+        "com.zirakusa.stone.kotlin.preview.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "about": "Reproductor de música y video para Android (Kotlin + Jetpack Compose + Media3). Sus herramientas MCP llegan a Arka (Gateway Hub) solo por IPC nativo firmado: sin servidor, relay ni tokens.",
+      "screenshots": []
     },
     {
       "id": "stone-video",
@@ -25,7 +47,27 @@
       "color": "#E85D9A",
       "size": 4834571,
       "category": "Video",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/stone-video.png"
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/stone-video.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.INTERNET",
+        "android.permission.MANAGE_EXTERNAL_STORAGE",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.WAKE_LOCK",
+        "android.permission.WRITE_SETTINGS",
+        "com.zirakusa.stone.video.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "about": "Reproductor de video para Android con servidor MCP, hecho a partir de Stone 1.7.23.",
+      "screenshots": []
     },
     {
       "id": "gateway-hub",
@@ -51,7 +93,20 @@
       "color": "#4CE08A",
       "size": 2204983,
       "category": "Comunicación",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/telefono.png"
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/telefono.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.CALL_PHONE",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.READ_CALL_LOG",
+        "android.permission.READ_CONTACTS",
+        "android.permission.READ_PHONE_STATE",
+        "android.permission.WRITE_CONTACTS",
+        "com.zirakusa.telefono.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "about": "Marcador y llamadas recientes para Android en negro con acento verde. Parte de la familia de Stone, Luma, Calculadora, Notas, Filem, Brújula, Nivel, Reloj, Calendario, Inicio, QR, Clima, Redes, Contactos y Cámara. Por MCP tu IA ve tus llamadas y puede pedirte que llames a alguien; nunca marca, contesta ni cuelga.",
+      "screenshots": []
     },
     {
       "id": "sms",
@@ -64,7 +119,19 @@
       "color": "#4FC3F7",
       "size": 1721737,
       "category": "Comunicación",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/sms.png"
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/sms.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.READ_CONTACTS",
+        "android.permission.READ_SMS",
+        "android.permission.RECEIVE_SMS",
+        "android.permission.SEND_SMS",
+        "com.zirakusa.sms.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "about": "Mensajes de texto para Android en negro con acento azul. Parte de la familia de Stone, Luma, Calculadora, Notas, Filem, Brújula, Nivel, Reloj, Calendario, Inicio, QR, Clima, Redes, Contactos, Cámara y Teléfono. Por MCP tu IA lee tus mensajes sin códigos de verificación y puede proponerte un mensaje; nunca envía sola.",
+      "screenshots": []
     },
     {
       "id": "reloj",
@@ -77,7 +144,23 @@
       "color": "#FF9A1F",
       "size": 1897721,
       "category": "Herramientas",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/reloj.png"
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/reloj.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.USE_EXACT_ALARM",
+        "android.permission.USE_FULL_SCREEN_INTENT",
+        "android.permission.VIBRATE",
+        "android.permission.WAKE_LOCK",
+        "com.zirakusa.reloj.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "about": "Reloj, alarmas, reloj mundial, temporizador y cronómetro para Android, en negro con acento naranja. Parte de la familia de Stone, Luma, Calculadora, Notas, Filem y Nivel: tu IA (Claude, ChatGPT…) puede leer y crear tus alarmas por MCP.",
+      "screenshots": []
     },
     {
       "id": "calendario",
@@ -90,7 +173,18 @@
       "color": "#EB4D3D",
       "size": 1881521,
       "category": "Productividad",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/calendario.png"
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/calendario.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.USE_EXACT_ALARM",
+        "com.zirakusa.calendario.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "about": "Calendario para Android en negro con acento rojo. Parte de la familia de Stone, Luma, Calculadora, Notas, Filem, Nivel y Reloj: tu IA (Claude, ChatGPT…) puede leer y crear tus eventos por MCP.",
+      "screenshots": []
     },
     {
       "id": "notas",
@@ -103,7 +197,18 @@
       "color": "#F5C518",
       "size": 16269429,
       "category": "Productividad",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/notas.png"
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/notas.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "com.zirakusa.notas.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "about": "Bloc de notas Android con el aspecto de las notas del teléfono. La meta del proyecto es que una IA (Claude, ChatGPT…) pueda leer y escribir tus notas y tareas por MCP, igual que Stone, Luma y Calculadora.",
+      "screenshots": []
     },
     {
       "id": "clima",
@@ -116,7 +221,16 @@
       "color": "#2F80ED",
       "size": 2005734,
       "category": "El tiempo",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/clima.png"
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/clima.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.INTERNET",
+        "com.zirakusa.clima.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "about": "El tiempo para Android, sobre un cielo que cambia con el clima y la noche, con acento naranja. Parte de la familia de Stone, Luma, Calculadora, Notas, Filem, Brújula, Nivel, Reloj, Calendario, Inicio y QR: tu IA (Claude, ChatGPT…) puede consultar el clima de tus lugares por MCP.",
+      "screenshots": []
     },
     {
       "id": "camara",
@@ -129,7 +243,19 @@
       "color": "#9E9E9E",
       "size": 3035149,
       "category": "Fotografía",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/camara.png"
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/camara.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "com.zirakusa.camara.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "about": "Cámara de fotos y video para Android, con acento amarillo. Parte de la familia de Stone, Luma, Calculadora, Notas, Filem, Brújula, Nivel, Reloj, Calendario, Inicio, QR, Clima, Redes y Contactos. Por MCP tu IA ve los ajustes y la lista de fotos, pero nunca puede hacer fotos ni grabar.",
+      "screenshots": []
     },
     {
       "id": "qr",
@@ -142,7 +268,18 @@
       "color": "#26A69A",
       "size": 3335410,
       "category": "Herramientas",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/qr.png"
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/qr.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.CAMERA",
+        "android.permission.READ_CONTACTS",
+        "android.permission.VIBRATE",
+        "com.zirakusa.qr.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "about": "Lector y creador de códigos QR y de barras para Android, en negro con acento azul. Parte de la familia de Stone, Luma, Calculadora, Notas, Filem, Brújula, Nivel, Reloj, Calendario e Inicio: tu IA (Claude, ChatGPT…) puede leer tu historial y crear códigos por MCP.",
+      "screenshots": []
     },
     {
       "id": "redes",
@@ -155,7 +292,26 @@
       "color": "#2E9E5B",
       "size": 3260795,
       "category": "Herramientas",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/redes.png"
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/redes.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.CAMERA",
+        "android.permission.CHANGE_WIFI_STATE",
+        "android.permission.INTERNET",
+        "android.permission.NEARBY_WIFI_DEVICES",
+        "android.permission.READ_PHONE_STATE",
+        "com.zirakusa.redes.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "about": "Analizador de redes para Android en negro con acento verde. Parte de la familia de Stone, Luma, Calculadora, Notas, Filem, Brújula, Nivel, Reloj, Calendario, Inicio, QR y Clima: tu IA (Claude, ChatGPT…) puede ver tu conexión y tus pruebas de velocidad por MCP.",
+      "screenshots": []
     },
     {
       "id": "brujula",
@@ -168,7 +324,16 @@
       "color": "#FF3B30",
       "size": 1906305,
       "category": "Herramientas",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/brujula.png"
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/brujula.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "com.zirakusa.brujula.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "about": "Brújula Android con el aspecto de la brújula del teléfono (fondo negro, esfera que gira, grados grandes y coordenadas). La meta del proyecto es que una IA (Claude, ChatGPT…) pueda leer el rumbo y la ubicación del teléfono por MCP, igual que Stone, Luma, Calculadora y Notas.",
+      "screenshots": []
     },
     {
       "id": "nivel",
@@ -181,7 +346,15 @@
       "color": "#C6F135",
       "size": 2003953,
       "category": "Herramientas",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/nivel.png"
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/nivel.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.CAMERA",
+        "com.zirakusa.nivel.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "about": "Nivel de burbuja para Android, con fondo azul marino de curvas de nivel y acento lima. Parte de la familia de Stone, Luma, Calculadora, Notas y Filem: tu IA (Claude, ChatGPT…) puede leer la inclinación del teléfono y tus mediciones por MCP.",
+      "screenshots": []
     },
     {
       "id": "calculadora",
@@ -194,20 +367,44 @@
       "color": "#FFB300",
       "size": 1959768,
       "category": "Herramientas",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/calculadora.png"
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/calculadora.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+        "android.permission.INTERNET",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "com.zirakusa.calculadora.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+        "com.zirakusa.family.permission.ACT"
+      ],
+      "about": "Calculadora Android sencilla y exacta. La meta del proyecto es que una IA (Claude, ChatGPT…) pueda usar tu calculadora y consultar su historial, igual que Stone ofrece su música por MCP.",
+      "screenshots": []
     },
     {
       "id": "filem",
       "name": "Filem",
       "package": "com.zirakusa.filem",
-      "versionCode": 11,
-      "versionName": "0.10.0",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Filem.mcp/main/android/Filem-0.10.0.apk",
-      "notes": "Sin Modo MCP, relay ni tokens, Ajustes › «Conexión IPC con Gateway Hub», Sin permiso de internet",
+      "versionCode": 12,
+      "versionName": "0.11.0",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Filem.mcp/main/android/Filem-0.11.0.apk",
+      "notes": "Recargar con barra de carga",
       "color": "#7FD49B",
-      "size": 2467959,
+      "size": 2467963,
       "category": "Archivos",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/filem.png"
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/filem.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.MANAGE_EXTERNAL_STORAGE",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.REQUEST_INSTALL_PACKAGES",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "com.zirakusa.filem.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "about": "Administrador de archivos para Android con servidor MCP, de la familia de Stone, Luma, Calculadora y Notas.",
+      "screenshots": []
     },
     {
       "id": "luma",
@@ -220,7 +417,20 @@
       "color": "#B388FF",
       "size": 6017885,
       "category": "Fotografía",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/luma.png"
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/luma.png",
+      "developer": "Zirakusa",
+      "minSdk": 29,
+      "permissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "app.luma.gallery.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "about": "Luma es una galería Android local, privada y sin publicidad. La meta del proyecto es que una IA (Claude, ChatGPT…) pueda buscar tus fotos sin verlas: Luma guarda en el teléfono una descripción de cada imagen en forma de vectores y la IA pregunta por texto («la foto del perro en la playa»), igual que Stone ofrece su música por MCP.",
+      "screenshots": []
     },
     {
       "id": "grabadora",
@@ -233,7 +443,21 @@
       "color": "#E53935",
       "size": 1808857,
       "category": "Audio",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/grabadora.png"
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/grabadora.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MICROPHONE",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.RECORD_AUDIO",
+        "com.zirakusa.family.permission.ACT",
+        "com.zirakusa.grabadora.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "about": "Grabadora de sonido para Android, clara u oscura con acento rojo. Parte de la familia de Stone, Luma, Calculadora, Notas, Filem, Nivel, Reloj y las demás: tu IA (Claude, ChatGPT…) puede ver y renombrar tus grabaciones por MCP, nunca grabar ni escuchar.",
+      "screenshots": []
     },
     {
       "id": "tienda",
@@ -246,7 +470,19 @@
       "color": "#3DDC97",
       "size": 1968544,
       "category": "Tienda",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/tienda.png"
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/tienda.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.INTERNET",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.REQUEST_INSTALL_PACKAGES",
+        "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION",
+        "com.zirakusa.tienda.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "about": "Instala y actualiza las apps de la familia (Stone, Stone Video, Gateway Hub, Teléfono, SMS, Reloj, Calendario, Notas, Clima, Cámara, QR, Redes, Brújula, Nivel, Calculadora, Filem, Luma y la propia Tienda) desde sus repos de GitHub, sin copiar APK a mano.",
+      "screenshots": []
     }
   ]
 }
