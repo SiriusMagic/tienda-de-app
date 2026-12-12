@@ -12,7 +12,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -41,11 +40,12 @@ import com.zirakusa.tienda.data.RowState
 import com.zirakusa.tienda.ui.Job
 import com.zirakusa.tienda.ui.Phase
 import com.zirakusa.tienda.ui.StoreState
+import com.zirakusa.tienda.ui.components.SegmentBar
 import com.zirakusa.tienda.ui.theme.StoreColors
 
 /**
- * One app, like a store: its icon (a ring around it while it downloads), name, category and version, and small chips
- * (size, «Verificada»); a rounded button on the right. A tap opens its details: what is new, «Desinstalar» and the button.
+ * One app, like a store: its icon, name, category and version, and small chips
+ * (size, «Verificada»), a segment bar while it downloads; a rounded button on the right. A tap opens its details: what is new, «Desinstalar» and the button.
  */
 @Composable fun AppRowView(state: StoreState, row: AppRow) {
     val app = row.app
@@ -56,7 +56,7 @@ import com.zirakusa.tienda.ui.theme.StoreColors
     Column(Modifier.fillMaxWidth().familiaSurface(Familia.surface, RoundedCornerShape(22.dp), if (open) StoreColors.Card else Color.Transparent)
         .clickable { state.toggleNotes(row) }.padding(horizontal = 6.dp, vertical = 10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            AppIcon(state, row, 56.dp, job)
+            AppIcon(state, row, 56.dp)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(app.name, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(subtitle(row, self), color = StoreColors.Muted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -70,6 +70,9 @@ import com.zirakusa.tienda.ui.theme.StoreColors
                         }
                     }
                 }
+                // Mientras se descarga, segmentos que siguen el avance real; al comprobar e instalar, solo laten.
+                if (job != null) SegmentBar(job.progress.takeIf { job.phase == Phase.DOWNLOADING && it > 0f },
+                    Modifier.padding(top = 4.dp), segments = 16, height = 5.dp, color = StoreColors.Accent, track = StoreColors.Chip)
             }
             when {
                 job?.phase == Phase.DOWNLOADING || queued -> Pill(R.string.cancel, outlined = true, onClick = state::cancel)
@@ -143,16 +146,11 @@ import com.zirakusa.tienda.ui.theme.StoreColors
     }
 }
 
-/** The real icon (installed, or the catalog's picture), or the initial on the app's colour; a ring shows the download. */
-@Composable fun AppIcon(state: StoreState, row: AppRow, size: Dp, job: Job?) {
+/** The real icon (installed, or the catalog's picture), or the initial on the app's colour. */
+@Composable fun AppIcon(state: StoreState, row: AppRow, size: Dp) {
     val icon by produceState<ImageBitmap?>(null, row.app.id, row.app.versionCode, row.installed) { value = state.icon(row.app)?.asImageBitmap() }
     Box(Modifier.size(size + 12.dp), contentAlignment = Alignment.Center) {
-        if (job != null) {
-            if (job.phase == Phase.DOWNLOADING && job.progress > 0f) CircularProgressIndicator(progress = { job.progress }, Modifier.fillMaxSize(),
-                color = StoreColors.Accent, trackColor = StoreColors.Chip, strokeWidth = 3.dp)
-            else CircularProgressIndicator(Modifier.fillMaxSize(), color = StoreColors.Accent, trackColor = StoreColors.Chip, strokeWidth = 3.dp)
-        }
-        val inner = if (job != null) size - 8.dp else size
+        val inner = size
         val shape = RoundedCornerShape(inner * 0.24f)
         icon?.let { Image(it, row.app.name, Modifier.size(inner).clip(shape)) } ?: Box(
             Modifier.size(inner).clip(shape).background(Color(0xFF000000 or row.app.color.toLong())), contentAlignment = Alignment.Center) {

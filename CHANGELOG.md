@@ -1,3 +1,9 @@
+# Tienda 0.5.2
+
+- **Descargas con barra de segmentos:** bajo el nombre de la app, una barra que se va llenando con el avance real de la
+  descarga y un pulso por delante; al comprobar la firma e instalar, solo late. Sustituye al anillo alrededor del icono.
+- Sin herramienta MCP: Tienda no tiene Modo MCP a propósito.
+
 # Tienda 0.5.1 (Store)
 
 - **Arreglo: «Store no se instaló: el archivo no es un APK válido».** La dirección de Store 0.5.0 en el catálogo
