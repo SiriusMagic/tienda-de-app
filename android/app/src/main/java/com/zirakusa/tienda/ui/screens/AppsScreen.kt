@@ -47,13 +47,14 @@ import com.zirakusa.tienda.ui.StoreState
 import com.zirakusa.tienda.ui.theme.StoreColors
 
 /**
- * «Apps»: «Sin conexión» on top while the phone is offline, the header with «Actualizar todo», «Recargar» and Ajustes,
+ * «Apps» (or one app's «Acerca de esta app» page while it is open): «Sin conexión» on top while the phone is offline, the header with «Actualizar todo», «Recargar» and Ajustes,
  * the notices, and one row per app (pull down to reload). [onClose] is «Volver» on a catalog that could not load;
  * [online] is the phone's connection (tests give it).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable fun AppsScreen(state: StoreState, onClose: () -> Unit = {}, online: Boolean = rememberOnline().value) {
     LaunchedEffect(online) { state.connection(online) }
+    state.aboutRow?.let { AboutScreen(state, it); return }
     Column(Modifier.fillMaxSize().background(StoreColors.Background).safeDrawingPadding()) {
         FamiliaOfflineBanner(!online)
         Header(state)
@@ -74,6 +75,7 @@ import com.zirakusa.tienda.ui.theme.StoreColors
             }
         }
     }
+    ScreenshotViewer(state)
 }
 
 /** No row to show: the silhouette of the list while the catalog loads, the error with «Reintentar», or why it is empty. */

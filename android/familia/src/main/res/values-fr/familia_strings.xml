@@ -88,4 +88,6 @@
     <string name="familia_hub_none">Aucun appel d\'Arka pour l\'instant.</string>
     <string name="familia_hub_denied">Refusée</string>
     <string name="familia_hub_status_on">Connecté par IPC</string>
+    <string name="familia_surface">Style de surface</string>
+    <string name="familia_surface_none">Aucun</string>
 </resources>

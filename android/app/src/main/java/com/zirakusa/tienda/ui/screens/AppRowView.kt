@@ -32,8 +32,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zirakusa.familia.Familia
-import com.zirakusa.familia.ui.FamiliaLoad
-import com.zirakusa.familia.ui.FamiliaSkeleton
 import com.zirakusa.familia.ui.familiaSurface
 import com.zirakusa.tienda.R
 import com.zirakusa.tienda.data.AppRow
@@ -47,7 +45,8 @@ import com.zirakusa.tienda.ui.theme.StoreColors
 
 /**
  * One app, like a store: its icon, name, category and version, and small chips
- * (size, «Verificada»), a segment bar while it downloads; a rounded button on the right. A tap opens its details: what is new, «Desinstalar» and the button.
+ * (size, «Verificada»), a segment bar while it downloads; a rounded button on the right. A tap opens its page ([AppDetails]):
+ * screenshots, what is new, about, info.
  */
 @Composable fun AppRowView(state: StoreState, row: AppRow) {
     val app = row.app
@@ -82,73 +81,7 @@ import com.zirakusa.tienda.ui.theme.StoreColors
                 else -> MainButton(state, row, self)
             }
         }
-        if (open) Details(state, row, self)
-    }
-}
-
-/**
- * Details, like a store's app page: the real screenshots, the facts (version, size, requirements, developer), the
- * description, what is new, the permissions, and the buttons. Only what the catalog really has is shown: no download
- * counts and no ratings (Tienda has no statistics or reviews).
- */
-@Composable private fun Details(state: StoreState, row: AppRow, self: Boolean) {
-    val app = row.app
-    Column(Modifier.padding(start = 6.dp, end = 6.dp, top = 12.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        if (app.screenshots.isNotEmpty()) LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            items(app.screenshots) { url -> Screenshot(state, url, app.name) }
-        }
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Fact(R.string.version_label, app.versionName)
-            Formats.size(app.size).takeIf { it.isNotEmpty() }?.let { Fact(R.string.size_label, it) }
-            requirements(app.minSdk)?.let { Fact(R.string.requires_label, it) }
-            app.developer.takeIf { it.isNotBlank() }?.let { Fact(R.string.developer_label, it) }
-        }
-        if (app.about.isNotBlank()) Section(stringResource(R.string.about_title)) { Body(app.about) }
-        Section(stringResource(R.string.notes_title, app.versionName)) { Body(app.notes.ifBlank { stringResource(R.string.no_notes) }) }
-        Section(stringResource(R.string.permissions_title)) {
-            Body(if (app.permissions.isEmpty()) stringResource(R.string.no_permissions)
-                 else app.permissions.joinToString("\n") { Formats.permissionName(it) })
-        }
-        if (row.installed != null && !self) Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Pill(R.string.uninstall, outlined = true, modifier = Modifier.weight(1f), enabled = !state.busy) { state.uninstall(row) }
-            Pill(if (row.state == RowState.UPDATE) R.string.update else R.string.open, modifier = Modifier.weight(1f), enabled = !state.busy) { state.act(row) }
-        }
-    }
-}
-
-@Composable private fun Section(title: String, content: @Composable () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(title, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = StoreColors.AccentText)
-        content()
-    }
-}
-
-@Composable private fun Body(text: String) = Text(text, fontSize = 14.sp, lineHeight = 20.sp)
-
-@Composable private fun Fact(label: Int, value: String) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(stringResource(label), color = StoreColors.Muted, fontSize = 14.sp)
-        Text(value, fontSize = 14.sp, textAlign = TextAlign.End, modifier = Modifier.padding(start = 12.dp))
-    }
-}
-
-/** «SO requerido»: the Android version when known, else the API level; null when the catalog has none. */
-@Composable private fun requirements(api: Int): String? = when {
-    api <= 0 -> null
-    Formats.androidVersion(api).isEmpty() -> stringResource(R.string.requires_api, api)
-    else -> stringResource(R.string.requires_android, Formats.androidVersion(api))
-}
-
-/** One real screenshot, in its own shape (phones are tall); its silhouette while it loads, nothing when it cannot be fetched. */
-@Composable private fun Screenshot(state: StoreState, url: String, name: String) {
-    val shot by produceState<FamiliaLoad<ImageBitmap>>(FamiliaLoad.Loading, url) {
-        value = state.screenshot(url)?.asImageBitmap()?.let { FamiliaLoad.Ready(it) } ?: FamiliaLoad.Empty
-    }
-    when (val s = shot) {
-        FamiliaLoad.Loading -> FamiliaSkeleton(Modifier.height(280.dp).width(130.dp), RoundedCornerShape(14.dp))
-        is FamiliaLoad.Ready -> Image(s.value, stringResource(R.string.screenshot_of, name),
-            Modifier.height(280.dp).aspectRatio((s.value.width.toFloat() / s.value.height).coerceIn(0.4f, 1.2f)).clip(RoundedCornerShape(14.dp)))
-        else -> Unit
+        if (open) AppDetails(state, row, self)
     }
 }
 
@@ -175,7 +108,7 @@ import com.zirakusa.tienda.ui.theme.StoreColors
 }
 
 /** A rounded button: filled (the main action) or outlined. */
-@Composable private fun Pill(label: Int, modifier: Modifier = Modifier, outlined: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) {
+@Composable internal fun Pill(label: Int, modifier: Modifier = Modifier, outlined: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) {
     if (outlined) OutlinedButton(onClick, modifier, enabled = enabled, shape = CircleShape,
         border = androidx.compose.foundation.BorderStroke(1.dp, if (enabled) StoreColors.Muted else StoreColors.Chip)) {
         Text(stringResource(label), color = if (enabled) StoreColors.AccentText else StoreColors.Muted, fontWeight = FontWeight.SemiBold)
