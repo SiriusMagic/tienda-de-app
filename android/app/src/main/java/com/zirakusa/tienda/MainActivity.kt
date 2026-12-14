@@ -46,6 +46,7 @@ class MainActivity : ComponentActivity() {
             val dark = when (state.theme) { ThemeChoice.SYSTEM -> isSystemInDarkTheme(); ThemeChoice.LIGHT -> false; ThemeChoice.BLACK -> true }
             StoreTheme(dark) {
                 BackHandler(state.page == Page.SETTINGS) { state.page = Page.APPS }
+                BackHandler(state.page != Page.SETTINGS && state.about != null) { state.closeAbout() }
                 if (state.page == Page.SETTINGS) SettingsScreen(state) { IconCard(AppIcon.current) { AppIcon.apply(this, it) } } else AppsScreen(state)
             }
         }

@@ -86,11 +86,24 @@ class AndroidEngine(
             if (file.exists()) android.graphics.BitmapFactory.decodeFile(file.path) else null
         }
 
+    override fun device() = com.zirakusa.tienda.data.Device(android.os.Build.VERSION.SDK_INT, android.os.Build.SUPPORTED_ABIS.toList(),
+        com.zirakusa.tienda.data.Device.name(android.os.Build.MANUFACTURER, android.os.Build.MODEL))
+
+    /** Screenshots are kept by URL (a new picture has a new name in the app's repo) and decoded at about the screen's width. */
     override suspend fun screenshot(url: String): android.graphics.Bitmap? = withContext(Dispatchers.IO) {
         if (!AllowedHost.allowed(url)) return@withContext null
-        val file = File(shots, "${url.hashCode().toUInt().toString(16)}-${url.substringAfterLast('/').takeLast(60).filter { it.isLetterOrDigit() || it in "._-" }}")
-        if (!file.exists()) runCatching { net.download(url, file, SHOT_BYTES) {} }.onFailure { file.delete() }
-        if (file.exists()) android.graphics.BitmapFactory.decodeFile(file.path) else null
+        val name = java.security.MessageDigest.getInstance("SHA-256").digest(url.toByteArray())
+            .joinToString("") { "%02x".format(it) }.take(32)
+        val file = File(shots, name)
+        if (!file.exists()) runCatching { Sources.candidates(url).firstNotNullOf { u -> runCatching { net.download(u, file, SHOT_BYTES) {}; u }.getOrNull() } }
+            .onFailure { file.delete() }
+        if (!file.exists()) return@withContext null
+        val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        android.graphics.BitmapFactory.decodeFile(file.path, bounds)
+        var sample = 1
+        while (bounds.outWidth / (sample * 2) >= SHOT_PX) sample *= 2
+        android.graphics.BitmapFactory.decodeFile(file.path, android.graphics.BitmapFactory.Options().apply { inSampleSize = sample })
+            ?: run { file.delete(); null }
     }
 
     override suspend fun install(app: CatalogApp, onJob: (Phase, Float) -> Unit): Failure? {
@@ -140,5 +153,8 @@ class AndroidEngine(
 
     private fun post(block: () -> Unit) { main.post(block) }
 
-    private companion object { const val ICON_PX = 144; const val ICON_BYTES = 512L * 1024; const val SHOT_BYTES = 2L * 1024 * 1024 }
+    private companion object {
+        const val ICON_PX = 144; const val ICON_BYTES = 512L * 1024
+        const val SHOT_PX = 1080; const val SHOT_BYTES = 3L * 1024 * 1024
+    }
 }
