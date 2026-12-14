@@ -1,4 +1,4 @@
-# Sin publicar: ficha como Google Play y licencia Apache-2.0
+# Tienda 0.6.0: ficha como Google Play y licencia Apache-2.0
 
 - **Ficha de cada app como en Google Play**: al tocar una app se ven sus **capturas** en fila (un toque las abre en
   **pantalla completa**, deslizando entre ellas), las novedades, **«Acerca de esta app»** con «Ver más» e
