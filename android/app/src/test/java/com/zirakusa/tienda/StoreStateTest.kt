@@ -70,6 +70,35 @@ class StoreStateTest {
         assertFalse(state.loading)
     }
 
+    /** Back online after «Sin conexión»: a catalog that failed for lack of network loads by itself; not before. */
+    @Test fun backOnlineReadsTheCatalogAgain() {
+        val engine = FakeEngine(offline = true)
+        val state = StoreState(engine, scope, "com.zirakusa.tienda").apply { start() }
+        state.connection(true)                                                        // first word from Android: nothing to do
+        assertEquals(CatalogError.NETWORK, state.catalogError)
+        engine.offline = false
+        state.connection(true); assertEquals(CatalogError.NETWORK, state.catalogError)  // it never went offline
+        state.connection(false); state.connection(true)
+        assertNull(state.catalogError); assertEquals(5, state.rows.size)
+        assertEquals(emptyList<String>(), engine.log)                                  // nothing installs alone
+    }
+
+    /** «Reintentar» on a failed install: only for a problem that can pass, and it installs that app again. */
+    @Test fun retryAFailedInstall() {
+        val engine = FakeEngine(failWith = mapOf("com.zirakusa.reloj" to Failure(Problem.NETWORK)))
+        val state = StoreState(engine, scope, "com.zirakusa.tienda").apply { start() }
+        state.act(state.rows.first { it.app.id == "reloj" })
+        assertEquals("com.zirakusa.reloj", state.failure?.packageName); assertTrue(state.canRetry)
+        engine.failWith = emptyMap()
+        state.retry()
+        assertNull(state.failure); assertEquals(RowState.UP_TO_DATE, state.rows.first { it.app.id == "reloj" }.state)
+        assertEquals(listOf("install reloj", "install reloj"), engine.log)
+        engine.failWith = mapOf("com.zirakusa.notas" to Failure(Problem.WRONG_SIGNATURE))
+        state.act(state.rows.first { it.app.id == "notas" })
+        assertFalse(state.canRetry); state.retry()
+        assertEquals(listOf("install reloj", "install reloj", "install notas"), engine.log)  // a wrong signature is never retried
+    }
+
     @Test fun settingsAreSavedAndFallBackToDefaults() {
         val values = MapValues()
         val fresh = StoreSettings(values)

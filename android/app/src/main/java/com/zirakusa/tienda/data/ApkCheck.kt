@@ -43,6 +43,12 @@ object ApkCheck {
         else -> null
     }
 
+    /**
+     * «Reintentar» on a failed install only where trying again can help: the connection, the person's «No» in Android's
+     * dialog, or Android refusing for a reason that may pass (no space). A wrong file or signature stays wrong.
+     */
+    fun retryHelps(problem: Problem) = problem == Problem.NETWORK || problem == Problem.CANCELLED || problem == Problem.INSTALL_FAILED
+
     fun sha256(bytes: ByteArray): String =
         MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
 }

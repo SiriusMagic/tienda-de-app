@@ -3,7 +3,6 @@
     <string name="subtitle">Las apps de la familia</string>
     <string name="reload">Recargar</string>
     <string name="all_up_to_date">Todo al día</string>
-    <string name="loading">Cargando el catálogo…</string>
     <string name="install">Instalar</string>
     <string name="update">Actualizar</string>
     <string name="open">Abrir</string>
@@ -21,7 +20,7 @@
     <string name="allow_text">Android solo deja a Store instalar las apps de la familia si lo permites una vez en Ajustes.</string>
     <string name="allow_button">Permitir</string>
     <string name="close">Cerrar</string>
-    <string name="empty">Sin apps todavía. Toca Recargar.</string>
+    <string name="empty">Sin apps todavía</string>
     <string name="catalog_network">No se pudo cargar el catálogo. Revisa la conexión y toca Recargar.</string>
     <string name="catalog_invalid">El catálogo descargado no es válido. Inténtalo más tarde.</string>
     <string name="fail_network">No se pudo descargar %1$s. Revisa la conexión e inténtalo otra vez.</string>
@@ -74,4 +73,9 @@
     <string name="permissions_title">Permisos</string>
     <string name="no_permissions">Ninguno</string>
     <string name="screenshot_of">Captura de %1$s</string>
+    <string name="empty_hint">El catálogo de la familia está vacío por ahora. Vuelve a cargarlo más tarde.</string>
+    <string name="none_installed">Ninguna app de la familia instalada</string>
+    <string name="none_installed_hint">Ajustes › «Mostrar no instaladas» está apagado, así que la lista solo enseña las que ya tienes.</string>
+    <string name="show_all_apps">Mostrar todas</string>
+    <string name="retry">Reintentar</string>
 </resources>

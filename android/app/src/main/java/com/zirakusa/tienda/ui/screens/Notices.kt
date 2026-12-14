@@ -35,12 +35,16 @@ import com.zirakusa.tienda.ui.theme.StoreColors
     }
 }
 
-/** A message on top of the list (catalog or install problem), with «Cerrar» when it can be dismissed. */
-@Composable fun Notice(text: String, onClose: (() -> Unit)? = null) {
+/**
+ * A message on top of the list (catalog or install problem), with «Reintentar» when trying again can help and «Cerrar»
+ * when it can be dismissed.
+ */
+@Composable fun Notice(text: String, onClose: (() -> Unit)? = null, onRetry: (() -> Unit)? = null) {
     Row(Modifier.padding(16.dp, 10.dp, 16.dp, 0.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp))
         .background(StoreColors.Card).padding(start = 14.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically) {
         Text(text, fontSize = 14.sp, color = StoreColors.Danger, modifier = Modifier.weight(1f))
+        if (onRetry != null) TextButton(onClick = onRetry) { Text(stringResource(R.string.retry), color = StoreColors.AccentText) }
         if (onClose != null) TextButton(onClick = onClose) { Text(stringResource(R.string.close), color = StoreColors.AccentText) }
     }
 }

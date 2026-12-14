@@ -32,6 +32,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zirakusa.familia.Familia
+import com.zirakusa.familia.ui.FamiliaLoad
+import com.zirakusa.familia.ui.FamiliaSkeleton
 import com.zirakusa.familia.ui.familiaSurface
 import com.zirakusa.tienda.R
 import com.zirakusa.tienda.data.AppRow
@@ -137,12 +139,16 @@ import com.zirakusa.tienda.ui.theme.StoreColors
     else -> stringResource(R.string.requires_android, Formats.androidVersion(api))
 }
 
-/** One real screenshot, in its own shape (phones are tall); nothing while it loads or when it cannot be fetched. */
+/** One real screenshot, in its own shape (phones are tall); its silhouette while it loads, nothing when it cannot be fetched. */
 @Composable private fun Screenshot(state: StoreState, url: String, name: String) {
-    val bitmap by produceState<ImageBitmap?>(null, url) { value = state.screenshot(url)?.asImageBitmap() }
-    bitmap?.let { b ->
-        Image(b, stringResource(R.string.screenshot_of, name),
-            Modifier.height(280.dp).aspectRatio((b.width.toFloat() / b.height).coerceIn(0.4f, 1.2f)).clip(RoundedCornerShape(14.dp)))
+    val shot by produceState<FamiliaLoad<ImageBitmap>>(FamiliaLoad.Loading, url) {
+        value = state.screenshot(url)?.asImageBitmap()?.let { FamiliaLoad.Ready(it) } ?: FamiliaLoad.Empty
+    }
+    when (val s = shot) {
+        FamiliaLoad.Loading -> FamiliaSkeleton(Modifier.height(280.dp).width(130.dp), RoundedCornerShape(14.dp))
+        is FamiliaLoad.Ready -> Image(s.value, stringResource(R.string.screenshot_of, name),
+            Modifier.height(280.dp).aspectRatio((s.value.width.toFloat() / s.value.height).coerceIn(0.4f, 1.2f)).clip(RoundedCornerShape(14.dp)))
+        else -> Unit
     }
 }
 

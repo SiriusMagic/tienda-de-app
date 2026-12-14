@@ -34,8 +34,9 @@ class ScreenshotsTest {
     @get:Rule val compose = createComposeRule()
 
     private fun shot(name: String) { compose.waitForIdle(); onView(isRoot()).captureRoboImage("build/screenshots/tienda-$name.png") }
-    private fun show(state: StoreState, dark: Boolean = true) = compose.setContent {
-        StoreTheme(dark) { if (state.page == com.zirakusa.tienda.ui.Page.SETTINGS) com.zirakusa.tienda.ui.screens.SettingsScreen(state) { com.zirakusa.tienda.ui.screens.IconCard(AppIcon.SPARK) {} } else AppsScreen(state) }
+    /** [online] stands for the phone's connection (Robolectric has none to read). */
+    private fun show(state: StoreState, dark: Boolean = true, online: Boolean = true) = compose.setContent {
+        StoreTheme(dark) { if (state.page == com.zirakusa.tienda.ui.Page.SETTINGS) com.zirakusa.tienda.ui.screens.SettingsScreen(state) { com.zirakusa.tienda.ui.screens.IconCard(AppIcon.SPARK) {} } else AppsScreen(state, online = online) }
     }
 
     @Test fun settings() {
@@ -77,9 +78,13 @@ class ScreenshotsTest {
         compose.onNodeWithText("Desinstalar").assertExists()
         compose.onNodeWithText("Conectar todas, Lucía, Icono de la app").assertExists()
         shot("notes")
+        // A failure that can pass offers «Reintentar»; a wrong signature never does.
+        state.failure = FailedApp("Notas", Failure(Problem.NETWORK), "com.zirakusa.notas")
+        compose.onNodeWithText("Reintentar").assertExists()
         state.failure = FailedApp("Notas", Failure(Problem.WRONG_SIGNATURE))
         compose.onNodeWithText("Notas no se instaló: no está firmado por el mismo desarrollador que Store. Por seguridad, nunca se instala.")
             .assertExists()
+        compose.onNodeWithText("Reintentar").assertDoesNotExist()
         shot("refused")
         compose.onNodeWithText("Cerrar").performClick()
         compose.onNodeWithText("Abrir").performClick()
@@ -107,10 +112,35 @@ class ScreenshotsTest {
     @Test fun permissionAndOffline() {
         val state = StoreState(FakeEngine(allowed = false, offline = true), CoroutineScope(Dispatchers.Unconfined),
             "com.zirakusa.tienda").apply { start() }
-        show(state, dark = false)
+        show(state, dark = false, online = false)
         compose.onNodeWithText("Permite «Instalar apps desconocidas»").assertExists()
+        compose.onNodeWithText("Sin conexión. Lo que necesite internet se hará al volver.").assertExists()
+        // No saved catalog: the whole error, with «Reintentar» and «Volver».
         compose.onNodeWithText("No se pudo cargar el catálogo. Revisa la conexión y toca Recargar.").assertExists()
+        compose.onNodeWithText("Reintentar").assertExists(); compose.onNodeWithText("Volver").assertExists()
         shot("permission-offline-light")
+    }
+
+    /** The catalog is on its way: the silhouette of the list, not a lone text. */
+    @Test fun loadingShowsTheSilhouette() {
+        val gate = CompletableDeferred<Unit>()
+        val slow = object : Engine by FakeEngine() {
+            override suspend fun catalog(): com.zirakusa.tienda.data.Catalog { gate.await(); return sampleCatalog }
+        }
+        val state = StoreState(slow, CoroutineScope(Dispatchers.Unconfined), "com.zirakusa.tienda").apply { start() }
+        show(state)
+        compose.onNodeWithContentDescription("Cargando").assertExists()
+        shot("loading")
+        gate.complete(Unit)
+    }
+
+    /** An empty catalog says so, with «Recargar». */
+    @Test fun emptyCatalog() {
+        val state = StoreState(FakeEngine(catalog = com.zirakusa.tienda.data.Catalog(emptyList())), CoroutineScope(Dispatchers.Unconfined),
+            "com.zirakusa.tienda").apply { start() }
+        show(state)
+        compose.onNodeWithText("Sin apps todavía").assertExists()
+        shot("empty")
     }
 
     @Test fun lightList() {

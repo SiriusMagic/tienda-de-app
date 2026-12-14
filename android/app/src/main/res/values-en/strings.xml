@@ -2,7 +2,6 @@
     <string name="subtitle">The family\'s apps</string>
     <string name="reload">Reload</string>
     <string name="all_up_to_date">All up to date</string>
-    <string name="loading">Loading the catalog…</string>
     <string name="install">Install</string>
     <string name="update">Update</string>
     <string name="open">Open</string>
@@ -20,7 +19,7 @@
     <string name="allow_text">Android lets Store install the family\'s apps only after you allow it once in Settings.</string>
     <string name="allow_button">Allow</string>
     <string name="close">Close</string>
-    <string name="empty">No apps yet. Tap Reload.</string>
+    <string name="empty">No apps yet</string>
     <string name="catalog_network">The catalog could not be loaded. Check the connection and tap Reload.</string>
     <string name="catalog_invalid">The downloaded catalog is not valid. Try again later.</string>
     <string name="fail_network">%1$s could not be downloaded. Check the connection and try again.</string>
@@ -73,4 +72,9 @@
     <string name="permissions_title">Permissions</string>
     <string name="no_permissions">None</string>
     <string name="screenshot_of">Screenshot of %1$s</string>
+    <string name="empty_hint">The family catalog is empty for now. Load it again later.</string>
+    <string name="none_installed">No family app installed</string>
+    <string name="none_installed_hint">Settings › «Show not installed» is off, so the list only shows the ones you already have.</string>
+    <string name="show_all_apps">Show all</string>
+    <string name="retry">Try again</string>
 </resources>

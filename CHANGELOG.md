@@ -1,3 +1,13 @@
+## Sin publicar
+
+- **Estados y errores:** mientras llega el catálogo se ve la silueta de la lista en lugar de un texto suelto; las
+  capturas de cada app también muestran su silueta al cargar.
+- **Sin conexión:** un aviso arriba dice que no hay internet; al volver la conexión, el catálogo que falló se lee solo.
+- **Catálogo que no llega:** pantalla de error con «Reintentar» y «Volver» si no hay catálogo guardado.
+- **Listas vacías:** «Sin apps todavía» con «Recargar», y un aviso cuando no hay apps instaladas con «Ver todas».
+- **Instalación fallida:** «Reintentar» en el aviso cuando el fallo puede pasar (red, cancelada, instalación); una firma
+  o un archivo equivocado no lo ofrecen.
+
 # Tienda 0.5.2
 
 - **Descargas con barra de segmentos:** bajo el nombre de la app, una barra que se va llenando con el avance real de la
