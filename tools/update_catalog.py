@@ -218,7 +218,7 @@ def screenshots(folder, repo):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# Modo remoto (`--remote`): lo que corre solo en GitHub Actions cada pocas horas. No necesita las carpetas locales: lee
+# Modo remoto (`--remote`): lo que corre solo en GitHub Actions cada 10 minutos. No necesita las carpetas locales: lee
 # cada app de su repo público (raw) y solo publica un APK que de verdad se descarga. Si algo falla en una app, se queda
 # su entrada anterior del catalog.json: nunca se publica un APK que no baja o cuya firma no cuadra con el catálogo.
 # ---------------------------------------------------------------------------------------------------------------------
@@ -274,6 +274,10 @@ def remote_app(entry, previous, tool):
     size = remote_size(url)
     if size == 0:
         return None, f"{file_name} todavía no descarga (¿falta subirlo a main?)"
+    # La misma versión y el mismo archivo que ya anuncia el catálogo: no hace falta descargarlo otra vez.
+    if previous and (previous.get("versionCode"), previous.get("versionName"), previous.get("apk"), previous.get("size")) \
+            == (code, vname, url, size):
+        return previous, ""
     # Lo que dice el propio APK manda: versión, paquete, SDK mínimo y permisos (aapt2 sobre el archivo descargado).
     if tool is None:
         return None, "sin aapt2: no se puede leer el APK"

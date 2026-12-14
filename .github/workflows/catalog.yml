@@ -1,11 +1,15 @@
 name: Actualizar catálogo
 
-# Cada 6 horas (y a mano desde «Run workflow») regenera catalog.json leyendo cada app de su repo en GitHub.
-# Así una versión nueva aparece sola en Store cuando su APK ya está subido. Nunca publica un APK que no descarga.
+# Cada 10 minutos (y a mano desde «Run workflow», o con un aviso `apk-publicado` desde otra app) regenera
+# catalog.json leyendo cada app de su repo en GitHub. Así una versión nueva aparece en Store poco después de subir su
+# APK, para que los testers la prueben ya. Solo descarga el APK de una versión que el catálogo todavía no tiene, así que
+# una vuelta sin cambios es rápida. Nunca publica un APK que no descarga.
 on:
   schedule:
-    - cron: "23 */6 * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [apk-publicado]
 
 permissions:
   contents: write
@@ -20,9 +24,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # El runner ya trae el SDK de Android: solo falta asegurar build-tools (aapt2 lee cada APK).
+      # (android-actions/setup-android@v3 fallaba: «Failed to find package 'tools'».)
       - name: Herramientas de Android (aapt2 para leer cada APK)
-        uses: android-actions/setup-android@v3
-      - run: sdkmanager "build-tools;35.0.0"
+        shell: bash
+        run: |
+          sdk="$(command -v sdkmanager || printf '%s' "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager")"
+          set +o pipefail
+          yes | "$sdk" "build-tools;35.0.0" > /dev/null
+          ls "$ANDROID_HOME/build-tools"
       - run: pip install cairosvg pillow
 
       - name: Regenerar catalog.json desde GitHub
