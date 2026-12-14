@@ -88,4 +88,6 @@
     <string name="familia_hub_none">Noch keine Aufrufe von Arka.</string>
     <string name="familia_hub_denied">Abgelehnt</string>
     <string name="familia_hub_status_on">Über IPC verbunden</string>
+    <string name="familia_surface">Oberflächenstil</string>
+    <string name="familia_surface_none">Keiner</string>
 </resources>

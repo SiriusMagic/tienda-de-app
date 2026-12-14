@@ -88,4 +88,6 @@
     <string name="familia_hub_none">Ancora nessuna chiamata da Arka.</string>
     <string name="familia_hub_denied">Rifiutata</string>
     <string name="familia_hub_status_on">Connesso tramite IPC</string>
+    <string name="familia_surface">Stile della superficie</string>
+    <string name="familia_surface_none">Nessuno</string>
 </resources>
