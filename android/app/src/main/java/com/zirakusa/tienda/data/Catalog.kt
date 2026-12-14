@@ -124,7 +124,8 @@ object CatalogParser {
                 .filter { AllowedHost.allowed(it) && PICTURE.containsMatchIn(it.lowercase()) }.distinct().take(MAX_SCREENSHOTS)
         }.orEmpty()
         val summary = (o.opt("summary") as? String).orEmpty().trim().take(80)
-        val description = (o.opt("description") as? String).orEmpty().trim().take(4000)
+        // Older catalogs call it «about» (the README's first paragraph).
+        val description = ((o.opt("description") as? String) ?: (o.opt("about") as? String)).orEmpty().trim().take(4000)
         val minSdk = (o.opt("minSdk") as? Number)?.toInt()?.takeIf { it in 1..99 } ?: 0
         val updated = (o.opt("updated") as? String)?.trim()?.takeIf { DATE.matches(it) }.orEmpty()
         val license = (o.opt("license") as? String)?.trim()?.takeIf { LICENSE.matches(it) }.orEmpty()
@@ -132,7 +133,7 @@ object CatalogParser {
             from.optJSONArray(key)?.let { list -> (0 until list.length()).mapNotNull { (list.opt(it) as? String)?.trim() } }.orEmpty()
                 .filter { it.isNotEmpty() && it.length <= length }.distinct().take(max)
         val tags = words("tags", 5, 30)
-        val offeredBy = (o.opt("offeredBy") as? String).orEmpty().trim().take(60)
+        val offeredBy = ((o.opt("offeredBy") as? String) ?: (o.opt("developer") as? String)).orEmpty().trim().take(60)
         val released = (o.opt("released") as? String)?.trim()?.takeIf { DATE.matches(it) }.orEmpty()
         val permissions = words("permissions", 60, 120).filter { PERMISSION.matches(it) }
         val abis = words("abis", 6, 12).filter { ABI.matches(it) }

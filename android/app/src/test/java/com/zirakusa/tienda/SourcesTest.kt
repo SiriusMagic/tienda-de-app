@@ -57,10 +57,23 @@ class SourcesTest {
     @Test fun tiendaApkUnderBothNames() {
         val old = "https://raw.githubusercontent.com/SiriusMagic/Contactos-mcp/main/android/Tienda-0.1.0.apk"
         val new = "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/android/Tienda-0.1.0.apk"
-        assertEquals(listOf(new, old), Sources.candidates(old))
-        assertEquals(listOf(new, old), Sources.candidates(new))
+        val media = "https://media.githubusercontent.com/media/SiriusMagic/"
+        val lfs = listOf("${media}tienda-de-app/main/android/Tienda-0.1.0.apk", "${media}Contactos-mcp/main/android/Tienda-0.1.0.apk")
+        assertEquals(listOf(new, old) + lfs, Sources.candidates(old))
+        assertEquals(listOf(new, old) + lfs, Sources.candidates(new))
         val reloj = "https://raw.githubusercontent.com/SiriusMagic/Reloj-mcp/main/android/Reloj-0.3.1.apk"
-        assertEquals(listOf(reloj), Sources.candidates(reloj))
+        assertEquals(listOf(reloj, "${media}Reloj-mcp/main/android/Reloj-0.3.1.apk"), Sources.candidates(reloj))
+        val onMedia = "${media}Reloj-mcp/main/android/Reloj-0.3.1.apk"
+        assertEquals(listOf(onMedia), Sources.candidates(onMedia))
+        (Sources.candidates(old) + Sources.candidates(reloj)).forEach { assertTrue(it, AllowedHost.allowed(it)) }
+    }
+
+    /** raw serves a 132-byte pointer for an APK kept with Git LFS: Store notices and tries media instead. */
+    @Test fun lfsPointerIsNotAnApk() {
+        val pointer = "version https://git-lfs.github.com/spec/v1\noid sha256:137a82\nsize 1973016\n".toByteArray()
+        assertTrue(Sources.isLfsPointer(pointer.copyOf(64)))
+        assertFalse(Sources.isLfsPointer(byteArrayOf(0x50, 0x4B, 3, 4)))
+        assertFalse(Sources.isLfsPointer(ByteArray(0)))
     }
 
     /** The guard refuses before connecting: no request ever leaves for another host (and the test needs no network). */

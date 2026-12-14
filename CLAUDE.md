@@ -3,11 +3,14 @@
 - Lee `ARQUITECTURA.md` y abre solo los archivos que necesites.
 - Pruebas: `cd android && ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleRelease` (debe pasar todo).
   Nunca desactives ni saltes una prueba. Lint sin avisos nuevos. Las pruebas no usan internet (`FakeEngine`).
-- Cada versión: sube `versionCode` y `versionName`, copia el APK a `android/Tienda-<versión>.apk` (borra el anterior),
-  anótalo en `CHANGELOG.md` y ejecuta `python3 tools/update_catalog.py` para que `catalog.json` la anuncie.
-- Tras la versión de cualquier otra app de la familia: `python3 tools/update_catalog.py` (lee los repos locales, no los
-  toca; con `--check` comprueba que cada APK ya está en GitHub) y sube `catalog.json` e `icons/`. Necesita `pip install
-  cairosvg` para dibujar los iconos. `CatalogTest` lo valida.
+- Cada versión: sube `versionCode` y `versionName`, copia el APK a `android/Tienda-<versión>.apk` (borra el anterior)
+  y anótalo en `CHANGELOG.md`. El catálogo se actualiza solo: `.github/workflows/catalog.yml` corre cada 6 horas y ejecuta
+  `python3 tools/update_catalog.py --remote`, que lee cada app de su repo en GitHub y solo anuncia un APK que de verdad
+  descarga (si no, se queda la versión anterior). No hace falta tocar `catalog.json` a mano; «Run workflow» lo fuerza.
+- A mano (opcional, con las carpetas locales): `python3 tools/update_catalog.py` (lee los repos locales; con `--check`
+  comprueba que cada APK ya está en GitHub) y sube `catalog.json` e `icons/`. Los iconos los dibuja `tools/icons.py` y
+  necesita `pip install cairosvg pillow`; el modo remoto no los regenera, solo usa los que ya están en `icons/`.
+  `CatalogTest` valida el catálogo.
 - Reglas puras (catálogo, versiones y estado de cada fila, direcciones permitidas, orden de «Actualizar todo», firma)
   en `data/`, sin Android y con pruebas. Las pantallas solo pintan y avisan. Todo lo de Android vive en `Platform`,
   `Installer`, `Net` y `AndroidEngine`.

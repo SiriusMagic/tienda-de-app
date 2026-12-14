@@ -1,5 +1,6 @@
 package com.zirakusa.familia
 
+import com.zirakusa.familia.ui.SurfaceStyle
 import android.content.Context
 import android.content.SharedPreferences
 import android.widget.Toast
@@ -47,6 +48,10 @@ class FamiliaSettings(private val values: FamiliaValues) {
     var letterSize: Float
         get() = values.get("letters")?.toFloatOrNull()?.coerceIn(LETTERS) ?: 1f
         set(v) = values.put("letters", v.coerceIn(LETTERS).toString())
+    /** The surface style of the cards (Temas › Estilo de superficie); [SurfaceStyle.NONE] = the app's own cards. */
+    var surface: SurfaceStyle
+        get() = SurfaceStyle.entries.firstOrNull { it.name == values.get("surface") } ?: SurfaceStyle.NONE
+        set(v) = values.put("surface", v.name)
     /** «Mío»: the free accent colour (ARGB), or null to use the app's own accent. */
     var customAccent: Int?
         get() = values.get("accent")?.toLongOrNull()?.toInt()
@@ -66,6 +71,7 @@ object Familia {
     var shakeToReport by mutableStateOf(true); private set
     var letterSize by mutableFloatStateOf(1f); private set
     var customAccent by mutableStateOf<Color?>(null); private set
+    var surface by mutableStateOf(SurfaceStyle.NONE); private set
 
     fun load(context: Context) = use(FamiliaSettings(PrefsValues(context.applicationContext)))
 
@@ -78,6 +84,7 @@ object Familia {
         shakeToReport = next.shakeToReport
         letterSize = next.letterSize
         customAccent = next.customAccent?.let { Color(it) }
+        surface = next.surface
     }
 
     fun changeImmersive(on: Boolean) { immersive = on; settings.immersive = on }
@@ -86,10 +93,11 @@ object Familia {
         letterSize = size.coerceIn(FamiliaSettings.LETTERS)
         if (save) settings.letterSize = letterSize
     }
+    fun changeSurface(style: SurfaceStyle) { surface = style; settings.surface = style }
     fun changeCustomAccent(color: Color?) { customAccent = color; settings.customAccent = color?.let { ColorMath.argb(it) } }
 
     /** «Restablecer personalización»: the app's accent and letters at 100 %. */
-    fun resetLook() { changeCustomAccent(null); changeLetterSize(1f) }
+    fun resetLook() { changeCustomAccent(null); changeLetterSize(1f); changeSurface(SurfaceStyle.NONE) }
 
     /** The app's accent, unless «Mío» is chosen. */
     fun accent(own: Color): Color = customAccent ?: own

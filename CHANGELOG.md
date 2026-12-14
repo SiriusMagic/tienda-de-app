@@ -1,4 +1,4 @@
-# Sin publicar (rama store-capturas)
+# Sin publicar: ficha como Google Play y licencia Apache-2.0
 
 - **Ficha de cada app como en Google Play**: al tocar una app se ven sus **capturas** en fila (un toque las abre en
   **pantalla completa**, deslizando entre ellas), las novedades, **«Acerca de esta app»** con «Ver más» e
@@ -17,6 +17,30 @@
   («Infinix X6873 (este dispositivo)») con Compatibilidad, Versión, Tamaño de descarga y SO requerido; la (i) explica qué
   se compara. **Clasificación por edad** (Todos, +10, Adolescentes, +17) con «Más información», si la app la indica.
   No hay «Descargas»: Store no tiene servidor y GitHub no cuenta las descargas de estos APK.
+# Tienda 0.5.2
+
+- **Descargas con barra de segmentos:** bajo el nombre de la app, una barra que se va llenando con el avance real de la
+  descarga y un pulso por delante; al comprobar la firma e instalar, solo late. Sustituye al anillo alrededor del icono.
+- Sin herramienta MCP: Tienda no tiene Modo MCP a propósito.
+
+# Tienda 0.5.1 (Store)
+
+- **Arreglo: «Store no se instaló: el archivo no es un APK válido».** La dirección de Store 0.5.0 en el catálogo
+  apuntaba a una copia que GitHub sirve solo como «puntero» de 132 bytes (Git LFS), no al APK. El catálogo ya apunta
+  al archivo real, y Store, si vuelve a recibir un puntero, prueba sola la otra dirección de GitHub
+  (media.githubusercontent.com) antes de rendirse.
+- `tools/update_catalog.py` ya no escribe esa dirección cuando el APK aún no está subido: mira si el repo lo guarda en LFS.
+- Store no tiene Modo MCP a propósito.
+
+# Tienda 0.5.0 (Store)
+
+- **Ficha de cada app, como una tienda:** al tocar una app se ven sus capturas (si la app las publica), la versión, el
+  tamaño, el SO requerido (la versión mínima de Android), el desarrollador, «Acerca de esta app» (la primera frase del
+  README de la app), las novedades y los permisos que pide.
+- **Solo datos reales:** nada de descargas, valoraciones ni opiniones: Tienda no tiene estadísticas ni servidor de
+  opiniones, así que esos apartados no aparecen. Cada dato sale del APK, del repositorio o del catálogo.
+- El catálogo (`catalog.json`) guarda la versión mínima y los permisos, leídos del APK con `aapt2`, y las capturas que
+  cada app tenga en `store/screenshots/`. Las capturas solo se descargan de GitHub, como los iconos.
 
 # Tienda 0.4.1 (Store)
 

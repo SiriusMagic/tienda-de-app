@@ -39,11 +39,21 @@ object Sources {
 
     /**
      * The URLs to try for [url], in order. A file of Tienda's own repo (under either name) is tried under the new name
-     * first, then the old one; any other URL is tried as it is.
+     * first, then the old one; any other URL is tried as it is. A raw URL is then tried again through [MEDIA_BASE], in
+     * case raw only gives the Git LFS pointer (that is how Store 0.5.0 failed with «no es un APK válido»).
      */
     fun candidates(url: String): List<String> {
-        val repo = REPOS.firstOrNull { url.startsWith("$BASE$it/", ignoreCase = true) } ?: return listOf(url)
-        val rest = url.substring(BASE.length + repo.length)
-        return REPOS.map { "$BASE$it$rest" }
+        if (!url.startsWith(BASE)) return listOf(url)
+        val repo = REPOS.firstOrNull { url.startsWith("$BASE$it/", ignoreCase = true) }
+        val raws = if (repo == null) listOf(url) else url.substring(BASE.length + repo.length).let { rest -> REPOS.map { "$BASE$it$rest" } }
+        return raws + raws.map { MEDIA_BASE + it.substring(BASE.length) }
     }
+
+    /** The same file through [AllowedHost.MEDIA]: what raw serves as a 132-byte pointer when Git LFS keeps the file. */
+    const val MEDIA_BASE = "https://media.githubusercontent.com/media/SiriusMagic/"
+
+    /** True when [head] (the first bytes of a download) is a Git LFS pointer instead of the real file. */
+    fun isLfsPointer(head: ByteArray): Boolean = head.decodeToString().startsWith(LFS_POINTER)
+
+    private const val LFS_POINTER = "version https://git-lfs.github.com/spec/"
 }

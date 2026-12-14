@@ -88,4 +88,6 @@
     <string name="familia_hub_none">No calls from Arka yet.</string>
     <string name="familia_hub_denied">Refused</string>
     <string name="familia_hub_status_on">Connected over IPC</string>
+    <string name="familia_surface">Surface style</string>
+    <string name="familia_surface_none">None</string>
 </resources>

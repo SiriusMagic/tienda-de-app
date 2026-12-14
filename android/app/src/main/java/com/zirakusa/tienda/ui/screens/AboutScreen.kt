@@ -45,7 +45,7 @@ import com.zirakusa.tienda.ui.theme.StoreColors
     Column(Modifier.fillMaxSize().background(StoreColors.Background).safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 16.dp, top = 8.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = state::closeAbout) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) }
-            AppIcon(state, row, 40.dp, null)
+            AppIcon(state, row, 40.dp)
             Column(Modifier.padding(start = 12.dp)) {
                 Text(app.name, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
                 Text(stringResource(R.string.details), color = StoreColors.Muted, fontSize = 13.sp)
