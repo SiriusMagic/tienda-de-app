@@ -4,7 +4,7 @@
 - Pruebas: `cd android && ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleRelease` (debe pasar todo).
   Nunca desactives ni saltes una prueba. Lint sin avisos nuevos. Las pruebas no usan internet (`FakeEngine`).
 - Cada versión: sube `versionCode` y `versionName`, copia el APK a `android/Tienda-<versión>.apk` (borra el anterior)
-  y anótalo en `CHANGELOG.md`. El catálogo se actualiza solo: `.github/workflows/catalog.yml` corre cada 6 horas y ejecuta
+  y anótalo en `CHANGELOG.md`. El catálogo se actualiza solo: `.github/workflows/catalog.yml` corre cada 10 minutos (o al recibir `apk-publicado`) y ejecuta
   `python3 tools/update_catalog.py --remote`, que lee cada app de su repo en GitHub y solo anuncia un APK que de verdad
   descarga (si no, se queda la versión anterior). No hace falta tocar `catalog.json` a mano; «Run workflow» lo fuerza.
 - A mano (opcional, con las carpetas locales): `python3 tools/update_catalog.py` (lee los repos locales; con `--check`
