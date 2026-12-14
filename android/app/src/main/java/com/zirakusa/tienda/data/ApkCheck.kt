@@ -6,25 +6,27 @@ import java.security.MessageDigest
 data class ApkFacts(val packageName: String, val versionCode: Long, val certificates: Set<String>)
 
 /** Why an APK may not be installed. Each one has its own clear message on screen. */
-enum class Problem {
-    /** No connection or the server failed. */
-    NETWORK,
+enum class Problem(val code: Int) {
+    /** No connection or the server failed (HTTP error other than 404). */
+    NETWORK(1301),
     /** A URL outside [AllowedHost] (also a redirect). */
-    BAD_HOST,
+    BAD_HOST(1302),
     /** Bigger than [ApkCheck.MAX_BYTES]. */
-    TOO_BIG,
+    TOO_BIG(1303),
     /** Android could not read the file as an APK, or its signature. */
-    UNREADABLE,
-    WRONG_PACKAGE,
-    WRONG_VERSION,
+    UNREADABLE(1304),
+    WRONG_PACKAGE(1305),
+    WRONG_VERSION(1306),
     /** Signed by someone else: never installed. */
-    WRONG_SIGNATURE,
+    WRONG_SIGNATURE(1307),
     /** «Instalar apps desconocidas» is off for Tienda. */
-    NOT_ALLOWED,
+    NOT_ALLOWED(1308),
+    /** The catalog link has no APK there (404, or a Git LFS pointer instead of the file). */
+    NOT_FOUND(1309),
     /** The user said no in Android's dialog. */
-    CANCELLED,
+    CANCELLED(1310),
     /** Android refused (no space, incompatible…); its message is shown too. */
-    INSTALL_FAILED,
+    INSTALL_FAILED(1311),
 }
 
 object ApkCheck {

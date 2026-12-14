@@ -79,7 +79,7 @@ class ScreenshotsTest {
         compose.onNodeWithText("Conectar todas, Lucía, Icono de la app").assertExists()
         shot("notes")
         state.failure = FailedApp("Notas", Failure(Problem.WRONG_SIGNATURE))
-        compose.onNodeWithText("Notas no se instaló: no está firmado por el mismo desarrollador que Store. Por seguridad, nunca se instala.")
+        compose.onNodeWithText("Error 1307: Notas no se instaló: no está firmado por el mismo desarrollador que Store. Por seguridad, nunca se instala.")
             .assertExists()
         shot("refused")
         compose.onNodeWithText("Cerrar").performClick()

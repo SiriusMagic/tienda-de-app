@@ -135,11 +135,12 @@ class AndroidEngine(
                         if (percent != shown) { shown = percent; post { progress(p.coerceAtLeast(0f)) } }
                     }
                     // raw gives only the pointer for a file kept with Git LFS: try the next address (media).
-                    if (Sources.isLfsPointer(head(file))) { failure = Failure(Problem.UNREADABLE); continue }
+                    if (Sources.isLfsPointer(head(file))) { failure = Failure(Problem.NOT_FOUND); continue }
                     return@withContext null
                 } catch (_: BlockedHost) { return@withContext Failure(Problem.BAD_HOST)
                 } catch (_: TooBig) { return@withContext Failure(Problem.TOO_BIG)
-                } catch (_: IOException) { failure = Failure(Problem.NETWORK) }
+                } catch (_: NotFound) { failure = Failure(Problem.NOT_FOUND)
+                } catch (e: IOException) { failure = Failure(Problem.NETWORK, e.message) }
             }
             failure
         }

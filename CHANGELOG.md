@@ -1,3 +1,7 @@
+# Tienda 0.6.1: códigos de error
+
+- **Códigos de error:** cada fallo muestra su número (por ejemplo «Error 1309») junto al mensaje. Un APK que GitHub no tiene (404 o un archivo de Git LFS sin contenido) ya no se confunde con un problema de conexión: sale como «Error 1309». Con la red, el código incluye el HTTP recibido.
+
 # Tienda 0.6.0: ficha como Google Play y licencia Apache-2.0
 
 - **Ficha de cada app como en Google Play**: al tocar una app se ven sus **capturas** en fila (un toque las abre en
