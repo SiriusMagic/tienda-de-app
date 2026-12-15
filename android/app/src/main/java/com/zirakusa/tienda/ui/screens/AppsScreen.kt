@@ -17,6 +17,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.CloudOff
+import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -25,42 +28,69 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zirakusa.familia.rememberOnline
+import com.zirakusa.familia.ui.FamiliaEmptyState
+import com.zirakusa.familia.ui.FamiliaErrorState
+import com.zirakusa.familia.ui.FamiliaOfflineBanner
+import com.zirakusa.familia.ui.FamiliaSkeletonList
 import com.zirakusa.tienda.R
 import com.zirakusa.tienda.ui.CatalogError
 import com.zirakusa.tienda.ui.Page
 import com.zirakusa.tienda.ui.StoreState
 import com.zirakusa.tienda.ui.theme.StoreColors
 
-/** «Apps» (or one app's «Acerca de esta app» page while it is open): the header with «Actualizar todo», «Recargar» and Ajustes, the notices, and one row per app (pull down to reload). */
+/**
+ * «Apps» (or one app's «Acerca de esta app» page while it is open): «Sin conexión» on top while the phone is offline, the header with «Actualizar todo», «Recargar» and Ajustes,
+ * the notices, and one row per app (pull down to reload). [onClose] is «Volver» on a catalog that could not load;
+ * [online] is the phone's connection (tests give it).
+ */
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable fun AppsScreen(state: StoreState) {
+@Composable fun AppsScreen(state: StoreState, onClose: () -> Unit = {}, online: Boolean = rememberOnline().value) {
+    LaunchedEffect(online) { state.connection(online) }
     state.aboutRow?.let { AboutScreen(state, it); return }
     Column(Modifier.fillMaxSize().background(StoreColors.Background).safeDrawingPadding()) {
+        FamiliaOfflineBanner(!online)
         Header(state)
         if (!state.canInstall) AllowCard(state::allowInstalls)
-        state.catalogError?.let {
-            Notice(stringResource(if (it == CatalogError.NETWORK) R.string.catalog_network else R.string.catalog_invalid))
+        val rows = state.visibleRows
+        // With apps on screen (the saved catalog), the problem is a notice; with none, the whole error below.
+        if (rows.isNotEmpty()) state.catalogError?.let {
+            Notice(stringResource(if (it == CatalogError.NETWORK) R.string.catalog_network else R.string.catalog_invalid),
+                onRetry = if (state.loading) null else state::refresh)
         }
-        state.failure?.let { Notice(failureText(it), onClose = { state.failure = null }) }
+        state.failure?.let { Notice(failureText(it), onClose = { state.failure = null }, onRetry = if (state.canRetry && !state.busy) state::retry else null) }
         if (state.wifiNeeded) Notice(stringResource(R.string.wifi_needed), onClose = { state.wifiNeeded = false })
         PullToRefreshBox(isRefreshing = state.loading, onRefresh = state::refresh, modifier = Modifier.fillMaxSize()) {
             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp, 8.dp, 16.dp, 24.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                if (state.visibleRows.isEmpty()) item {
-                    Text(stringResource(if (state.loading) R.string.loading else R.string.empty), color = StoreColors.Muted,
-                        modifier = Modifier.padding(vertical = 24.dp))
-                }
-                items(state.visibleRows, key = { it.app.packageName }) { row -> AppRowView(state, row) }
+                if (rows.isEmpty()) item { NoRows(state, onClose) }
+                items(rows, key = { it.app.packageName }) { row -> AppRowView(state, row) }
             }
         }
     }
     ScreenshotViewer(state)
+}
+
+/** No row to show: the silhouette of the list while the catalog loads, the error with «Reintentar», or why it is empty. */
+@Composable private fun NoRows(state: StoreState, onClose: () -> Unit) {
+    val error = state.catalogError
+    when {
+        state.loading -> FamiliaSkeletonList(rows = 6, avatar = 52.dp)
+        error != null -> FamiliaErrorState(onClose, icon = if (error == CatalogError.NETWORK) Icons.Outlined.CloudOff else Icons.Outlined.ErrorOutline,
+            message = stringResource(if (error == CatalogError.NETWORK) R.string.catalog_network else R.string.catalog_invalid), onRetry = state::refresh)
+        // Every app of the catalog is hidden by Ajustes › «Mostrar no instaladas».
+        state.rows.isNotEmpty() -> FamiliaEmptyState(Icons.Outlined.Apps, stringResource(R.string.none_installed), stringResource(R.string.none_installed_hint),
+            actionLabel = stringResource(R.string.show_all_apps), onAction = { state.changeShowNotInstalled(true) })
+        else -> FamiliaEmptyState(Icons.Outlined.Apps, stringResource(R.string.empty), stringResource(R.string.empty_hint),
+            actionLabel = stringResource(R.string.reload), onAction = state::refresh)
+    }
 }
 
 @Composable private fun Header(state: StoreState) {

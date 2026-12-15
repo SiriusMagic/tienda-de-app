@@ -1,9 +1,9 @@
+
 # Tienda 0.6.1: códigos de error
 
 - **Códigos de error:** cada fallo muestra su número (por ejemplo «Error 1309») junto al mensaje. Un APK que GitHub no tiene (404 o un archivo de Git LFS sin contenido) ya no se confunde con un problema de conexión: sale como «Error 1309». Con la red, el código incluye el HTTP recibido.
 
-# Tienda 0.6.0: ficha como Google Play y licencia Apache-2.0
-
+# Tienda 0.6.0: ficha como Google Play y licenci
 - **Ficha de cada app como en Google Play**: al tocar una app se ven sus **capturas** en fila (un toque las abre en
   **pantalla completa**, deslizando entre ellas), las novedades, **«Acerca de esta app»** con «Ver más» e
   **«Información de la app»**: versión, actualización, tamaño de descarga, Android requerido y licencia.
@@ -21,6 +21,7 @@
   («Infinix X6873 (este dispositivo)») con Compatibilidad, Versión, Tamaño de descarga y SO requerido; la (i) explica qué
   se compara. **Clasificación por edad** (Todos, +10, Adolescentes, +17) con «Más información», si la app la indica.
   No hay «Descargas»: Store no tiene servidor y GitHub no cuenta las descargas de estos APK.
+
 # Tienda 0.5.2
 
 - **Descargas con barra de segmentos:** bajo el nombre de la app, una barra que se va llenando con el avance real de la

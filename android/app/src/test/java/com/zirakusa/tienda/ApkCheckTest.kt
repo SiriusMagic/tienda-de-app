@@ -4,7 +4,9 @@ import com.zirakusa.tienda.data.ApkCheck
 import com.zirakusa.tienda.data.ApkFacts
 import com.zirakusa.tienda.data.Problem
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ApkCheckTest {
@@ -14,6 +16,13 @@ class ApkCheckTest {
 
     @Test fun sameAppSameVersionSameSignature() {
         assertNull(ApkCheck.verify(ApkFacts("com.zirakusa.reloj", 5, own), reloj, own))
+    }
+
+    /** «Reintentar» only where trying again can help; a wrong file or signature stays wrong. */
+    @Test fun retryOnlyWhereItHelps() {
+        listOf(Problem.NETWORK, Problem.CANCELLED, Problem.INSTALL_FAILED).forEach { assertTrue(it.name, ApkCheck.retryHelps(it)) }
+        listOf(Problem.BAD_HOST, Problem.TOO_BIG, Problem.UNREADABLE, Problem.WRONG_PACKAGE, Problem.WRONG_VERSION, Problem.WRONG_SIGNATURE,
+            Problem.NOT_ALLOWED).forEach { assertFalse(it.name, ApkCheck.retryHelps(it)) }
     }
 
     @Test fun refusesEverythingElse() {

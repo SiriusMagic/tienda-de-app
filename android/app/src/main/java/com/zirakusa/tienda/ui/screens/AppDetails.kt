@@ -36,6 +36,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zirakusa.familia.ui.FamiliaLoad
+import com.zirakusa.familia.ui.FamiliaSkeleton
 import com.zirakusa.tienda.R
 import com.zirakusa.tienda.data.AppRow
 import com.zirakusa.tienda.data.RowState
@@ -65,12 +67,15 @@ import com.zirakusa.tienda.ui.theme.StoreColors
     }
 }
 
-/** One screenshot, phone-shaped, in the row (grey until it loads). */
+/** One screenshot, phone-shaped, in the row: its silhouette while it loads, grey when it cannot be fetched. */
 @Composable private fun Shot(state: StoreState, url: String, label: String, onClick: () -> Unit) {
-    val picture by produceState<ImageBitmap?>(null, url) { value = state.screenshot(url)?.asImageBitmap() }
+    val picture by produceState<FamiliaLoad<ImageBitmap>>(FamiliaLoad.Loading, url) {
+        value = state.screenshot(url)?.asImageBitmap()?.let { FamiliaLoad.Ready(it) } ?: FamiliaLoad.Empty
+    }
     val shape = RoundedCornerShape(14.dp)
+    if (picture == FamiliaLoad.Loading) { FamiliaSkeleton(Modifier.width(118.dp).height(236.dp), shape); return }
     Box(Modifier.width(118.dp).height(236.dp).clip(shape).background(StoreColors.Chip).clickable(onClickLabel = label, onClick = onClick)) {
-        picture?.let { Image(it, label, Modifier.width(118.dp).height(236.dp), contentScale = ContentScale.Crop) }
+        (picture as? FamiliaLoad.Ready)?.let { Image(it.value, label, Modifier.width(118.dp).height(236.dp), contentScale = ContentScale.Crop) }
     }
 }
 

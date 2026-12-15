@@ -3,6 +3,7 @@ package com.zirakusa.tienda.ui
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.zirakusa.tienda.data.ApkCheck
 import com.zirakusa.tienda.data.AppRow
 import com.zirakusa.tienda.data.Catalog
 import com.zirakusa.tienda.data.CatalogApp
@@ -27,7 +28,7 @@ data class Job(val packageName: String, val phase: Phase, val progress: Float = 
 /** An install that did not happen: which app, why, and Android's own words when it refused. */
 data class Failure(val problem: Problem, val detail: String? = null)
 
-data class FailedApp(val name: String, val failure: Failure)
+data class FailedApp(val name: String, val failure: Failure, val packageName: String = "")
 
 enum class CatalogError { NETWORK, INVALID }
 
@@ -91,6 +92,8 @@ class StoreState(private val engine: Engine, private val scope: CoroutineScope, 
     val device by lazy { engine.device() }
     var canInstall by mutableStateOf(true); private set
     private var catalog: Catalog? = null
+    /** The phone was offline last time [connection] was told: coming back reads the catalog again if it failed. */
+    private var wasOffline = false
     /** The «Instalar / Actualizar todo» running now (Cancelar stops it while it downloads). */
     private var running: kotlinx.coroutines.Job? = null
 
@@ -138,6 +141,24 @@ class StoreState(private val engine: Engine, private val scope: CoroutineScope, 
                 loading = false
             }
         }
+    }
+
+    /**
+     * The phone's connection changed (the screen tells, from Android). Back online after being offline, a catalog that
+     * failed for lack of network is read again, as «Sin conexión» promises. Installs never start alone.
+     */
+    fun connection(online: Boolean) {
+        if (online && wasOffline && catalogError == CatalogError.NETWORK) refresh()
+        wasOffline = !online
+    }
+
+    /** «Reintentar» on a failed install, only where it can help ([ApkCheck.retryHelps]); the person tapped it. */
+    val canRetry get() = failure?.let { it.packageName.isNotEmpty() && ApkCheck.retryHelps(it.failure.problem) } == true
+
+    fun retry() {
+        val failed = failure?.takeIf { canRetry } ?: return
+        val row = rows.firstOrNull { it.app.packageName == failed.packageName && it.state != RowState.UP_TO_DATE } ?: return
+        install(listOf(row.app))
     }
 
     fun toggleNotes(row: AppRow) { expanded = if (expanded == row.app.packageName) null else row.app.packageName }
@@ -195,7 +216,7 @@ class StoreState(private val engine: Engine, private val scope: CoroutineScope, 
                     val failed = engine.install(app) { phase, p -> job = Job(app.packageName, phase, p) }
                     if (failed != null) {
                         if (failed.problem == Problem.NOT_ALLOWED) { canInstall = false; queue = emptyList(); break }
-                        failure = FailedApp(app.name, failed)
+                        failure = FailedApp(app.name, failed, app.packageName)
                     }
                     recheck()
                 }
