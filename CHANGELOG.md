@@ -1,15 +1,9 @@
-## Sin publicar
 
-- **Estados y errores:** mientras llega el catálogo se ve la silueta de la lista en lugar de un texto suelto; las
-  capturas de cada app también muestran su silueta al cargar.
-- **Sin conexión:** un aviso arriba dice que no hay internet; al volver la conexión, el catálogo que falló se lee solo.
-- **Catálogo que no llega:** pantalla de error con «Reintentar» y «Volver» si no hay catálogo guardado.
-- **Listas vacías:** «Sin apps todavía» con «Recargar», y un aviso cuando no hay apps instaladas con «Ver todas».
-- **Instalación fallida:** «Reintentar» en el aviso cuando el fallo puede pasar (red, cancelada, instalación); una firma
-  o un archivo equivocado no lo ofrecen.
+# Tienda 0.6.1: códigos de error
 
-# Sin publicar: ficha como Google Play y licencia Apache-2.0
+- **Códigos de error:** cada fallo muestra su número (por ejemplo «Error 1309») junto al mensaje. Un APK que GitHub no tiene (404 o un archivo de Git LFS sin contenido) ya no se confunde con un problema de conexión: sale como «Error 1309». Con la red, el código incluye el HTTP recibido.
 
+# Tienda 0.6.0: ficha como Google Play y licenci
 - **Ficha de cada app como en Google Play**: al tocar una app se ven sus **capturas** en fila (un toque las abre en
   **pantalla completa**, deslizando entre ellas), las novedades, **«Acerca de esta app»** con «Ver más» e
   **«Información de la app»**: versión, actualización, tamaño de descarga, Android requerido y licencia.

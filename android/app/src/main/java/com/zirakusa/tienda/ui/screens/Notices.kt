@@ -49,11 +49,13 @@ import com.zirakusa.tienda.ui.theme.StoreColors
     }
 }
 
-/** The clear message for each [Problem], with the app's name. */
+/** The clear message for each [Problem], with the app's name and its error code (e.g. «Error 1309»). */
 @Composable fun failureText(failed: FailedApp): String {
     val name = failed.name
-    return when (failed.failure.problem) {
+    val problem = failed.failure.problem
+    val text = when (problem) {
         Problem.NETWORK -> stringResource(R.string.fail_network, name)
+        Problem.NOT_FOUND -> stringResource(R.string.fail_not_found, name)
         Problem.BAD_HOST -> stringResource(R.string.fail_bad_host, name)
         Problem.TOO_BIG -> stringResource(R.string.fail_too_big, name)
         Problem.UNREADABLE -> stringResource(R.string.fail_unreadable, name)
@@ -65,4 +67,6 @@ import com.zirakusa.tienda.ui.theme.StoreColors
         Problem.INSTALL_FAILED -> stringResource(R.string.fail_install, name,
             failed.failure.detail?.takeIf { it.isNotBlank() } ?: stringResource(R.string.fail_unknown))
     }
+    val detail = failed.failure.detail?.takeIf { problem == Problem.NETWORK && it.isNotBlank() }
+    return "Error ${problem.code}" + (detail?.let { " ($it)" } ?: "") + ": " + text
 }

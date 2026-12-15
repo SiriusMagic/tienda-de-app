@@ -24,6 +24,7 @@
     <string name="catalog_network">No se pudo cargar el catálogo. Revisa la conexión y toca Recargar.</string>
     <string name="catalog_invalid">El catálogo descargado no es válido. Inténtalo más tarde.</string>
     <string name="fail_network">No se pudo descargar %1$s. Revisa la conexión e inténtalo otra vez.</string>
+    <string name="fail_not_found">%1$s no está en GitHub: el enlace del catálogo no tiene su APK.</string>
     <string name="fail_bad_host">%1$s no se descargó: la dirección no es de GitHub (raw o media).</string>
     <string name="fail_too_big">%1$s no se instaló: el archivo es demasiado grande.</string>
     <string name="fail_unreadable">%1$s no se instaló: el archivo no es un APK válido o no se pudo leer su firma.</string>

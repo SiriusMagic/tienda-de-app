@@ -23,6 +23,7 @@
     <string name="catalog_network">The catalog could not be loaded. Check the connection and tap Reload.</string>
     <string name="catalog_invalid">The downloaded catalog is not valid. Try again later.</string>
     <string name="fail_network">%1$s could not be downloaded. Check the connection and try again.</string>
+    <string name="fail_not_found">%1$s is not on GitHub: the catalog link has no APK.</string>
     <string name="fail_bad_host">%1$s was not downloaded: the address is not on GitHub (raw or media).</string>
     <string name="fail_too_big">%1$s was not installed: the file is too big.</string>
     <string name="fail_unreadable">%1$s was not installed: the file is not a valid APK or its signature could not be read.</string>
