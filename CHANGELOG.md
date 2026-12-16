@@ -1,3 +1,9 @@
+# Tienda 0.7.0
+
+- **Idiomas:** Store se traduce a más idiomas con el paquete de Stone (afrikáans, amárico, árabe y búlgaro en esta
+  versión). Los demás idiomas quedan en español e inglés hasta la siguiente tanda.
+- **Aviso «Externa»:** una app instalada con otra firma se marca como «Externa» en vez de «Verificada».
+
 
 # Tienda 0.6.1: códigos de error
 
