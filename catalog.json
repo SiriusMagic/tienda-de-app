@@ -5,12 +5,12 @@
       "id": "stone",
       "name": "Stone",
       "package": "com.zirakusa.stone.kotlin.preview",
-      "versionCode": 108,
-      "versionName": "1.8.35",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Stone/main/android-native/Stone-1.8.35-optimized.apk",
-      "notes": "Borrar sin bloquear la lista, Las letras siguen a la canción",
+      "versionCode": 110,
+      "versionName": "1.8.37",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Stone/main/android-native/Stone-1.8.37-optimized.apk",
+      "notes": "Color vainilla",
       "color": "#8E7CF0",
-      "size": 10661482,
+      "size": 10496674,
       "category": "Música",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/stone.png",
       "developer": "Zirakusa",
@@ -33,7 +33,7 @@
         "android.permission.WRITE_SETTINGS",
         "com.zirakusa.stone.kotlin.preview.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
-      "about": "Reproductor de música y video para Android (Kotlin + Jetpack Compose + Media3). Sus herramientas MCP llegan a Arka (Gateway Hub) solo por IPC nativo firmado: sin servidor, relay ni tokens.",
+      "about": "un reproductor de música",
       "screenshots": []
     },
     {
