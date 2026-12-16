@@ -1,7 +1,8 @@
 package com.zirakusa.tienda.data
 
 /** What the phone has of an app: its versionCode and versionName. */
-data class Installed(val versionCode: Long, val versionName: String)
+/** [signedByTienda]: the installed copy has Tienda's own signature. False = installed from elsewhere («Externa»). */
+data class Installed(val versionCode: Long, val versionName: String, val signedByTienda: Boolean = false)
 
 /** The row of «Apps»: not on the phone («Instalar»), up to date («Abrir») or with a newer version («Actualizar»). */
 enum class RowState { NOT_INSTALLED, UP_TO_DATE, UPDATE }

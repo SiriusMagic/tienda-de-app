@@ -61,6 +61,7 @@
     <string name="uninstall">Uninstall</string>
     <string name="cancel">Cancel</string>
     <string name="verified">Verified</string>
+    <string name="external_app">External</string>
     <string name="downloading_of">%1$d%% of %2$s</string>
     <string name="accent_green">Green</string>
     <string name="about_app">About this app</string>

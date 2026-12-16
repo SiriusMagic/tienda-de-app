@@ -26,7 +26,15 @@ class Platform(private val context: Context) {
     } catch (_: PackageManager.NameNotFoundException) { null }
 
     fun installed(packageName: String): Installed? =
-        info(packageName, 0)?.let { Installed(PackageInfoCompat.getLongVersionCode(it), it.versionName.orEmpty()) }
+        info(packageName, 0)?.let {
+            Installed(PackageInfoCompat.getLongVersionCode(it), it.versionName.orEmpty(), signedByTienda(packageName))
+        }
+
+    /** True only when the installed copy is signed with exactly Tienda's own certificates. */
+    private fun signedByTienda(packageName: String): Boolean {
+        val own = ownCertificates()
+        return own.isNotEmpty() && certificates(info(packageName, signingFlag())) == own
+    }
 
     /** Tienda installed this app (installer of record), so Android 12+ may update it without asking again. */
     fun installedByTienda(packageName: String): Boolean = Build.VERSION.SDK_INT >= 30 && runCatching {

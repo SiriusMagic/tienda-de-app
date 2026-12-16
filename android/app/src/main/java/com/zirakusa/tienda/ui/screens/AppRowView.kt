@@ -67,7 +67,8 @@ import com.zirakusa.tienda.ui.theme.StoreColors
                         queued -> Chip(stringResource(R.string.queued))
                         else -> {
                             Formats.size(app.size).takeIf { it.isNotEmpty() }?.let { Chip(it) }
-                            Chip(stringResource(R.string.verified), verified = true)
+                            if (row.installed?.signedByTienda == false) Chip(stringResource(R.string.external_app))
+                            else Chip(stringResource(R.string.verified), verified = true)
                         }
                     }
                 }
