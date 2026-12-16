@@ -1,3 +1,8 @@
+# Tienda 0.7.3
+
+- **Idiomas:** se añaden checo, sueco, turco y chino simplificado con el paquete de Stone (traducciones generadas,
+  pendientes de revisión por hablantes nativos).
+
 # Tienda 0.7.2
 
 - **Idiomas:** se añaden ruso, polaco, japonés y neerlandés con el paquete de Stone (traducciones generadas, pendientes de
