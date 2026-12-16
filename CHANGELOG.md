@@ -1,3 +1,8 @@
+# Tienda 0.7.1
+
+- **Idiomas:** se añaden alemán, francés, italiano y portugués con el paquete de Stone (las traducciones de Store
+  son generadas y pueden necesitar revisión de hablantes nativos).
+
 # Tienda 0.7.0
 
 - **Idiomas:** Store se traduce a más idiomas con el paquete de Stone (afrikáans, amárico, árabe y búlgaro en esta
