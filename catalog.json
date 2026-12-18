@@ -493,6 +493,48 @@
       ],
       "about": "Aplicación de neobanking nativa en Kotlin con arquitectura MVVM. Gestiona tu bóveda segura, tarjetas de débito/crédito/virtuales, metas de ahorro, préstamos con tasas según suscripción y programa de puntos de lealtad.",
       "screenshots": []
+    },
+    {
+      "id": "ahorro-familiar",
+      "name": "Ahorro Familiar",
+      "package": "com.zirakusa.ahorrofamiliar",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/apks/Ahorro-familiar-signed.apk",
+      "notes": "Gestión de gastos familiares con análisis y presupuestos",
+      "color": "#10B981",
+      "size": 8601600,
+      "category": "Finanzas",
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/ahorro-familiar.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE"
+      ],
+      "about": "Aplicación nativa en Kotlin para gestionar y analizar los gastos familiares. Controla presupuestos, categoriza gastos y visualiza tendencias de gasto.",
+      "screenshots": []
+    },
+    {
+      "id": "trophy-truck",
+      "name": "Trophy Truck",
+      "package": "com.zirakusa.trophytruck",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/apks/Trophy-truck-dashboard-signed.apk",
+      "notes": "Dashboard de gestión de camiones Trophy",
+      "color": "#FF6B00",
+      "size": 8601600,
+      "category": "Negocios",
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/trophy-truck.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE"
+      ],
+      "about": "Sistema de gestión y dashboard para camiones Trophy. Monitorea flotas, coordina entregas y administra operaciones de transporte.",
+      "screenshots": []
     }
   ]
 }
