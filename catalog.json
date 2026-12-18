@@ -70,43 +70,6 @@
       "screenshots": []
     },
     {
-      "id": "gateway-hub",
-      "name": "Arka",
-      "package": "com.zirakusa.gatewayhub",
-      "versionCode": 67,
-      "versionName": "0.10.9",
-      "apk": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/apks/Gateway-Hub-MCP-signed.apk",
-      "notes": "Idioma de las canciones, Listas en aleatorio",
-      "color": "#E8B931",
-      "size": 8876819,
-      "category": "Asistente",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/gateway-hub.png",
-      "developer": "Zirakusa",
-      "minSdk": 26,
-      "permissions": [
-        "android.permission.ACCESS_NETWORK_STATE",
-        "android.permission.ANSWER_PHONE_CALLS",
-        "android.permission.CALL_PHONE",
-        "android.permission.FOREGROUND_SERVICE",
-        "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
-        "android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING",
-        "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
-        "android.permission.INTERNET",
-        "android.permission.POST_NOTIFICATIONS",
-        "android.permission.READ_CONTACTS",
-        "android.permission.RECEIVE_BOOT_COMPLETED",
-        "android.permission.RECORD_AUDIO",
-        "android.permission.WRITE_SETTINGS",
-        "com.android.alarm.permission.SET_ALARM",
-        "com.zirakusa.family.permission.ACT",
-        "com.zirakusa.family.permission.SUMMARY",
-        "com.zirakusa.gatewayhub.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
-        "com.zirakusa.gatewayhub.permission.LINK"
-      ],
-      "about": "Un solo enlace MCP para que una IA (Claude, ChatGPT, Codex…) use varias apps, en lugar de conectarlas una por una. Cada herramienta lleva el prefijo de su app, y el enrutador (src/router.ts) envía cada llamada a la app que le corresponde.",
-      "screenshots": []
-    },
-    {
       "id": "telefono",
       "name": "Teléfono",
       "package": "com.zirakusa.telefono",
@@ -336,28 +299,6 @@
         "com.zirakusa.redes.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
       "about": "Analizador de redes para Android en negro con acento verde. Parte de la familia de Stone, Luma, Calculadora, Notas, Filem, Brújula, Nivel, Reloj, Calendario, Inicio, QR y Clima: tu IA (Claude, ChatGPT…) puede ver tu conexión y tus pruebas de velocidad por MCP.",
-      "screenshots": []
-    },
-    {
-      "id": "brujula",
-      "name": "Brújula",
-      "package": "com.zirakusa.brujula",
-      "versionCode": 10,
-      "versionName": "0.8.1",
-      "apk": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/apks/Brujula-mcp-signed.apk",
-      "notes": "Ubicación apagada, Buscando satélites, Mis lugares vacío",
-      "color": "#FF3B30",
-      "size": 1994007,
-      "category": "Herramientas",
-      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/brujula.png",
-      "developer": "Zirakusa",
-      "minSdk": 26,
-      "permissions": [
-        "android.permission.ACCESS_COARSE_LOCATION",
-        "android.permission.ACCESS_FINE_LOCATION",
-        "com.zirakusa.brujula.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-      ],
-      "about": "Brújula Android con el aspecto de la brújula del teléfono (fondo negro, esfera que gira, grados grandes y coordenadas). La meta del proyecto es que una IA (Claude, ChatGPT…) pueda leer el rumbo y la ubicación del teléfono por MCP, igual que Stone, Luma, Calculadora y Notas.",
       "screenshots": []
     },
     {
