@@ -472,6 +472,27 @@
       ],
       "about": "Instala y actualiza las apps de la familia (Stone, Stone Video, Gateway Hub, Teléfono, SMS, Reloj, Calendario, Notas, Clima, Cámara, QR, Redes, Brújula, Nivel, Calculadora, Filem, Luma y la propia Tienda) desde sus repos de GitHub, sin copiar APK a mano.",
       "screenshots": []
+    },
+    {
+      "id": "neobanco",
+      "name": "Neobanco",
+      "package": "com.zirakusa.neobanco",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/apks/Neobanco-v3-react19-signed.apk",
+      "notes": "Neobanking con bóveda segura, tarjetas virtuales, puntos de lealtad y préstamos",
+      "color": "#7C3AED",
+      "size": 8912896,
+      "category": "Finanzas",
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/neobanco.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE"
+      ],
+      "about": "Aplicación de neobanking nativa en Kotlin con arquitectura MVVM. Gestiona tu bóveda segura, tarjetas de débito/crédito/virtuales, metas de ahorro, préstamos con tasas según suscripción y programa de puntos de lealtad.",
+      "screenshots": []
     }
   ]
 }
