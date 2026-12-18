@@ -12,8 +12,8 @@ android {
         applicationId = "com.zirakusa.tienda"
         minSdk = 26
         targetSdk = 36
-        versionCode = 15
-        versionName = "0.7.3"
+        versionCode = 16
+        versionName = "0.7.4"
     }
     buildFeatures { compose = true; buildConfig = true }
     buildTypes {
