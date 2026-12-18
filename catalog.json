@@ -37,6 +37,41 @@
       "screenshots": []
     },
     {
+      "id": "stone-lite",
+      "name": "Stone Lite",
+      "package": "com.zirakusa.stonelite",
+      "versionCode": 1,
+      "versionName": "0.1.0",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Stone-lite/main/StoneLite-0.1.0.apk",
+      "notes": "Primera versión en la Tienda, Se instala junto a Stone, Sin MCP ni asistentes",
+      "color": "#6FA8DC",
+      "size": 5356651,
+      "category": "Música",
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/stone-lite.png",
+      "minSdk": 26,
+      "updated": "2026-12-18",
+      "permissions": [
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.WAKE_LOCK",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "com.zirakusa.stonelite.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ]
+    },
+    {
       "id": "stone-video",
       "name": "Stone Video",
       "package": "com.zirakusa.stone.video",

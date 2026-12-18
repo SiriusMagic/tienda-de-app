@@ -24,6 +24,11 @@ LICENSES = [
 ]
 
 
+def under(apk_dir):
+    """La carpeta del proyecto Android dentro del repo, con «/» al final; vacía si el proyecto está en la raíz."""
+    return f"{apk_dir}/" if apk_dir else ""
+
+
 def git(folder, *args):
     return subprocess.run(["git", "-C", folder, *args], capture_output=True, text=True).stdout
 
@@ -58,7 +63,7 @@ def screenshots(folder, base, repo):
 def min_sdk(folder, apk_dir, badging_text):
     m = re.search(r"sdkVersion:'(\d+)'", badging_text or "")
     if not m:
-        m = re.search(r"minSdk\s*=\s*(\d+)", git(folder, "show", f"HEAD:{apk_dir}/app/build.gradle.kts"))
+        m = re.search(r"minSdk\s*=\s*(\d+)", git(folder, "show", f"HEAD:{under(apk_dir)}app/build.gradle.kts"))
     return int(m.group(1)) if m else 0
 
 
@@ -118,7 +123,7 @@ def permissions(folder, apk_dir, badging_text):
     """Los permisos que pide la app (uses-permission), del APK si se pudo leer, si no del manifiesto."""
     found = re.findall(r"uses-permission(?:-sdk-23)?: name='([^']+)'", badging_text or "")
     if not found:
-        manifest = git(folder, "show", f"HEAD:{apk_dir}/app/src/main/AndroidManifest.xml")
+        manifest = git(folder, "show", f"HEAD:{under(apk_dir)}app/src/main/AndroidManifest.xml")
         for tag in re.findall(r"<uses-permission(?:-sdk-23)?\b[^>]*>", manifest):
             m = re.search(r'android:name="([^"]+)"', tag)
             if m and 'tools:node="remove"' not in tag:
@@ -131,7 +136,7 @@ def abis(folder, apk_dir, badging_text):
     m = re.search(r"native-code: (.+)", badging_text or "")
     text = m.group(1) if m else ""
     if not text:
-        gradle = git(folder, "show", f"HEAD:{apk_dir}/app/build.gradle.kts")
+        gradle = git(folder, "show", f"HEAD:{under(apk_dir)}app/build.gradle.kts")
         text = " ".join(re.findall(r"abiFilters[^\n]*", gradle))
     return [a for a in ABIS if re.search(rf"['\"]{re.escape(a)}['\"]", text)]
 
@@ -150,7 +155,7 @@ def page(folder, base, repo, apk_dir, apk_file, badging_text=""):
         "summary": text(folder, "short_description.txt", 80),
         "description": text(folder, "full_description.txt", 4000),
         "minSdk": min_sdk(folder, apk_dir, badging_text),
-        "updated": git(folder, "log", "-1", "--format=%cs", "--", f"{apk_dir}/{apk_file}").strip(),
+        "updated": git(folder, "log", "-1", "--format=%cs", "--", f"{under(apk_dir)}{apk_file}").strip(),
         "license": license_of(folder),
     }
     data = ficha(folder)
