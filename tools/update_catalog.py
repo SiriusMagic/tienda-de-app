@@ -53,6 +53,9 @@ APPS = [
     ("filem", "Filem", "filem.mcp", "Filem.mcp", "android", "Filem-{v}.apk", "com.zirakusa.filem", "#7FD49B"),
     ("luma", "Galería", "galer-a-mcp", "Galer-a-mcp", "android", "Luma-{v}.apk", "app.luma.gallery", "#B388FF"),
     ("grabadora", "Grabadora", "grabadora-mcp", "Grabadora-mcp", "android", "Grabadora-{v}.apk", "com.zirakusa.grabadora", "#E53935"),
+    ("neobanco", "Neobanco", "Neobanco-v3-react19", "Neobanco-v3-react19", "android-native", "Neobanco-{v}.apk", "com.zirakusa.neobanco", "#7C3AED"),
+    ("ahorro-familiar", "Ahorro Familiar", "Ahorro-familiar", "Ahorro-familiar", "android-native", "AhorroFamiliar-{v}.apk", "com.zirakusa.ahorrofamiliar", "#10B981"),
+    ("trophy-truck", "Trophy Truck", "Trophy-truck-dashboard", "Trophy-truck-dashboard", "android-native", "TrophyTruck-{v}.apk", "com.zirakusa.trophytruck", "#FF6B00"),
     # Tienda: este repo, en GitHub `tienda-de-app` (antes Contactos-mcp; la app prueba los dos nombres).
     ("tienda", "Store", os.path.basename(ROOT), "tienda-de-app", "android", "Tienda-{v}.apk", "com.zirakusa.tienda", "#3DDC97"),
 ]
@@ -64,6 +67,7 @@ CATEGORIES = {
     "reloj": "Herramientas", "calendario": "Productividad", "notas": "Productividad", "clima": "El tiempo", "camara": "Fotografía",
     "qr": "Herramientas", "redes": "Herramientas", "brujula": "Herramientas", "nivel": "Herramientas",
     "calculadora": "Herramientas", "filem": "Archivos", "luma": "Fotografía", "grabadora": "Audio",
+    "neobanco": "Finanzas", "ahorro-familiar": "Finanzas", "trophy-truck": "Negocios",
     "tienda": "Tienda",
 }
 ICONS = os.path.join(ROOT, "icons")
