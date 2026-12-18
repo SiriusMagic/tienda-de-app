@@ -152,7 +152,7 @@ class CatalogTest {
         val file = listOf(File("../../catalog.json"), File("../catalog.json"), File("catalog.json")).first { it.exists() }
         val c = CatalogParser.parse(file.readText())
         assertEquals(emptyList<String>(), c.skipped)
-        assertEquals(19, c.apps.size)
+        assertEquals(23, c.apps.size) // the 23 of tools/update_catalog.py (Walkie-Talkie the last)
         assertTrue(c.apps.all {
             AllowedHost.allowed(it.apk) && (it.apk.startsWith("https://raw.githubusercontent.com/SiriusMagic/") ||
                 it.apk.startsWith("https://media.githubusercontent.com/media/SiriusMagic/"))
