@@ -26,6 +26,7 @@ import urllib.request
 
 import app_page  # tools/app_page.py: capturas, descripción, Android, fechas, licencia, permisos y seguridad de los datos
 import icons  # tools/icons.py: el icono de fábrica de cada app como PNG (pip install cairosvg)
+from app_page import under  # «android/» o «» si el proyecto Android está en la raíz del repo (Stone Lite)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.dirname(ROOT)  # las carpetas de la familia viven junto a esta
@@ -33,9 +34,10 @@ BASE = "https://raw.githubusercontent.com/SiriusMagic/"  # el mismo que Sources.
 # Las APK que Git LFS guarda: raw.githubusercontent.com solo devuelve el puntero, así que van por aquí (AllowedHost.MEDIA).
 LFS_BASE = "https://media.githubusercontent.com/media/SiriusMagic/"
 
-# id, nombre, carpeta local, repo en GitHub, carpeta del APK, nombre del APK (con {v}), paquete, color
+# id, nombre, carpeta local, repo en GitHub, carpeta del APK ("" = la raíz del repo), nombre del APK (con {v}), paquete, color
 APPS = [
     ("stone", "Stone", "Stone", "Stone", "android-native", "Stone-{v}-optimized.apk", "com.zirakusa.stone.kotlin.preview", "#8E7CF0"),
+    ("stone-lite", "Stone Lite", "stone-lite", "Stone-lite", "", "StoneLite-{v}.apk", "com.zirakusa.stonelite", "#6FA8DC"),
     ("stone-video", "Stone Video", "stone-v-deo-mcp", "Stone-v-deo-mcp", "android-native", "StoneVideo-{v}.apk", "com.zirakusa.stone.video", "#E85D9A"),
     ("gateway-hub", "Arka", "gateway-hub-mcp", "Gateway-Hub-MCP", "android", "Arka-{v}.apk", "com.zirakusa.gatewayhub", "#E8B931"),
     ("telefono", "Teléfono", "tel-fono.mcp", "Tel-fono.mcp", "android", "Telefono-{v}.apk", "com.zirakusa.telefono", "#4CE08A"),
@@ -64,7 +66,7 @@ APPS = [
 
 # La categoría que se ve en Store bajo el nombre.
 CATEGORIES = {
-    "stone": "Música", "stone-video": "Video", "gateway-hub": "Asistente", "telefono": "Comunicación", "sms": "Comunicación",
+    "stone": "Música", "stone-lite": "Música", "stone-video": "Video", "gateway-hub": "Asistente", "telefono": "Comunicación", "sms": "Comunicación",
     "reloj": "Herramientas", "calendario": "Productividad", "notas": "Productividad", "clima": "El tiempo", "camara": "Fotografía",
     "qr": "Herramientas", "redes": "Herramientas", "brujula": "Herramientas", "nivel": "Herramientas",
     "calculadora": "Herramientas", "filem": "Archivos", "luma": "Fotografía", "grabadora": "Audio",
@@ -96,7 +98,7 @@ def badging(tool, apk):
 
 
 def from_gradle(folder, module):
-    text = subprocess.run(["git", "-C", folder, "show", f"HEAD:{module}/app/build.gradle.kts"],
+    text = subprocess.run(["git", "-C", folder, "show", f"HEAD:{under(module)}app/build.gradle.kts"],
                           capture_output=True, text=True, check=True).stdout
     pkg = re.search(r'applicationId\s*=\s*"([^"]+)"', text).group(1)
     code = int(re.search(r"versionCode\s*=\s*(\d+)", text).group(1))
@@ -108,7 +110,7 @@ def apk_url(repo, apk_dir, file_name, folder=None):
     """La dirección pública del APK. GitHub guarda algunos en LFS: raw devuelve entonces solo el puntero de 132 bytes,
     así que se mira lo que sirve raw (no el repo local, que puede ir por delante) y, si es puntero, se usa media.
     Si aún no está subido, decide la regla de LFS del repo local ([folder]): un APK en LFS nunca va por raw."""
-    rel = f"{apk_dir}/{file_name}"
+    rel = f"{under(apk_dir)}{file_name}"
     raw = f"{BASE}{repo}/main/{rel}"
     try:
         with urllib.request.urlopen(urllib.request.Request(raw, headers={"Range": "bytes=0-63"}), timeout=30) as r:
@@ -266,7 +268,7 @@ def remote_screenshots(repo):
 def remote_app(entry, previous, tool):
     """Una app desde GitHub. Devuelve su entrada del catálogo, o None (y el motivo) si no se puede publicar ahora."""
     app_id, name, _local, repo, apk_dir, pattern, package, color = entry
-    gradle = fetch(f"{BASE}{repo}/main/{apk_dir}/app/build.gradle.kts")
+    gradle = fetch(f"{BASE}{repo}/main/{under(apk_dir)}app/build.gradle.kts")
     if gradle is None:
         return None, "no hay build.gradle.kts en main"
     pkg = re.search(r'applicationId\s*=\s*"([^"]+)"', gradle).group(1)
@@ -294,8 +296,8 @@ def remote_app(entry, previous, tool):
         if (real_pkg, real_code, real_name) != (package, code, vname):
             return None, f"el APK dice {real_pkg} {real_code} {real_name}, el gradle {package} {code} {vname}"
         min_sdk, permissions = facts(tool, apk)
-    changelog = fetch(f"{BASE}{repo}/main/{apk_dir}/CHANGELOG.md") or fetch(f"{BASE}{repo}/main/CHANGELOG.md") or ""
-    readme = fetch(f"{BASE}{repo}/main/README.md") or fetch(f"{BASE}{repo}/main/{apk_dir}/README.md") or ""
+    changelog = fetch(f"{BASE}{repo}/main/{under(apk_dir)}CHANGELOG.md") or fetch(f"{BASE}{repo}/main/CHANGELOG.md") or ""
+    readme = fetch(f"{BASE}{repo}/main/README.md") or fetch(f"{BASE}{repo}/main/{under(apk_dir)}README.md") or ""
     return {
         "id": app_id, "name": name, "package": pkg, "versionCode": code, "versionName": vname,
         "apk": url, "notes": notes_from_text(changelog, vname), "color": color,
