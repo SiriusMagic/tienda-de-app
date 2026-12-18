@@ -477,12 +477,12 @@
       "id": "neobanco",
       "name": "Neobanco",
       "package": "com.zirakusa.neobanco",
-      "versionCode": 2,
-      "versionName": "1.0.1",
+      "versionCode": 3,
+      "versionName": "1.0.2",
       "apk": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/apks/Neobanco-v3-react19-signed.apk",
-      "notes": "Dashboard profesional mejorado con UI moderna",
+      "notes": "Inicio nuevo: bóveda, acciones rápidas, movimientos y barra inferior con Historial",
       "color": "#7C3AED",
-      "size": 9296712,
+      "size": 1503649,
       "category": "Finanzas",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/neobanco.png",
       "developer": "Zirakusa",
@@ -512,7 +512,7 @@
         "android.permission.INTERNET",
         "android.permission.ACCESS_NETWORK_STATE"
       ],
-      "about": "Aplicación nativa en Kotlin para gestionar y analizar los gastos familiares. Controla presupuestos, categoriza gastos y visualiza tendencias de gasto.",
+      "about": "Caja de ahorro familiar: los socios aportan dinero con comprobante y piden préstamos que la familia aprueba por votación.",
       "screenshots": []
     },
     {
