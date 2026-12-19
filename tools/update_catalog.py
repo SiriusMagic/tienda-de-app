@@ -50,7 +50,7 @@ APPS = [
     ("qr", "QR", "qr-mcp", "Qr-mcp", "android", "QR-{v}.apk", "com.zirakusa.qr", "#26A69A"),
     ("redes", "Redes", "analizador-de-redes-mcp", "Analizador-de-redes-mcp", "android", "Redes-{v}.apk", "com.zirakusa.redes", "#2E9E5B"),
     ("brujula", "Brújula", "br-jula-mcp...", "Br-jula-mcp...", "android", "Brujula-{v}.apk", "com.zirakusa.brujula", "#FF3B30"),
-    ("nivel", "Nivel", "nivel-burbuja-mcp", "Nivel-burbuja-mcp", "android", "Nivel-{v}.apk", "com.zirakusa.nivel", "#C6F135"),
+    ("nivel", "Herramientas", "nivel-burbuja-mcp", "Nivel-burbuja-mcp", "android", "Herramientas-{v}.apk", "com.zirakusa.nivel", "#C6F135"),
     ("calculadora", "Calculadora", "calculadora.mcp", "Calculadora.mcp", "android", "Calculadora-{v}.apk", "com.zirakusa.calculadora", "#FFB300"),
     ("filem", "Filem", "filem.mcp", "Filem.mcp", "android", "Filem-{v}.apk", "com.zirakusa.filem", "#7FD49B"),
     ("luma", "Galería", "galer-a-mcp", "Galer-a-mcp", "android", "Luma-{v}.apk", "app.luma.gallery", "#B388FF"),
