@@ -62,6 +62,19 @@ class CatalogTest {
         assertEquals(0, odd.apps.single().minSdk); assertEquals(emptyList<String>(), odd.apps.single().screenshots)
     }
 
+    /** The preview video: an MP4 on an allowed host, or nothing (a wrong one never stops the app from showing). */
+    @Test fun previewVideoIsAnAllowedMp4() {
+        assertEquals(null, CatalogParser.parse("""{"apps":[$good]}""").apps.single().video)
+        val mp4 = "https://raw.githubusercontent.com/SiriusMagic/Nivel-burbuja-mcp/main/store/preview.mp4"
+        assertEquals(mp4, CatalogParser.parse("""{"apps":[${good.dropLast(1)},"video":"$mp4"}]}""").apps.single().video)
+        listOf("https://example.com/preview.mp4", "http://raw.githubusercontent.com/SiriusMagic/x/main/store/preview.mp4",
+            "https://raw.githubusercontent.com/SiriusMagic/x/main/store/preview.webm", "7").forEach { bad ->
+            val parsed = CatalogParser.parse("""{"apps":[${good.dropLast(1)},"video":"$bad"}]}""")
+            assertEquals(bad, null, parsed.apps.single().video)
+        }
+        assertEquals(null, CatalogParser.parse("""{"apps":[${good.dropLast(1)},"video":5}]}""").apps.single().video)
+    }
+
     @Test fun notesAreOptional() {
         val c = CatalogParser.parse("""{"apps":[${good.replace(Regex("\"notes\":\"[^\"]*\","), "")}]}""")
         assertEquals("", c.apps.single().notes)

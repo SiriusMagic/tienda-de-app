@@ -21,6 +21,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -51,8 +54,9 @@ import com.zirakusa.tienda.ui.theme.StoreColors
 @Composable fun AppDetails(state: StoreState, row: AppRow, self: Boolean) {
     val app = row.app
     Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (app.screenshots.isNotEmpty()) LazyRow(contentPadding = PaddingValues(horizontal = 6.dp),
+        if (app.screenshots.isNotEmpty() || app.video != null) LazyRow(contentPadding = PaddingValues(horizontal = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (app.video != null) item { VideoTile(state, app.screenshots.firstOrNull(), stringResource(R.string.video_play)) { state.openVideo(row) } }
             itemsIndexed(app.screenshots) { i, url -> Shot(state, url, stringResource(R.string.screenshot_n, i + 1, app.screenshots.size)) { state.openScreenshot(row, i) } }
         }
         Column(Modifier.padding(horizontal = 6.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -63,6 +67,19 @@ import com.zirakusa.tienda.ui.theme.StoreColors
                 Pill(R.string.uninstall, outlined = true, modifier = Modifier.weight(1f), enabled = !state.busy) { state.uninstall(row) }
                 Pill(if (row.state == RowState.UPDATE) R.string.update else R.string.open, modifier = Modifier.weight(1f), enabled = !state.busy) { state.act(row) }
             }
+        }
+    }
+}
+
+/** The preview video first in the row, like Google Play: the first screenshot dimmed under a ▶ (dark when there is none). */
+@Composable private fun VideoTile(state: StoreState, poster: String?, label: String, onClick: () -> Unit) {
+    val picture by produceState<ImageBitmap?>(null, poster) { value = poster?.let { state.screenshot(it)?.asImageBitmap() } }
+    val shape = RoundedCornerShape(14.dp)
+    Box(Modifier.width(118.dp).height(236.dp).clip(shape).background(StoreColors.Chip).clickable(onClickLabel = label, onClick = onClick),
+        contentAlignment = Alignment.Center) {
+        picture?.let { Image(it, null, Modifier.width(118.dp).height(236.dp), contentScale = ContentScale.Crop, alpha = 0.55f) }
+        Box(Modifier.size(52.dp).clip(CircleShape).background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.6f)), contentAlignment = Alignment.Center) {
+            Icon(Icons.Filled.PlayArrow, label, tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(34.dp))
         }
     }
 }

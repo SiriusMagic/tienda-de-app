@@ -60,6 +60,14 @@ def screenshots(folder, base, repo):
     return []
 
 
+def video(folder, base, repo):
+    """store/preview.mp4 confirmado en git (hasta 12 MB), como dirección pública; None si no hay."""
+    rel = "store/preview.mp4"
+    if rel in git(folder, "ls-files", rel).splitlines() and os.path.getsize(os.path.join(folder, rel)) <= 12 * 1024 * 1024:
+        return f"{base}{repo}/main/{rel}"
+    return None
+
+
 def min_sdk(folder, apk_dir, badging_text):
     m = re.search(r"sdkVersion:'(\d+)'", badging_text or "")
     if not m:
@@ -152,6 +160,7 @@ def page(folder, base, repo, apk_dir, apk_file, badging_text=""):
     """Los campos opcionales de la ficha para catalog.json; los vacíos no se escriben."""
     fields = {
         "screenshots": screenshots(folder, base, repo),
+        "video": video(folder, base, repo),
         "summary": text(folder, "short_description.txt", 80),
         "description": text(folder, "full_description.txt", 4000),
         "minSdk": min_sdk(folder, apk_dir, badging_text),

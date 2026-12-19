@@ -141,4 +141,6 @@
     <string name="none_installed_hint">Ayarlar › «Yüklenmemişleri göster» kapalı, bu yüzden liste yalnızca zaten sahip olduğun uygulamaları gösterir.</string>
     <string name="show_all_apps">Tümünü göster</string>
     <string name="retry">Tekrar dene</string>
+    <string name="video_play">Videoyu izle</string>
+    <string name="video_failed">Video yüklenemedi. Bağlantıyla tekrar dene.</string>
 </resources>

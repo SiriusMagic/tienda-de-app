@@ -141,4 +141,6 @@
     <string name="none_installed_hint">Ustawienia › „Pokaż niezainstalowane” jest wyłączone, więc lista pokazuje tylko te, które już masz.</string>
     <string name="show_all_apps">Pokaż wszystkie</string>
     <string name="retry">Spróbuj ponownie</string>
+    <string name="video_play">Obejrzyj film</string>
+    <string name="video_failed">Nie udało się wczytać filmu. Spróbuj z połączeniem.</string>
 </resources>

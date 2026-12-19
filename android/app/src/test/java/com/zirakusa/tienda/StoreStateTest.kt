@@ -32,6 +32,25 @@ class StoreStateTest {
         assertNull(state.failure)
     }
 
+    @Test fun thePreviewVideoOpensDownloadedOrSaysItFailed() {
+        val mp4 = "https://raw.githubusercontent.com/SiriusMagic/Reloj/main/store/preview.mp4"
+        var file: java.io.File? = java.io.File("preview.mp4")
+        val engine = object : com.zirakusa.tienda.ui.Engine by FakeEngine(Catalog(listOf(sampleCatalog.apps[1].copy(video = mp4)))) {
+            override suspend fun video(url: String) = file
+        }
+        val state = StoreState(engine, scope, "com.zirakusa.tienda").apply { start() }
+        state.openVideo(state.rows.single())
+        assertEquals(mp4, state.clip?.url); assertEquals("preview.mp4", state.clip?.file?.name); assertFalse(state.clip!!.loading)
+        state.closeVideo(); assertNull(state.clip)
+        file = null
+        state.openVideo(state.rows.single())
+        assertNull(state.clip?.file); assertFalse(state.clip!!.loading)
+        // An app without a video opens nothing.
+        state.closeVideo()
+        val plain = StoreState(FakeEngine(), scope, "com.zirakusa.tienda").apply { start() }
+        plain.openVideo(plain.rows.first()); assertNull(plain.clip)
+    }
+
     @Test fun aFailureIsShownAndTheRestStillUpdates() {
         val engine = FakeEngine(failWith = mapOf("com.zirakusa.reloj" to Failure(Problem.WRONG_SIGNATURE)))
         val state = StoreState(engine, scope, "com.zirakusa.tienda").apply { start() }

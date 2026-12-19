@@ -141,4 +141,6 @@
     <string name="none_installed_hint">Réglages › « Afficher les non installées » est désactivé, donc la liste n\'affiche que celles que tu as déjà.</string>
     <string name="show_all_apps">Tout afficher</string>
     <string name="retry">Réessayer</string>
+    <string name="video_play">Voir la vidéo</string>
+    <string name="video_failed">Impossible de charger la vidéo. Réessaie avec une connexion.</string>
 </resources>

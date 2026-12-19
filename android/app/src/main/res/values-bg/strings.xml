@@ -141,4 +141,6 @@
     <string name="none_installed_hint">Настройки › „Показвай непоставените“ е изключено, затова списъкът показва само тези, които вече имаш.</string>
     <string name="show_all_apps">Покажи всички</string>
     <string name="retry">Опитай отново</string>
+    <string name="video_play">Гледай видеото</string>
+    <string name="video_failed">Видеото не можа да се зареди. Опитай с връзка.</string>
 </resources>

@@ -57,6 +57,8 @@ interface Engine {
     suspend fun icon(app: CatalogApp): android.graphics.Bitmap?
     /** One of an app's screenshots (a [CatalogApp.screenshots] URL), kept in the cache and scaled down; null = not loaded. */
     suspend fun screenshot(url: String): android.graphics.Bitmap?
+    /** An app's preview video (its [CatalogApp.video] URL) downloaded to the cache through [com.zirakusa.tienda.Net]; null = failed. */
+    suspend fun video(url: String): java.io.File? = null
     /** This phone's Android version and CPU, for «Compatibilidad para este dispositivo». */
     fun device(): com.zirakusa.tienda.data.Device
     /** Android's «¿Desinstalar?» for [packageName] (only ever after a tap; the person confirms in Android's dialog). */
@@ -191,9 +193,24 @@ class StoreState(private val engine: Engine, private val scope: CoroutineScope, 
     }
     fun closeScreenshot() { gallery = null }
 
+    /** The preview video open full screen: its file once downloaded ([Clip.file] null while it loads or when it failed). */
+    var clip by mutableStateOf<Clip?>(null); private set
+
+    fun openVideo(row: AppRow) {
+        val url = row.app.video ?: return
+        val opened = Clip(url, null, loading = true)
+        clip = opened
+        scope.launch {
+            val file = runCatching { engine.video(url) }.getOrNull()
+            if (clip === opened) clip = Clip(url, file, loading = false)
+        }
+    }
+
+    fun closeVideo() { clip = null }
+
     /** «Acerca de esta app →» opens the app's whole page; Atrás goes back to the list. */
     fun openAbout(row: AppRow) { about = row.app.packageName }
-    fun closeAbout() { about = null; gallery = null }
+    fun closeAbout() { about = null; gallery = null; clip = null }
 
     /** «Desinstalar» in a row's details (never Store itself, never while installing). */
     fun uninstall(row: AppRow) { if (!busy && row.installed != null && row.app.packageName != selfPackage) engine.uninstall(row.app.packageName) }
@@ -233,6 +250,9 @@ class StoreState(private val engine: Engine, private val scope: CoroutineScope, 
         const val STALE_MS = 5 * 60_000L
     }
 }
+
+/** The preview video full screen: [file] when it is downloaded; [loading] while it comes. */
+data class Clip(val url: String, val file: java.io.File?, val loading: Boolean)
 
 /** The full-screen screenshots of one app, opened at [index]. */
 data class Gallery(val packageName: String, val screenshots: List<String>, val index: Int)

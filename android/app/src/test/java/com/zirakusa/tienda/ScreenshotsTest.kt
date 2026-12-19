@@ -156,7 +156,8 @@ class ScreenshotsTest {
         val shots = listOf(0xFF1E3A5F, 0xFF3DDC97, 0xFFFF9A1F).mapIndexed { i, c ->
             "https://raw.githubusercontent.com/SiriusMagic/Reloj/main/fastlane/metadata/android/en-US/images/phoneScreenshots/$i.png" to c.toInt()
         }
-        val reloj = sampleCatalog.apps[1].copy(screenshots = shots.map { it.first }, summary = "La hora, alarmas y cronómetro",
+        val reloj = sampleCatalog.apps[1].copy(video = "https://raw.githubusercontent.com/SiriusMagic/Reloj/main/store/preview.mp4",
+            screenshots = shots.map { it.first }, summary = "La hora, alarmas y cronómetro",
             description = "Reloj de la familia: alarmas, temporizador y cronómetro, sin anuncios ni rastreo. ".repeat(4),
             minSdk = 26, updated = "2026-12-06", license = "Apache-2.0", tags = listOf("Alarmas", "Sin anuncios"), offeredBy = "SiriusMagic",
             released = "2026-11-01", abis = listOf("arm64-v8a", "armeabi-v7a"),
@@ -174,6 +175,7 @@ class ScreenshotsTest {
         compose.onNodeWithText("Sin anuncios").assertExists()
         compose.onNodeWithText("Novedades de 0.3.2").performScrollTo()
         shot("app-page")
+        compose.onNodeWithContentDescription("Ver el vídeo").assertExists()
         compose.onNodeWithContentDescription("Captura 2 de 3").performScrollTo().performClick()
         assertEquals(1, state.gallery?.index)
         compose.onNodeWithText("2 / 3").assertExists()

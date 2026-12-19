@@ -141,4 +141,6 @@
     <string name="none_installed_hint">Nastavení › „Zobrazit neinstalované“ je vypnuté, takže seznam ukazuje jen aplikace, které už máš.</string>
     <string name="show_all_apps">Zobrazit všechny</string>
     <string name="retry">Zkusit znovu</string>
+    <string name="video_play">Přehrát video</string>
+    <string name="video_failed">Video se nepodařilo načíst. Zkus to s připojením.</string>
 </resources>

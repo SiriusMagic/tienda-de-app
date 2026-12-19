@@ -38,6 +38,7 @@ class AndroidEngine(
     private val apks get() = File(context.cacheDir, "apks").apply { mkdirs() }
     private val icons get() = File(context.cacheDir, "icons").apply { mkdirs() }
     private val shots get() = File(context.cacheDir, "shots").apply { mkdirs() }
+    private val videos get() = File(context.cacheDir, "videos").apply { mkdirs() }
 
     /** Leftovers of an install that was cut short (Tienda updating itself restarts the app). */
     fun cleanUp() { apks.listFiles()?.forEach { it.delete() } }
@@ -106,6 +107,18 @@ class AndroidEngine(
             ?: run { file.delete(); null }
     }
 
+    override suspend fun video(url: String): File? = withContext(Dispatchers.IO) {
+        if (!AllowedHost.allowed(url) || !url.lowercase().endsWith(".mp4")) return@withContext null
+        val name = java.security.MessageDigest.getInstance("SHA-256").digest(url.toByteArray())
+            .joinToString("") { "%02x".format(it) }.take(32)
+        // One video in the cache at a time: the last one watched.
+        val file = File(videos, "$name.mp4")
+        videos.listFiles()?.filter { it != file }?.forEach { it.delete() }
+        if (!file.exists()) runCatching { Sources.candidates(url).firstNotNullOf { u -> runCatching { net.download(u, file, VIDEO_BYTES) {}; u }.getOrNull() } }
+            .onFailure { file.delete() }
+        file.takeIf { it.exists() && it.length() > 0 }
+    }
+
     override suspend fun install(app: CatalogApp, onJob: (Phase, Float) -> Unit): Failure? {
         if (!platform.canInstall()) return Failure(Problem.NOT_ALLOWED)
         val file = File(apks, "${app.id}.apk")
@@ -157,5 +170,6 @@ class AndroidEngine(
     private companion object {
         const val ICON_PX = 144; const val ICON_BYTES = 512L * 1024
         const val SHOT_PX = 1080; const val SHOT_BYTES = 3L * 1024 * 1024
+        const val VIDEO_BYTES = 12L * 1024 * 1024
     }
 }

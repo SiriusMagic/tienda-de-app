@@ -265,6 +265,13 @@ def remote_screenshots(repo):
     return [f"{BASE}{repo}/main/store/screenshots/{n}" for n in names]
 
 
+def remote_video(repo):
+    """El vídeo de vista previa store/preview.mp4 del repo, si existe y pesa menos de 12 MB (lo que Tienda acepta)."""
+    url = f"{BASE}{repo}/main/store/preview.mp4"
+    size = remote_size(url)
+    return url if 0 < size <= 12 * 1024 * 1024 else None
+
+
 def remote_app(entry, previous, tool):
     """Una app desde GitHub. Devuelve su entrada del catálogo, o None (y el motivo) si no se puede publicar ahora."""
     app_id, name, _local, repo, apk_dir, pattern, package, color = entry
@@ -305,6 +312,7 @@ def remote_app(entry, previous, tool):
         "icon": f"{BASE}{STORE_REPO}/main/icons/{app_id}.png",
         "developer": DEVELOPER, "minSdk": min_sdk, "permissions": permissions,
         "about": about_from_text(readme)[:600], "screenshots": remote_screenshots(repo),
+        **({"video": v} if (v := remote_video(repo)) else {}),
     }, ""
 
 

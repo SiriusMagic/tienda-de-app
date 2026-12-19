@@ -29,6 +29,10 @@ los hosts permitidos), `summary` (≤80), `description` (≤4000), `minSdk`, `up
 juego de capturas sirve para las dos tiendas. Solo cuentan los archivos confirmados en git; las capturas se ven en Store
 cuando están en `main` del repo de la app.
 
+`video` (opcional): `store/preview.mp4` en `main` del repo de la app, hasta 12 MB. Store lo baja con `Net` a
+`cache/videos` (solo el último) y lo reproduce con `VideoView` desde el archivo local: nunca le pasa una URL al
+reproductor, así la regla de hosts permitidos sigue valiendo. Un `video` que no es `.mp4` en un host permitido se ignora.
+
 Para «Acerca de esta app» también (todos opcionales): `tags` (≤5, ≤30 letras), `offeredBy` (≤60), `released`
 (`AAAA-MM-DD`), `permissions` (los `uses-permission` del APK o del manifiesto), `abis` (del APK o de `abiFilters`; vacío =
 funciona en cualquier procesador) y `safety` (`shared`, `collected`: listas de frases; `encrypted`: true/false, y sin él
