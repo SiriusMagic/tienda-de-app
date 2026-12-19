@@ -476,17 +476,18 @@
       "id": "luma",
       "name": "Galería",
       "package": "app.luma.gallery",
-      "versionCode": 22,
-      "versionName": "0.13.5",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Galer-a-mcp/main/android/Luma-0.13.5.apk",
-      "notes": "Mientras lee tus fotos, Pantallas vacías que dicen qué hacer, Editar una foto que no se puede abrir, Nuevo álbum / Mover o copiar",
+      "versionCode": 23,
+      "versionName": "1.0.0",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Galer-a-mcp/main/android/Luma-1.0.0.apk",
+      "notes": "Ráfagas, Álbumes del sistema, Álbumes a tu gusto, Copiar a un álbum sin duplicar",
       "color": "#B388FF",
-      "size": 6057821,
+      "size": 6468965,
       "category": "Fotografía",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/luma.png",
       "developer": "Zirakusa",
       "minSdk": 29,
       "permissions": [
+        "android.permission.ACCESS_MEDIA_LOCATION",
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.READ_MEDIA_IMAGES",
         "android.permission.READ_MEDIA_VIDEO",
@@ -495,7 +496,7 @@
         "android.permission.USE_FINGERPRINT",
         "app.luma.gallery.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
-      "about": "Luma es una galería Android local, privada y sin publicidad. La meta del proyecto es que una IA (Claude, ChatGPT…) pueda buscar tus fotos sin verlas: Luma guarda en el teléfono una descripción de cada imagen en forma de vectores y la IA pregunta por texto («la foto del perro en la playa»), igual que Stone ofrece su música por MCP.",
+      "about": "Luma es una galería Android local, privada y sin publicidad. La meta del proyecto es que una IA (Claude, ChatGPT…) pueda buscar y ordenar tus fotos sin verlas, a través de Arka, igual que Stone ofrece su música por MCP.",
       "screenshots": []
     },
     {
