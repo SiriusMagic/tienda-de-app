@@ -1,0 +1,75 @@
+# Vista previa para Tienda (capturas + vídeo), reutilizable desde el repo de cada app.
+#
+# El repo de la app la llama con un archivo corto (ver tools/promo/README.md) y pone su guion en store/promo.json.
+# Pasos: las pruebas de capturas de Robolectric (Roborazzi) sacan las pantallas reales de la app; tools/promo/render.cjs
+# elige las de promo.json, las copia a store/screenshots/ y graba store/preview.mp4 con GSAP en Chromium + ffmpeg.
+# Luego confirma store/ en main. El catálogo (catalog.yml) las recoge en su siguiente pasada.
+name: vista-previa
+on:
+  workflow_call:
+    inputs:
+      gradle-dir:
+        description: Carpeta del proyecto Gradle de la app
+        type: string
+        default: android
+      screenshots-task:
+        description: Tarea de Gradle que genera las capturas
+        type: string
+        default: ":app:testDebugUnitTest --tests *ScreenshotsTest*"
+permissions:
+  contents: write
+jobs:
+  promo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: SiriusMagic/tienda-de-app
+          path: .tienda
+          sparse-checkout: |
+            tools/promo
+            icons
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: SDK de Android
+        shell: bash
+        working-directory: ${{ inputs.gradle-dir }}
+        run: |
+          sdk="$(command -v sdkmanager || printf '%s' "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager")"
+          pkgs=()
+          for v in $(grep -rhoE 'compileSdk *= *[0-9]+' --include='*.gradle.kts' --include='*.gradle' . | grep -oE '[0-9]+' | sort -u); do pkgs+=("platforms;android-$v"); done
+          set +o pipefail
+          [ ${#pkgs[@]} -gt 0 ] && yes | "$sdk" "${pkgs[@]}" > /dev/null
+          exit 0
+      - name: Capturas con Robolectric
+        shell: bash
+        working-directory: ${{ inputs.gradle-dir }}
+        env:
+          TASK: ${{ inputs.screenshots-task }}
+        run: |
+          read -ra args <<< "$TASK"
+          ./gradlew "${args[@]}" --stacktrace
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vídeo con GSAP, Chromium y ffmpeg
+        shell: bash
+        working-directory: .tienda/tools/promo
+        run: |
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core > /dev/null
+          npm install --no-save --no-audit --no-fund gsap@3 playwright@1
+          npx playwright install --with-deps chromium
+          node render.cjs "$GITHUB_WORKSPACE"
+      - name: Confirmar store/ en la rama
+        shell: bash
+        run: |
+          git add store/screenshots store/preview.mp4
+          if git diff --cached --quiet; then echo "Sin cambios en la vista previa"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "store: capturas y vídeo de vista previa"
+          git push
