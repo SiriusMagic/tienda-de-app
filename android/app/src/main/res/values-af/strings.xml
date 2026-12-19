@@ -141,4 +141,6 @@
     <string name="none_installed_hint">Instellings › «Wys nie-geïnstalleerde» is af, so die lys wys net die apps wat jy al het.</string>
     <string name="show_all_apps">Wys almal</string>
     <string name="retry">Probeer weer</string>
+    <string name="video_play">Kyk na die video</string>
+    <string name="video_failed">Die video kon nie gelaai word nie. Probeer met \'n verbinding.</string>
 </resources>

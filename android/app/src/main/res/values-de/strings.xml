@@ -141,4 +141,6 @@
     <string name="none_installed_hint">Einstellungen › „Nicht installierte anzeigen“ ist ausgeschaltet, daher zeigt die Liste nur die Apps, die du bereits hast.</string>
     <string name="show_all_apps">Alle anzeigen</string>
     <string name="retry">Erneut versuchen</string>
+    <string name="video_play">Video ansehen</string>
+    <string name="video_failed">Das Video konnte nicht geladen werden. Versuche es mit einer Verbindung.</string>
 </resources>

@@ -141,4 +141,6 @@
     <string name="none_installed_hint">Ajustes › «Mostrar no instaladas» está apagado, así que la lista solo enseña las que ya tienes.</string>
     <string name="show_all_apps">Mostrar todas</string>
     <string name="retry">Reintentar</string>
+    <string name="video_play">Ver el vídeo</string>
+    <string name="video_failed">No se pudo cargar el vídeo. Prueba con conexión.</string>
 </resources>

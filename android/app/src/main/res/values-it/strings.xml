@@ -141,4 +141,6 @@
     <string name="none_installed_hint">Impostazioni › «Mostra non installate» è disattivato, quindi la lista mostra solo quelle che hai già.</string>
     <string name="show_all_apps">Mostra tutte</string>
     <string name="retry">Riprova</string>
+    <string name="video_play">Guarda il video</string>
+    <string name="video_failed">Impossibile caricare il video. Riprova con una connessione.</string>
 </resources>

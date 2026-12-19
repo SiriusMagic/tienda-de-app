@@ -141,4 +141,6 @@
     <string name="none_installed_hint">Configurações › «Mostrar não instalados» está desativado, então a lista só mostra os que você já tem.</string>
     <string name="show_all_apps">Mostrar todos</string>
     <string name="retry">Tentar de novo</string>
+    <string name="video_play">Ver o vídeo</string>
+    <string name="video_failed">Não foi possível carregar o vídeo. Tenta com ligação.</string>
 </resources>

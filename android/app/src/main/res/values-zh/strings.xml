@@ -141,4 +141,6 @@
     <string name="none_installed_hint">“设置 › 显示未安装的应用”已关闭，因此列表只显示你已有的应用。</string>
     <string name="show_all_apps">显示全部</string>
     <string name="retry">重试</string>
+    <string name="video_play">观看视频</string>
+    <string name="video_failed">无法加载视频。请连接网络后重试。</string>
 </resources>

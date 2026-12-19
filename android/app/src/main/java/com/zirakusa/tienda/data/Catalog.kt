@@ -38,6 +38,8 @@ data class CatalogApp(
     val abis: List<String> = emptyList(),
     val safety: DataSafety? = null,
     val rating: AgeRating? = null,
+    /** A short preview video (MP4 on [AllowedHost], from the app's store/preview.mp4); null = none. */
+    val video: String? = null,
 )
 
 /** The developer's own age rating (no rating body reviews it): [age] is 3, 10, 13 or 17, [reason] a short line. */
@@ -144,7 +146,8 @@ object CatalogParser {
             val age = (it.opt("age") as? Number)?.toInt()?.takeIf { a -> a in AgeRating.AGES } ?: return@let null
             AgeRating(age, (it.opt("reason") as? String).orEmpty().trim().take(120))
         }
+        val video = (o.opt("video") as? String)?.trim()?.takeIf { AllowedHost.allowed(it) && it.lowercase().endsWith(".mp4") }
         return CatalogApp(id, name, pkg, code, versionName, apk, notes, color, size, category, icon,
-            shots, summary, description, minSdk, updated, license, tags, offeredBy, released, permissions, abis, safety, rating)
+            shots, summary, description, minSdk, updated, license, tags, offeredBy, released, permissions, abis, safety, rating, video)
     }
 }

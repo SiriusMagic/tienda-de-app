@@ -140,4 +140,6 @@
     <string name="none_installed_hint">Settings › «Show not installed» is off, so the list only shows the ones you already have.</string>
     <string name="show_all_apps">Show all</string>
     <string name="retry">Try again</string>
+    <string name="video_play">Watch the video</string>
+    <string name="video_failed">The video could not be loaded. Try with a connection.</string>
 </resources>

@@ -141,4 +141,6 @@
     <string name="none_installed_hint">الإعدادات › «إظهار غير المثبتة» معطّل، لذلك تعرض القائمة التطبيقات التي تملكها فقط.</string>
     <string name="show_all_apps">عرض الكل</string>
     <string name="retry">إعادة المحاولة</string>
+    <string name="video_play">شاهد الفيديو</string>
+    <string name="video_failed">تعذّر تحميل الفيديو. جرّب مع اتصال بالإنترنت.</string>
 </resources>

@@ -141,4 +141,6 @@
     <string name="none_installed_hint">Instellingen › «Niet-geïnstalleerde tonen» staat uit, dus de lijst toont alleen de apps die je al hebt.</string>
     <string name="show_all_apps">Alles tonen</string>
     <string name="retry">Opnieuw proberen</string>
+    <string name="video_play">Bekijk de video</string>
+    <string name="video_failed">De video kon niet worden geladen. Probeer het met een verbinding.</string>
 </resources>

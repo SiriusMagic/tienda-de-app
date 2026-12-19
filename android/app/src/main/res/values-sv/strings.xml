@@ -141,4 +141,6 @@
     <string name="none_installed_hint">Inställningar › «Visa ej installerade» är avstängt, så listan visar bara de appar du redan har.</string>
     <string name="show_all_apps">Visa alla</string>
     <string name="retry">Försök igen</string>
+    <string name="video_play">Se videon</string>
+    <string name="video_failed">Videon kunde inte läsas in. Försök med en anslutning.</string>
 </resources>

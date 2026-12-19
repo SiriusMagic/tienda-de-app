@@ -1,3 +1,11 @@
+# Tienda 0.8.0: vídeo de vista previa
+
+- **Vídeo en la ficha:** si la app tiene `store/preview.mp4` en `main` (hasta 12 MB), la ficha muestra primero un
+  recuadro «Ver el vídeo» delante de las capturas. Tienda lo descarga por la misma red segura de siempre (solo
+  `raw.githubusercontent.com`), lo guarda en caché (un solo vídeo) y lo reproduce desde el archivo local, en bucle.
+  Sin conexión, avisa de que no se pudo cargar.
+- **Catálogo:** `tools/update_catalog.py` y `tools/app_page.py` añaden el campo `video` cuando la app lo tiene.
+
 # Tienda 0.7.3
 
 - **Idiomas:** se añaden checo, sueco, turco y chino simplificado con el paquete de Stone (traducciones generadas,

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Plantilla del vídeo de vista previa. render.cjs la abre en Chromium, rellena PROMO y mueve la línea de tiempo de
+     GSAP fotograma a fotograma: el vídeo sale igual cada vez, sin depender de la velocidad del ordenador. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 720px; height: 1280px; overflow: hidden; font-family: "Noto Sans", Roboto, sans-serif; }
+  #stage { position: relative; width: 720px; height: 1280px; background: #0d1117; color: #fff; }
+  #glow { position: absolute; inset: -20%; background: radial-gradient(circle at 50% 35%, var(--accent) 0%, transparent 55%); opacity: .45; }
+  .card { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 70px; }
+  .icon { width: 190px; height: 190px; border-radius: 46px; background: var(--accent); box-shadow: 0 20px 60px rgba(0,0,0,.5); object-fit: cover; }
+  h1 { font-size: 76px; margin: 46px 0 16px; letter-spacing: -1px; }
+  .tag { font-size: 36px; line-height: 1.3; opacity: .85; }
+  .shot { position: absolute; inset: 0; }
+  .phone { position: absolute; left: 50%; top: 250px; width: 440px; transform: translateX(-50%); border-radius: 44px;
+           padding: 14px; background: #1c2128; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  .phone img { display: block; width: 100%; border-radius: 32px; }
+  .caption { position: absolute; left: 50px; right: 50px; top: 70px; font-size: 44px; font-weight: 700; text-align: center; line-height: 1.2; }
+  .badge { margin-top: 40px; font-size: 32px; padding: 18px 34px; border-radius: 60px; background: var(--accent); color: #0d1117; font-weight: 700; }
+  .beta { position: absolute; top: 34px; right: 34px; font-size: 24px; padding: 8px 18px; border-radius: 30px; border: 2px solid var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<div id="stage"><div id="glow"></div></div>
+<script src="gsap.min.js"></script>
+<script>
+  // PROMO lo escribe render.cjs: { name, tagline, color, icon, beta, outro, shots: [{ src, caption }] }.
+  const P = window.PROMO;
+  const stage = document.getElementById("stage");
+  stage.style.setProperty("--accent", P.color);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+  const intro = el("div", "card");
+  if (P.icon) { const i = el("img", "icon"); i.src = P.icon; intro.append(i); } else intro.append(el("div", "icon"));
+  intro.append(el("h1", "", P.name), el("div", "tag", P.tagline));
+  stage.append(intro);
+  if (P.beta) stage.append(el("div", "beta", P.beta));
+
+  const tl = gsap.timeline({ paused: true });
+  tl.from(intro.querySelector(".icon"), { scale: 0.4, opacity: 0, duration: 0.8, ease: "back.out(1.7)" })
+    .from(intro.querySelector("h1"), { y: 40, opacity: 0, duration: 0.6 }, "-=0.3")
+    .from(intro.querySelector(".tag"), { y: 30, opacity: 0, duration: 0.6 }, "-=0.3")
+    .to(intro, { opacity: 0, y: -60, duration: 0.5 }, "+=1.0");
+
+  P.shots.forEach((s, n) => {
+    const box = el("div", "shot");
+    const phone = el("div", "phone"); const img = el("img"); img.src = s.src; phone.append(img);
+    const cap = el("div", "caption", s.caption);
+    box.append(cap, phone); box.style.opacity = 0; stage.append(box);
+    const from = n % 2 ? 260 : -260;
+    tl.set(box, { opacity: 1 })
+      .fromTo(phone, { xPercent: -50, x: from, opacity: 0, rotation: from / 40 }, { x: 0, opacity: 1, rotation: 0, duration: 0.7, ease: "power3.out" })
+      .from(cap, { y: -30, opacity: 0, duration: 0.5 }, "-=0.4")
+      .to(phone, { scale: 1.04, duration: 1.6, ease: "sine.inOut" })
+      .to(box, { opacity: 0, duration: 0.4 });
+  });
+
+  const outro = el("div", "card");
+  outro.append(el("h1", "", P.name), el("div", "badge", P.outro));
+  outro.style.opacity = 0; stage.append(outro);
+  tl.to(outro, { opacity: 1, duration: 0.6 }).from(outro.querySelector(".badge"), { scale: 0.6, duration: 0.6, ease: "back.out(2)" }, "-=0.3").to({}, { duration: 1.2 });
+
+  window.promoLength = tl.duration();
+  window.promoSeek = t => { tl.seek(t, false); }; // sin devolver nada: Playwright no debe copiar la línea de tiempo
+</script>
+</body>
+</html>

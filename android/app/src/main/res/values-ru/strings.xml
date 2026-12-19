@@ -141,4 +141,6 @@
     <string name="none_installed_hint">Настройки › «Показывать неустановленные» выключено, поэтому в списке только те приложения, которые у тебя уже есть.</string>
     <string name="show_all_apps">Показать все</string>
     <string name="retry">Повторить</string>
+    <string name="video_play">Смотреть видео</string>
+    <string name="video_failed">Не удалось загрузить видео. Попробуй с подключением.</string>
 </resources>

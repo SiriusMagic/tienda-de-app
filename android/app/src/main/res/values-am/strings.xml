@@ -141,4 +141,6 @@
     <string name="none_installed_hint">ቅንብሮች › «ያልተጫኑትን አሳይ» ጠፍቷል፤ ስለዚህ ዝርዝሩ ያለህን ብቻ ያሳያል።</string>
     <string name="show_all_apps">ሁሉንም አሳይ</string>
     <string name="retry">እንደገና ሞክር</string>
+    <string name="video_play">ቪዲዮውን ይመልከቱ</string>
+    <string name="video_failed">ቪዲዮው ሊጫን አልቻለም። ከግንኙነት ጋር ይሞክሩ።</string>
 </resources>

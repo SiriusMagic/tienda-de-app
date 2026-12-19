@@ -141,4 +141,6 @@
     <string name="none_installed_hint">設定 › 「未インストールを表示」がオフのため、一覧には既にお持ちのアプリだけが表示されます。</string>
     <string name="show_all_apps">すべて表示</string>
     <string name="retry">再試行</string>
+    <string name="video_play">動画を見る</string>
+    <string name="video_failed">動画を読み込めませんでした。接続してからもう一度お試しください。</string>
 </resources>

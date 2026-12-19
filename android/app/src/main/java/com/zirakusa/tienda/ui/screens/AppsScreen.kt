@@ -76,6 +76,7 @@ import com.zirakusa.tienda.ui.theme.StoreColors
         }
     }
     ScreenshotViewer(state)
+    VideoViewer(state)
 }
 
 /** No row to show: the silhouette of the list while the catalog loads, the error with «Reintentar», or why it is empty. */
