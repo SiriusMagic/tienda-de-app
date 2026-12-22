@@ -394,12 +394,12 @@
       "id": "brujula",
       "name": "Brújula",
       "package": "com.zirakusa.brujula",
-      "versionCode": 10,
-      "versionName": "0.8.1",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Br-jula-mcp.../main/android/Brujula-0.8.1.apk",
-      "notes": "Ubicación apagada, Buscando satélites, Mis lugares vacío",
+      "versionCode": 11,
+      "versionName": "1.0.0",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Br-jula-mcp.../main/android/Brujula-1.0.0.apk",
+      "notes": "Fijar el rumbo con un toque, Nivel en la esfera, Lectura grande, Nivel de burbuja (desliza a la izquierda)",
       "color": "#FF3B30",
-      "size": 1994007,
+      "size": 2074643,
       "category": "Herramientas",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/brujula.png",
       "developer": "Zirakusa",
@@ -409,7 +409,7 @@
         "android.permission.ACCESS_FINE_LOCATION",
         "com.zirakusa.brujula.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
-      "about": "Brújula Android con el aspecto de la brújula del teléfono (fondo negro, esfera que gira, grados grandes y coordenadas). La meta del proyecto es que una IA (Claude, ChatGPT…) pueda leer el rumbo y la ubicación del teléfono por MCP, igual que Stone, Luma, Calculadora y Notas.",
+      "about": "Brújula Android con el diseño grafito de la familia (esfera que gira, grados grandes, nivel, barómetro y coordenadas). La meta del proyecto es que una IA (Claude, ChatGPT…) pueda leer el rumbo y la ubicación del teléfono por MCP, igual que Stone, Luma, Calculadora y Notas.",
       "screenshots": []
     },
     {
