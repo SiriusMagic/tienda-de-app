@@ -89,7 +89,8 @@ Firma de la familia (SHA-256), la misma que se ve en Ajustes:
 
 [`catalog.json`](catalog.json) dice qué versión hay de cada app. El flujo
 [`catalog.yml`](.github/workflows/catalog.yml) está programado cada 10 minutos: lee cada repo y solo anuncia un APK que de
-verdad se descarga. Para no esperar, usa **Run workflow** en la pestaña Actions.
+verdad se descarga. GitHub puede retrasar esas vueltas, a veces horas: para no esperar, usa **Run workflow** en la pestaña
+Actions.
 
 Si una app sigue en la versión anterior, mira el registro del flujo: cuando GitHub limita las peticiones, esa app sale como
 «omitida» y basta con volver a lanzarlo.
