@@ -395,12 +395,12 @@
       "id": "brujula",
       "name": "Brújula",
       "package": "com.zirakusa.brujula",
-      "versionCode": 11,
-      "versionName": "1.0.0",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Br-jula-mcp.../main/android/Brujula-1.0.0.apk",
-      "notes": "Fijar el rumbo con un toque, Nivel en la esfera, Lectura grande, Nivel de burbuja (desliza a la izquierda)",
+      "versionCode": 12,
+      "versionName": "1.1.0",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Br-jula-mcp.../main/android/Brujula-1.1.0.apk",
+      "notes": "Alineación, Movimiento nuevo, Plano o de pie, Giro",
       "color": "#FF3B30",
-      "size": 2074643,
+      "size": 2127995,
       "category": "Herramientas",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/brujula.png",
       "developer": "Zirakusa",
@@ -408,9 +408,10 @@
       "permissions": [
         "android.permission.ACCESS_COARSE_LOCATION",
         "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.VIBRATE",
         "com.zirakusa.brujula.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
-      "about": "Brújula Android con el diseño grafito de la familia (esfera que gira, grados grandes, nivel, barómetro y coordenadas). La meta del proyecto es que una IA (Claude, ChatGPT…) pueda leer el rumbo y la ubicación del teléfono por MCP, igual que Stone, Luma, Calculadora y Notas.",
+      "about": "Brújula Android con el diseño grafito de la familia (esfera que gira, grados grandes, alineación en 3D, giro para deporte, barómetro y coordenadas). La meta del proyecto es que una IA (Claude, ChatGPT…) pueda leer el rumbo y la ubicación del teléfono por MCP, igual que Stone, Luma, Calculadora y Notas.",
       "screenshots": []
     },
     {
