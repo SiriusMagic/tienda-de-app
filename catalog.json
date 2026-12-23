@@ -171,12 +171,12 @@
       "id": "sms",
       "name": "SMS",
       "package": "com.zirakusa.sms",
-      "versionCode": 10,
-      "versionName": "1.0.0",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/SMS/main/android/SMS-1.0.0.apk",
-      "notes": "Lista de conversaciones, Búsqueda, Menú del mensaje, Editor",
+      "versionCode": 11,
+      "versionName": "1.0.1",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/SMS/main/android/SMS-1.0.1.apk",
+      "notes": "Fallo corregido, Ante la duda, se oculta., Remitentes de servicio, Personas",
       "color": "#4FC3F7",
-      "size": 2014541,
+      "size": 2031189,
       "category": "Comunicación",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/sms.png",
       "developer": "Zirakusa",
@@ -196,7 +196,7 @@
         "android.permission.SEND_SMS",
         "com.zirakusa.sms.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
-      "about": "Mensajes de texto para Android en negro con acento azul. Parte de la familia de Stone, Luma, Calculadora, Notas, Filem, Brújula, Nivel, Reloj, Calendario, Inicio, QR, Clima, Redes, Contactos, Cámara y Teléfono. Por MCP tu IA lee tus mensajes sin códigos de verificación y puede proponerte un mensaje; nunca envía sola.",
+      "about": "Mensajes de texto para Android en negro con acento azul. Parte de la familia de Stone, Luma, Calculadora, Notas, Filem, Brújula, Nivel, Reloj, Calendario, Inicio, QR, Clima, Redes, Contactos, Cámara y Teléfono. Por MCP tu IA lee tus mensajes con los códigos, tarjetas y cuentas tapados y puede proponerte un mensaje; nunca envía sola.",
       "screenshots": []
     },
     {
