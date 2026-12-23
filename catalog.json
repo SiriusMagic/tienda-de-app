@@ -104,12 +104,12 @@
       "id": "gateway-hub",
       "name": "Arka",
       "package": "com.zirakusa.gatewayhub",
-      "versionCode": 78,
-      "versionName": "1.0.1",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Gateway-Hub-MCP/main/android/Arka-1.0.1.apk",
-      "notes": "Doblar tubo EMT, La respuesta, Números sin unidad, Tubos guardados",
+      "versionCode": 79,
+      "versionName": "1.1.0",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Gateway-Hub-MCP/main/android/Arka-1.1.0.apk",
+      "notes": "Se borran todas las credenciales, «Borrar todas las credenciales», Fuera el hub de Cloudflare, Claude y DeepSeek, Una sola puerta de red",
       "color": "#E8B931",
-      "size": 13713914,
+      "size": 12105847,
       "category": "Asistente",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/gateway-hub.png",
       "developer": "Zirakusa",
@@ -135,7 +135,7 @@
         "com.zirakusa.gatewayhub.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
         "com.zirakusa.gatewayhub.permission.LINK"
       ],
-      "about": "Un solo enlace MCP para que una IA (Claude, ChatGPT, Codex…) use varias apps, en lugar de conectarlas una por una. Cada herramienta lleva el prefijo de su app, y el enrutador (src/router.ts) envía cada llamada a la app que le corresponde.",
+      "about": "Asistente en español para el teléfono Android: entiende voz y texto en el propio aparato y maneja las apps de la familia (Stone, Luma, Notas, Teléfono, SMS, Reloj…). Este repositorio tiene dos carpetas:",
       "screenshots": []
     },
     {
