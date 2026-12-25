@@ -39,7 +39,7 @@ APPS = [
     ("stone", "Stone", "Stone", "Stone", "android-native", "Stone-{v}-optimized.apk", "com.zirakusa.stone.kotlin.preview", "#8E7CF0"),
     ("stone-lite", "Stone Lite", "stone-lite", "Stone-lite", "", "StoneLite-{v}.apk", "com.zirakusa.stonelite", "#6FA8DC"),
     ("stone-video", "Stone Video", "stone-v-deo-mcp", "Stone-v-deo-mcp", "android-native", "StoneVideo-{v}.apk", "com.zirakusa.stone.video", "#E85D9A"),
-    ("gateway-hub", "Arka", "gateway-hub-mcp", "Gateway-Hub-MCP", "android", "Arka-{v}.apk", "com.zirakusa.gatewayhub", "#E8B931"),
+    ("gateway-hub", "Arka", "gateway-hub-mcp", "Gateway-Hub-MCP", "arka2/android", "Arka-{v}.apk", "com.zirakusa.gatewayhub", "#E8B931"),
     ("telefono", "Teléfono", "tel-fono.mcp", "Tel-fono.mcp", "android", "Telefono-{v}.apk", "com.zirakusa.telefono", "#4CE08A"),
     ("sms", "SMS", "sms", "SMS", "android", "SMS-{v}.apk", "com.zirakusa.sms", "#4FC3F7"),
     ("reloj", "Reloj", "reloj-mcp", "Reloj-mcp", "android", "Reloj-{v}.apk", "com.zirakusa.reloj", "#FF9A1F"),
@@ -97,13 +97,23 @@ def badging(tool, apk):
     return m.group(1), int(m.group(2)), m.group(3)
 
 
+GRADLES = ("build.gradle.kts", "build.gradle")  # Kotlin, y Groovy (Arka 2, con React Native)
+
+
+def gradle_version(text):
+    """Paquete, versionCode y versionName de un build.gradle: `clave = valor` (Kotlin) o `clave valor` (Groovy)."""
+    def value(pattern):
+        return re.search(r"^\s*" + pattern, text, re.M).group(1)
+    return (value(r'applicationId(?:\s*=\s*|\s+)"([^"]+)"'), int(value(r"versionCode(?:\s*=\s*|\s+)(\d+)")),
+            value(r'versionName(?:\s*=\s*|\s+)"([^"]+)"'))
+
+
 def from_gradle(folder, module):
-    text = subprocess.run(["git", "-C", folder, "show", f"HEAD:{under(module)}app/build.gradle.kts"],
-                          capture_output=True, text=True, check=True).stdout
-    pkg = re.search(r'applicationId\s*=\s*"([^"]+)"', text).group(1)
-    code = int(re.search(r"versionCode\s*=\s*(\d+)", text).group(1))
-    name = re.search(r'versionName\s*=\s*"([^"]+)"', text).group(1)
-    return pkg, code, name
+    for name in GRADLES:
+        r = subprocess.run(["git", "-C", folder, "show", f"HEAD:{under(module)}app/{name}"], capture_output=True, text=True)
+        if r.returncode == 0:
+            return gradle_version(r.stdout)
+    raise SystemExit(f"{folder}/{module}: no hay build.gradle en git")
 
 
 def apk_url(repo, apk_dir, file_name, folder=None):
@@ -275,12 +285,10 @@ def remote_video(repo):
 def remote_app(entry, previous, tool):
     """Una app desde GitHub. Devuelve su entrada del catálogo, o None (y el motivo) si no se puede publicar ahora."""
     app_id, name, _local, repo, apk_dir, pattern, package, color = entry
-    gradle = fetch(f"{BASE}{repo}/main/{under(apk_dir)}app/build.gradle.kts")
+    gradle = next(filter(None, (fetch(f"{BASE}{repo}/main/{under(apk_dir)}app/{g}") for g in GRADLES)), None)
     if gradle is None:
-        return None, "no hay build.gradle.kts en main"
-    pkg = re.search(r'applicationId\s*=\s*"([^"]+)"', gradle).group(1)
-    code = int(re.search(r"versionCode\s*=\s*(\d+)", gradle).group(1))
-    vname = re.search(r'versionName\s*=\s*"([^"]+)"', gradle).group(1)
+        return None, "no hay build.gradle en main"
+    pkg, code, vname = gradle_version(gradle)
     if pkg != package:
         return None, f"el paquete es {pkg}, se esperaba {package}"
     file_name = pattern.format(v=vname)
