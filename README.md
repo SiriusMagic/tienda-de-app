@@ -1,6 +1,6 @@
 # Tienda (la tienda de la familia)
 
-Instala y actualiza las 24 apps de la familia, de Stone y Arka a Herramientas y la propia Tienda, desde sus repos de
+Instala y actualiza las 25 apps de la familia, de Stone y Arka a Herramientas y la propia Tienda, desde sus repos de
 GitHub, sin copiar APK a mano. En el teléfono se llama **Store**.
 
 **Descargar:** [`android/Tienda-0.8.0.apk`](android/Tienda-0.8.0.apk) · Android 8.0 o posterior · `com.zirakusa.tienda`
@@ -19,6 +19,7 @@ actualiza solo, y en la propia Tienda.
 | [Grabadora](https://github.com/SiriusMagic/Grabadora-mcp) | Grabadora de sonido |
 | **Asistente** | |
 | [Arka](https://github.com/SiriusMagic/Gateway-Hub-MCP) | Un solo enlace para que una IA use las demás apps (antes Gateway Hub) |
+| [Arka Servidor](https://github.com/SiriusMagic/Gateway-Hub-MCP/tree/main/servidor) | Un teléfono viejo ejecuta el modelo para Arka |
 | **Comunicación** | |
 | [Teléfono](https://github.com/SiriusMagic/Tel-fono.mcp) | Marcador y llamadas recientes |
 | [SMS](https://github.com/SiriusMagic/SMS) | Mensajes de texto |

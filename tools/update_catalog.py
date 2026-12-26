@@ -40,6 +40,7 @@ APPS = [
     ("stone-lite", "Stone Lite", "stone-lite", "Stone-lite", "", "StoneLite-{v}.apk", "com.zirakusa.stonelite", "#6FA8DC"),
     ("stone-video", "Stone Video", "stone-v-deo-mcp", "Stone-v-deo-mcp", "android-native", "StoneVideo-{v}.apk", "com.zirakusa.stone.video", "#E85D9A"),
     ("gateway-hub", "Arka", "gateway-hub-mcp", "Gateway-Hub-MCP", "arka2/android", "Arka-{v}.apk", "com.zirakusa.gatewayhub", "#E8B931"),
+    ("arka-servidor", "Arka Servidor", "gateway-hub-mcp", "Gateway-Hub-MCP", "servidor", "Arka-Servidor-{v}.apk", "com.zirakusa.arkaservidor", "#8CC9A1"),
     ("telefono", "Teléfono", "tel-fono.mcp", "Tel-fono.mcp", "android", "Telefono-{v}.apk", "com.zirakusa.telefono", "#4CE08A"),
     ("sms", "SMS", "sms", "SMS", "android", "SMS-{v}.apk", "com.zirakusa.sms", "#4FC3F7"),
     ("reloj", "Reloj", "reloj-mcp", "Reloj-mcp", "android", "Reloj-{v}.apk", "com.zirakusa.reloj", "#FF9A1F"),
@@ -66,7 +67,7 @@ APPS = [
 
 # La categoría que se ve en Store bajo el nombre.
 CATEGORIES = {
-    "stone": "Música", "stone-lite": "Música", "stone-video": "Video", "gateway-hub": "Asistente", "telefono": "Comunicación", "sms": "Comunicación",
+    "stone": "Música", "stone-lite": "Música", "stone-video": "Video", "gateway-hub": "Asistente", "arka-servidor": "Asistente", "telefono": "Comunicación", "sms": "Comunicación",
     "reloj": "Herramientas", "calendario": "Productividad", "notas": "Productividad", "clima": "El tiempo", "camara": "Fotografía",
     "qr": "Herramientas", "redes": "Herramientas", "brujula": "Herramientas", "nivel": "Herramientas",
     "calculadora": "Herramientas", "filem": "Archivos", "luma": "Fotografía", "grabadora": "Audio",
@@ -97,6 +98,7 @@ def badging(tool, apk):
     return m.group(1), int(m.group(2)), m.group(3)
 
 
+OWN_README = {"arka-servidor"}
 GRADLES = ("build.gradle.kts", "build.gradle")  # Kotlin, y Groovy (Arka 2, con React Native)
 
 
@@ -312,7 +314,9 @@ def remote_app(entry, previous, tool):
             return None, f"el APK dice {real_pkg} {real_code} {real_name}, el gradle {package} {code} {vname}"
         min_sdk, permissions = facts(tool, apk)
     changelog = fetch(f"{BASE}{repo}/main/{under(apk_dir)}CHANGELOG.md") or fetch(f"{BASE}{repo}/main/CHANGELOG.md") or ""
-    readme = fetch(f"{BASE}{repo}/main/README.md") or fetch(f"{BASE}{repo}/main/{under(apk_dir)}README.md") or ""
+    # Dos apps en un repo: el README de la raíz habla de la principal, y la otra tiene el suyo en su carpeta.
+    own = f"{BASE}{repo}/main/{under(apk_dir)}README.md"
+    readme = (fetch(own) if app_id in OWN_README else None) or fetch(f"{BASE}{repo}/main/README.md") or fetch(own) or ""
     return {
         "id": app_id, "name": name, "package": pkg, "versionCode": code, "versionName": vname,
         "apk": url, "notes": notes_from_text(changelog, vname), "color": color,
