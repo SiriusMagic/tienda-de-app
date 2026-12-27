@@ -55,6 +55,7 @@ APPS = [
     ("calculadora", "Calculadora", "calculadora.mcp", "Calculadora.mcp", "android", "Calculadora-{v}.apk", "com.zirakusa.calculadora", "#FFB300"),
     ("filem", "Filem", "filem.mcp", "Filem.mcp", "android", "Filem-{v}.apk", "com.zirakusa.filem", "#7FD49B"),
     ("luma", "Galería", "galer-a-mcp", "Galer-a-mcp", "android", "Luma-{v}.apk", "app.luma.gallery", "#B388FF"),
+    ("luma-busqueda", "Búsqueda de Galería", "galer-a-mcp", "Galer-a-mcp", "android/busqueda", "Luma-Busqueda-{v}.apk", "app.luma.busqueda", "#9CCBE0"),
     ("grabadora", "Grabadora", "grabadora-mcp", "Grabadora-mcp", "android", "Grabadora-{v}.apk", "com.zirakusa.grabadora", "#E53935"),
     ("neobanco", "Neobanco", "Neobanco-v3-react19", "Neobanco-v3-react19", "android-native", "Neobanco-{v}.apk", "com.zirakusa.neobanco", "#7C3AED"),
     ("ahorro-familiar", "Ahorro Familiar", "Ahorro-familiar", "Ahorro-familiar", "android-native", "AhorroFamiliar-{v}.apk", "com.zirakusa.ahorrofamiliar", "#10B981"),
@@ -83,7 +84,7 @@ CATEGORIES = {
     "stone": "Música", "stone-lite": "Música", "stone-video": "Video", "gateway-hub": "Asistente", "arka-servidor": "Asistente", "telefono": "Comunicación", "sms": "Comunicación",
     "reloj": "Herramientas", "calendario": "Productividad", "notas": "Productividad", "clima": "El tiempo", "camara": "Fotografía",
     "qr": "Herramientas", "redes": "Herramientas", "brujula": "Herramientas", "nivel": "Herramientas",
-    "calculadora": "Herramientas", "filem": "Archivos", "luma": "Fotografía", "grabadora": "Audio",
+    "calculadora": "Herramientas", "filem": "Archivos", "luma": "Fotografía", "luma-busqueda": "Fotografía", "grabadora": "Audio",
     "neobanco": "Finanzas", "ahorro-familiar": "Finanzas", "trophy-truck": "Negocios", "walkie": "Comunicación",
     "tienda": "Tienda", "gigas": "Herramientas", "gigas-vendedor": "Negocios",
     "stone-bench": "Herramientas",
@@ -121,7 +122,7 @@ def badging(tool, apk):
 
 
 HOSTED = {"gigas", "gigas-vendedor"} | {f"stone-{x}" for x in ("bench", "drop", "focus", "seismic", "geo", "phys", "sim", "sonar", "wind")}  # apps de repos privados: sin código aquí; la versión está en version.txt
-OWN_README = {"arka-servidor"} | HOSTED
+OWN_README = {"arka-servidor", "luma-busqueda"} | HOSTED
 GRADLES = ("build.gradle.kts", "build.gradle")  # Kotlin, y Groovy (Arka 2, con React Native)
 
 
@@ -310,7 +311,7 @@ def remote_video(repo):
 def remote_app(entry, previous, tool):
     """Una app desde GitHub. Devuelve su entrada del catálogo, o None (y el motivo) si no se puede publicar ahora."""
     app_id, name, _local, repo, apk_dir, pattern, package, color = entry
-    sources = ["version.txt"] if app_id in HOSTED else [f"app/{g}" for g in GRADLES]
+    sources = ["version.txt"] if app_id in HOSTED else [f"app/{g}" for g in GRADLES] + list(GRADLES)  # el complemento de Luma es un módulo, sin «app/»
     gradle = next(filter(None, (fetch(f"{BASE}{repo}/main/{under(apk_dir)}{g}") for g in sources)), None)
     if gradle is None:
         return None, f"no hay {sources[0]} en main"

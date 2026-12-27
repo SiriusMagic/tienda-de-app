@@ -1,6 +1,6 @@
 # Tienda (la tienda de la familia)
 
-Instala y actualiza las 36 apps de la familia, de Stone y Arka a Herramientas y la propia Tienda, desde sus repos de
+Instala y actualiza las 37 apps de la familia, de Stone y Arka a Herramientas y la propia Tienda, desde sus repos de
 GitHub, sin copiar APK a mano. En el teléfono se llama **Store**.
 
 **Descargar:** [`android/Tienda-0.8.0.apk`](android/Tienda-0.8.0.apk) · Android 8.0 o posterior · `com.zirakusa.tienda`
@@ -33,6 +33,7 @@ actualiza solo, y en la propia Tienda.
 | **Fotos y archivos** | |
 | [Cámara](https://github.com/SiriusMagic/C-mara-mcp) | Fotos y video |
 | [Galería](https://github.com/SiriusMagic/Galer-a-mcp) | Galería local y privada (Luma) |
+| [Búsqueda de Galería](https://github.com/SiriusMagic/Galer-a-mcp/tree/main/android/busqueda) | Complemento de Galería: buscar fotos por lo que se ve |
 | [Filem](https://github.com/SiriusMagic/Filem.mcp) | Administrador de archivos |
 | [QR](https://github.com/SiriusMagic/Qr-mcp) | Lee y crea códigos QR y de barras |
 | **Taller y medición** | |
