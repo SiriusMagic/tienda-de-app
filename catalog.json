@@ -693,6 +693,50 @@
       "screenshots": []
     },
     {
+      "id": "gigas",
+      "name": "Gigas",
+      "package": "com.zirakusa.gigas",
+      "versionCode": 6,
+      "versionName": "0.5.0",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/gigas/cliente/Gigas-0.5.0.apk",
+      "notes": "App solo para el cliente, La recarga aparece sola",
+      "color": "#0B6E4F",
+      "size": 1299205,
+      "category": "Herramientas",
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/gigas.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.INTERNET",
+        "com.zirakusa.gigas.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "about": "Mira cuántos gigas de wifi te quedan y recárgalos: elige el combo, muestra el QR al vendedor y paga en efectivo. La recarga aparece sola en tu teléfono. Versión de prueba: abre con datos de ejemplo hasta que se pone la dirección del servidor.",
+      "screenshots": []
+    },
+    {
+      "id": "gigas-vendedor",
+      "name": "Gigas Vendedor",
+      "package": "com.zirakusa.gigas.vendedor",
+      "versionCode": 6,
+      "versionName": "0.5.0",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/gigas/vendedor/Gigas-Vendedor-0.5.0.apk",
+      "notes": "Escanear QR y cobrar, Vender y administrar",
+      "color": "#1E5AA8",
+      "size": 2494985,
+      "category": "Negocios",
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/gigas-vendedor.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.CAMERA",
+        "android.permission.INTERNET",
+        "com.zirakusa.gigas.vendedor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "about": "Para quien vende y administra el wifi por gigas: escanea el QR del cliente, dice cuánto cobrar en efectivo y recarga. El dueño también ve planes, ventas, caja, vendedores y conectados. Versión de prueba: abre con datos de ejemplo hasta que se pone la dirección del servidor.",
+      "screenshots": []
+    },
+    {
       "id": "tienda",
       "name": "Store",
       "package": "com.zirakusa.tienda",

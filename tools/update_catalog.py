@@ -60,6 +60,9 @@ APPS = [
     ("ahorro-familiar", "Ahorro Familiar", "Ahorro-familiar", "Ahorro-familiar", "android-native", "AhorroFamiliar-{v}.apk", "com.zirakusa.ahorrofamiliar", "#10B981"),
     ("trophy-truck", "Trophy Truck", "Trophy-truck-dashboard", "Trophy-truck-dashboard", "android-native", "TrophyTruck-{v}.apk", "com.zirakusa.trophytruck", "#FF6B00"),
     ("walkie", "Walkie-Talkie", "walki-talkie-", "Walki-talkie-", "android", "Walkie-{v}.apk", "com.zirakusa.walkie", "#00BFA5"),
+    # Gigas: su repo es privado, así que aquí solo están los APK, su version.txt, su README y su CHANGELOG (carpeta gigas/).
+    ("gigas", "Gigas", os.path.basename(ROOT), "tienda-de-app", "gigas/cliente", "Gigas-{v}.apk", "com.zirakusa.gigas", "#0B6E4F"),
+    ("gigas-vendedor", "Gigas Vendedor", os.path.basename(ROOT), "tienda-de-app", "gigas/vendedor", "Gigas-Vendedor-{v}.apk", "com.zirakusa.gigas.vendedor", "#1E5AA8"),
     # Tienda: este repo, en GitHub `tienda-de-app` (antes Contactos-mcp; la app prueba los dos nombres).
     ("tienda", "Store", os.path.basename(ROOT), "tienda-de-app", "android", "Tienda-{v}.apk", "com.zirakusa.tienda", "#3DDC97"),
 ]
@@ -72,7 +75,7 @@ CATEGORIES = {
     "qr": "Herramientas", "redes": "Herramientas", "brujula": "Herramientas", "nivel": "Herramientas",
     "calculadora": "Herramientas", "filem": "Archivos", "luma": "Fotografía", "grabadora": "Audio",
     "neobanco": "Finanzas", "ahorro-familiar": "Finanzas", "trophy-truck": "Negocios", "walkie": "Comunicación",
-    "tienda": "Tienda",
+    "tienda": "Tienda", "gigas": "Herramientas", "gigas-vendedor": "Negocios",
 }
 ICONS = os.path.join(ROOT, "icons")
 STORE_REPO = "tienda-de-app"
@@ -98,7 +101,8 @@ def badging(tool, apk):
     return m.group(1), int(m.group(2)), m.group(3)
 
 
-OWN_README = {"arka-servidor"}
+HOSTED = {"gigas", "gigas-vendedor"}  # apps de repos privados: sin código aquí; la versión está en version.txt
+OWN_README = {"arka-servidor"} | HOSTED
 GRADLES = ("build.gradle.kts", "build.gradle")  # Kotlin, y Groovy (Arka 2, con React Native)
 
 
@@ -287,9 +291,10 @@ def remote_video(repo):
 def remote_app(entry, previous, tool):
     """Una app desde GitHub. Devuelve su entrada del catálogo, o None (y el motivo) si no se puede publicar ahora."""
     app_id, name, _local, repo, apk_dir, pattern, package, color = entry
-    gradle = next(filter(None, (fetch(f"{BASE}{repo}/main/{under(apk_dir)}app/{g}") for g in GRADLES)), None)
+    sources = ["version.txt"] if app_id in HOSTED else [f"app/{g}" for g in GRADLES]
+    gradle = next(filter(None, (fetch(f"{BASE}{repo}/main/{under(apk_dir)}{g}") for g in sources)), None)
     if gradle is None:
-        return None, "no hay build.gradle en main"
+        return None, f"no hay {sources[0]} en main"
     pkg, code, vname = gradle_version(gradle)
     if pkg != package:
         return None, f"el paquete es {pkg}, se esperaba {package}"
@@ -323,8 +328,8 @@ def remote_app(entry, previous, tool):
         "size": size, "category": CATEGORIES[app_id],
         "icon": f"{BASE}{STORE_REPO}/main/icons/{app_id}.png",
         "developer": DEVELOPER, "minSdk": min_sdk, "permissions": permissions,
-        "about": about_from_text(readme)[:600], "screenshots": remote_screenshots(repo),
-        **({"video": v} if (v := remote_video(repo)) else {}),
+        "about": about_from_text(readme)[:600], "screenshots": [] if app_id in HOSTED else remote_screenshots(repo),
+        **({"video": v} if app_id not in HOSTED and (v := remote_video(repo)) else {}),
     }, ""
 
 
@@ -371,6 +376,10 @@ def main():
     if os.path.exists(catalog_path):
         previous = {a["id"]: a for a in json.load(open(catalog_path, encoding="utf-8")).get("apps", [])}
     for app_id, name, local, repo, apk_dir, pattern, package, color in APPS:
+        if app_id in HOSTED:  # sin código no hay icono ni ficha que leer: la entrada la pone el modo remoto
+            if app_id in previous:
+                apps.append(previous[app_id])
+            continue
         folder = os.path.join(HOME, local)
         if not os.path.isdir(folder):
             old = previous.get(app_id)
