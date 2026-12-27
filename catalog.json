@@ -150,12 +150,12 @@
       "id": "arka-servidor",
       "name": "Arka Servidor",
       "package": "com.zirakusa.arkaservidor",
-      "versionCode": 3,
-      "versionName": "1.0.0",
-      "apk": "https://raw.githubusercontent.com/SiriusMagic/Gateway-Hub-MCP/main/servidor/Arka-Servidor-1.0.0.apk",
-      "notes": "Tu teléfono viejo ejecuta el modelo, Por la Wi-Fi de casa o sin router, Se empareja con un QR, Solo escucha encendido",
+      "versionCode": 4,
+      "versionName": "1.1.0-a1",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/Gateway-Hub-MCP/main/servidor/Arka-Servidor-1.1.0-a1.apk",
+      "notes": "Un modelo entre dos teléfonos, LFM2.5 8B",
       "color": "#8CC9A1",
-      "size": 6049819,
+      "size": 6172079,
       "category": "Asistente",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/arka-servidor.png",
       "developer": "Zirakusa",
@@ -174,7 +174,7 @@
         "android.permission.WAKE_LOCK",
         "com.zirakusa.arkaservidor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
-      "about": "Un teléfono viejo ejecuta el modelo y Arka, en otro teléfono, lo usa por la Wi-Fi de casa o por una red que crea el viejo, sin router. Versión 1.0.0 (versionCode 3). com.zirakusa.arkaservidor, Android 8 o posterior, solo teléfonos de 64 bits (arm64-v8a). Necesita Arka 2.3 en el otro teléfono; para ir sin router, Android 10 o posterior.",
+      "about": "Un teléfono viejo ejecuta el modelo y Arka, en otro teléfono, lo usa por la Wi-Fi de casa o por una red que crea el viejo, sin router. Versión 1.1.0-a1 (versionCode 4), de prueba. com.zirakusa.arkaservidor, Android 8 o posterior, solo teléfonos de 64 bits (arm64-v8a). Necesita Arka 2.3 en el otro teléfono; para ir sin router, Android 10 o posterior.",
       "screenshots": []
     },
     {
