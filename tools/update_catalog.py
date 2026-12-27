@@ -63,6 +63,16 @@ APPS = [
     # Gigas: su repo es privado, así que aquí solo están los APK, su version.txt, su README y su CHANGELOG (carpeta gigas/).
     ("gigas", "Gigas", os.path.basename(ROOT), "tienda-de-app", "gigas/cliente", "Gigas-{v}.apk", "com.zirakusa.gigas", "#0B6E4F"),
     ("gigas-vendedor", "Gigas Vendedor", os.path.basename(ROOT), "tienda-de-app", "gigas/vendedor", "Gigas-Vendedor-{v}.apk", "com.zirakusa.gigas.vendedor", "#1E5AA8"),
+    # Las apps Stone de prueba: sus repos son privados, así que aquí solo están los APK y sus textos (carpeta stone/).
+    ("stone-bench", "Stone Bench", os.path.basename(ROOT), "tienda-de-app", "stone/bench", "Stone-Bench-{v}.apk", "com.zirakusa.stone.bench", "#4DB6AC"),
+    ("stone-drop", "Stone Drop", os.path.basename(ROOT), "tienda-de-app", "stone/drop", "Stone-Drop-{v}.apk", "com.zirakusa.stone.drop", "#1F62A8"),
+    ("stone-focus", "Stone Focus", os.path.basename(ROOT), "tienda-de-app", "stone/focus", "Stone-Focus-{v}.apk", "com.zirakusa.focus", "#A4D233"),
+    ("stone-seismic", "Stone Seismic", os.path.basename(ROOT), "tienda-de-app", "stone/seismic", "Stone-Seismic-{v}.apk", "com.zirakusa.seismic", "#EF6C3B"),
+    ("stone-geo", "Stone Geo", os.path.basename(ROOT), "tienda-de-app", "stone/geo", "Stone-Geo-{v}.apk", "com.zirakusa.stonegeo", "#B07D4B"),
+    ("stone-phys", "Stone Phys", os.path.basename(ROOT), "tienda-de-app", "stone/phys", "Stone-Phys-{v}.apk", "com.zirakusa.stone.phys", "#5C6BC0"),
+    ("stone-sim", "Stone Sim", os.path.basename(ROOT), "tienda-de-app", "stone/sim", "Stone-Sim-{v}.apk", "com.zirakusa.stonesim", "#26C6DA"),
+    ("stone-sonar", "Stone Sonar", os.path.basename(ROOT), "tienda-de-app", "stone/sonar", "Stone-Sonar-{v}.apk", "com.zirakusa.sonar", "#00ACC1"),
+    ("stone-wind", "Stone Wind", os.path.basename(ROOT), "tienda-de-app", "stone/wind", "Stone-Wind-{v}.apk", "com.stone.wind", "#EC7063"),
     # Tienda: este repo, en GitHub `tienda-de-app` (antes Contactos-mcp; la app prueba los dos nombres).
     ("tienda", "Store", os.path.basename(ROOT), "tienda-de-app", "android", "Tienda-{v}.apk", "com.zirakusa.tienda", "#3DDC97"),
 ]
@@ -76,6 +86,15 @@ CATEGORIES = {
     "calculadora": "Herramientas", "filem": "Archivos", "luma": "Fotografía", "grabadora": "Audio",
     "neobanco": "Finanzas", "ahorro-familiar": "Finanzas", "trophy-truck": "Negocios", "walkie": "Comunicación",
     "tienda": "Tienda", "gigas": "Herramientas", "gigas-vendedor": "Negocios",
+    "stone-bench": "Herramientas",
+    "stone-drop": "Archivos",
+    "stone-focus": "Herramientas",
+    "stone-seismic": "Herramientas",
+    "stone-geo": "Herramientas",
+    "stone-phys": "Herramientas",
+    "stone-sim": "Herramientas",
+    "stone-sonar": "Herramientas",
+    "stone-wind": "Fotografía",
 }
 ICONS = os.path.join(ROOT, "icons")
 STORE_REPO = "tienda-de-app"
@@ -101,7 +120,7 @@ def badging(tool, apk):
     return m.group(1), int(m.group(2)), m.group(3)
 
 
-HOSTED = {"gigas", "gigas-vendedor"}  # apps de repos privados: sin código aquí; la versión está en version.txt
+HOSTED = {"gigas", "gigas-vendedor"} | {f"stone-{x}" for x in ("bench", "drop", "focus", "seismic", "geo", "phys", "sim", "sonar", "wind")}  # apps de repos privados: sin código aquí; la versión está en version.txt
 OWN_README = {"arka-servidor"} | HOSTED
 GRADLES = ("build.gradle.kts", "build.gradle")  # Kotlin, y Groovy (Arka 2, con React Native)
 
