@@ -123,12 +123,12 @@
       "id": "gateway-hub",
       "name": "Arka",
       "package": "com.zirakusa.gatewayhub",
-      "versionCode": 113,
-      "versionName": "2.3.6",
-      "apk": "https://raw.githubusercontent.com/SiriusMagic/Gateway-Hub-MCP/main/arka2/android/Arka-2.3.6.apk",
-      "notes": "Laboratorio (Herramientas 1.3.0)",
+      "versionCode": 114,
+      "versionName": "2.3.7",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/Gateway-Hub-MCP/main/arka2/android/Arka-2.3.7.apk",
+      "notes": "Geología (Brújula 1.2.0)",
       "color": "#E8B931",
-      "size": 91054848,
+      "size": 91058880,
       "category": "Asistente",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/gateway-hub.png",
       "developer": "Zirakusa",
@@ -166,10 +166,10 @@
       "screenshots": [],
       "patches": [
         {
-          "from": "27735dfa10bc674a2deba6221738e6d0fe7a4a9aea87cd98433343fa087a9e06",
-          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/gateway-hub-2.3.5-2.3.6.parche",
-          "size": 780600,
-          "sha256": "40d305431a8167d14338f18b129fe6164b323f35d593571a629cc162cf2f904e"
+          "from": "40d305431a8167d14338f18b129fe6164b323f35d593571a629cc162cf2f904e",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/gateway-hub-2.3.6-2.3.7.parche",
+          "size": 709386,
+          "sha256": "803f8e423b973c7101a2c544ea99242ef87433e9343ec28c16ea20c4009549c0"
         }
       ]
     },
@@ -511,12 +511,12 @@
       "id": "brujula",
       "name": "Brújula",
       "package": "com.zirakusa.brujula",
-      "versionCode": 13,
-      "versionName": "1.1.1",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Br-jula-mcp.../main/android/Brujula-1.1.1.apk",
-      "notes": "La IA podía saber dónde estás en cualquier momento., Los nombres de tus lugares salían tal cual, Solo tú la enciendes, dentro de Brújula, Dura 1, 7 o 30 días",
+      "versionCode": 14,
+      "versionName": "1.2.0",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Br-jula-mcp.../main/android/Brujula-1.2.0.apk",
+      "notes": "Geología: mide el rumbo y el buzamiento de una roca, Registro con estereograma",
       "color": "#FF3B30",
-      "size": 2197695,
+      "size": 3628075,
       "category": "Herramientas",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/brujula.png",
       "developer": "Zirakusa",
@@ -529,7 +529,15 @@
         "com.zirakusa.brujula.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
       "about": "Brújula Android con el diseño grafito de la familia (esfera que gira, grados grandes, alineación en 3D, giro para deporte, barómetro y coordenadas). La meta del proyecto es que una IA (Claude, ChatGPT…) pueda leer el rumbo y la ubicación del teléfono por MCP, igual que Stone, Luma, Calculadora y Notas.",
-      "screenshots": []
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "88b71bb15a6cbacee45986e4aa55bb49573c32d7050382950ff2d3546c8ec99f",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/brujula-1.1.1-1.2.0.parche",
+          "size": 1040169,
+          "sha256": "badd1be5134f24b51ca1cbab7cf3a9d14cdf62cafd604a575a0c8a3c72c99a42"
+        }
+      ]
     },
     {
       "id": "nivel",

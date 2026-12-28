@@ -38,7 +38,7 @@ actualiza solo, y en la propia Tienda.
 | [QR](https://github.com/SiriusMagic/Qr-mcp) | Lee y crea códigos QR y de barras |
 | **Taller y medición** | |
 | [Herramientas](https://github.com/SiriusMagic/Nivel-burbuja-mcp) | Nivel, metro, doblado de tubo EMT y calculadoras de obra (antes Nivel) |
-| [Brújula](https://github.com/SiriusMagic/Br-jula-mcp...) | Rumbo, alineación en 3D y contador de giros |
+| [Brújula](https://github.com/SiriusMagic/Br-jula-mcp...) | Rumbo, alineación en 3D, contador de giros y geología (rumbo y buzamiento) |
 | [Redes](https://github.com/SiriusMagic/Analizador-de-redes-mcp) | Analizador de redes y prueba de velocidad |
 | **Otros proyectos** | |
 | [Neobanco](neobanco/README.md) | Banca digital (prototipo) |
