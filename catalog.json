@@ -5,18 +5,28 @@
       "id": "stone",
       "name": "Stone",
       "package": "com.zirakusa.stone.kotlin.preview",
-      "versionCode": 115,
-      "versionName": "2.1.0",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Stone/main/android-native/Stone-2.1.0-optimized.apk",
-      "notes": "Igualar el volumen, Etiquetas, portada y letra también en WAV, AAC y Opus., Letras guardadas en un WAV",
+      "versionCode": 116,
+      "versionName": "2.2.0",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Stone/main/android-native/Stone-2.2.0-optimized.apk",
+      "notes": "Escuchar juntos, Cola entre todos, Cada quien, a su manera",
       "color": "#8E7CF0",
-      "size": 11792270,
+      "size": 12759157,
       "category": "Música",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/stone.png",
       "developer": "Zirakusa",
       "minSdk": 26,
       "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN",
+        "android.permission.BLUETOOTH_ADVERTISE",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.CHANGE_NETWORK_STATE",
+        "android.permission.CHANGE_WIFI_STATE",
         "android.permission.FOREGROUND_SERVICE",
         "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
         "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
@@ -24,6 +34,7 @@
         "android.permission.INTERNET",
         "android.permission.MANAGE_EXTERNAL_STORAGE",
         "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.NEARBY_WIFI_DEVICES",
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.READ_MEDIA_AUDIO",
@@ -37,10 +48,10 @@
       "screenshots": [],
       "patches": [
         {
-          "from": "bafd7cd7410477270ec20907fa2a443ac3e81a8593b99451303741e26e875ee8",
-          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/stone-2.0.0-2.1.0.parche",
-          "size": 2066719,
-          "sha256": "14e80258c7d500aac37ddb6637d4db4486e7245e07b1ddf124b018c3af2b6ca8"
+          "from": "14e80258c7d500aac37ddb6637d4db4486e7245e07b1ddf124b018c3af2b6ca8",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/stone-2.1.0-2.2.0.parche",
+          "size": 1635775,
+          "sha256": "0aa9b2d535cdf5e461b5c247bbafb6294805982e54bf8bdb07bf8ce9117b38ef"
         }
       ]
     },
@@ -112,12 +123,12 @@
       "id": "gateway-hub",
       "name": "Arka",
       "package": "com.zirakusa.gatewayhub",
-      "versionCode": 111,
-      "versionName": "2.3.4",
-      "apk": "https://raw.githubusercontent.com/SiriusMagic/Gateway-Hub-MCP/main/arka2/android/Arka-2.3.4.apk",
-      "notes": "Gigas es una sola app, «Cuánto me deben los vendedores», «Cuánto vendí este mes»",
+      "versionCode": 112,
+      "versionName": "2.3.5",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/Gateway-Hub-MCP/main/arka2/android/Arka-2.3.5.apk",
+      "notes": "Escuchar juntos (Stone 2.2.0)",
       "color": "#E8B931",
-      "size": 91046204,
+      "size": 91048336,
       "category": "Asistente",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/gateway-hub.png",
       "developer": "Zirakusa",
@@ -155,10 +166,10 @@
       "screenshots": [],
       "patches": [
         {
-          "from": "32f0d9528b2b88027db6853284534ef1d0cda82d87c903ae34bb00ecd88b1fc0",
-          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/gateway-hub-2.3.3-2.3.4.parche",
-          "size": 772110,
-          "sha256": "9300fa5af7cc881ebd10ad5455162409cdfe765c95e561b9f339fc2d24ea8daa"
+          "from": "9300fa5af7cc881ebd10ad5455162409cdfe765c95e561b9f339fc2d24ea8daa",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/gateway-hub-2.3.4-2.3.5.parche",
+          "size": 697277,
+          "sha256": "27735dfa10bc674a2deba6221738e6d0fe7a4a9aea87cd98433343fa087a9e06"
         }
       ]
     },
