@@ -705,12 +705,12 @@
       "id": "neobanco",
       "name": "Neobanco",
       "package": "com.zirakusa.neobanco",
-      "versionCode": 5,
-      "versionName": "1.1.0",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Neobanco-v3-react19/main/android-native/Neobanco-1.1.0.apk",
-      "notes": "Ya no se cierra al abrir, Más ligera",
+      "versionCode": 6,
+      "versionName": "1.1.1",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Neobanco-v3-react19/main/android-native/Neobanco-1.1.1.apk",
+      "notes": "Dinero más seguro, Tarjeta congelada, Historial completo, Transferir a Tarjetas",
       "color": "#7C3AED",
-      "size": 2511915,
+      "size": 2513135,
       "category": "Finanzas",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/neobanco.png",
       "developer": "Zirakusa",
@@ -719,7 +719,15 @@
         "com.zirakusa.neobanco.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
       "about": "Aplicación de banca digital (prototipo): bóveda de ahorro, tarjetas con su propio historial, tarjetas desechables, metas, préstamos por suscripción, misiones con puntos, seguros y perfil.",
-      "screenshots": []
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "60f8bd3a556884df6053565b9e65a34b8521bda538ec7a5dc9215c852b90f90a",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/neobanco-1.1.0-1.1.1.parche",
+          "size": 25734,
+          "sha256": "b482c9f775be39fb3ae0e6f23cc29c859215589accecb9b4a018e818d79baf0a"
+        }
+      ]
     },
     {
       "id": "ahorro-familiar",
