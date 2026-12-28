@@ -57,7 +57,8 @@ APPS = [
     ("luma", "Galería", "galer-a-mcp", "Galer-a-mcp", "android", "Luma-{v}.apk", "app.luma.gallery", "#B388FF"),
     ("luma-busqueda", "Búsqueda de Galería", "galer-a-mcp", "Galer-a-mcp", "android/busqueda", "Luma-Busqueda-{v}.apk", "app.luma.busqueda", "#9CCBE0"),
     ("grabadora", "Grabadora", "grabadora-mcp", "Grabadora-mcp", "android", "Grabadora-{v}.apk", "com.zirakusa.grabadora", "#E53935"),
-    ("neobanco", "Neobanco", "Neobanco-v3-react19", "Neobanco-v3-react19", "android-native", "Neobanco-{v}.apk", "com.zirakusa.neobanco", "#7C3AED"),
+    # Neobanco: repo privado; aquí solo están su APK y sus textos (carpeta neobanco/).
+    ("neobanco", "Neobanco", os.path.basename(ROOT), "tienda-de-app", "neobanco", "Neobanco-{v}.apk", "com.zirakusa.neobanco", "#7C3AED"),
     ("ahorro-familiar", "Ahorro Familiar", "Ahorro-familiar", "Ahorro-familiar", "android-native", "AhorroFamiliar-{v}.apk", "com.zirakusa.ahorrofamiliar", "#10B981"),
     ("trophy-truck", "Trophy Truck", "Trophy-truck-dashboard", "Trophy-truck-dashboard", "android-native", "TrophyTruck-{v}.apk", "com.zirakusa.trophytruck", "#FF6B00"),
     ("walkie", "Walkie-Talkie", "walki-talkie-", "Walki-talkie-", "android", "Walkie-{v}.apk", "com.zirakusa.walkie", "#00BFA5"),
@@ -123,7 +124,7 @@ def badging(tool, apk):
     return m.group(1), int(m.group(2)), m.group(3)
 
 
-HOSTED = {"gigas", "gigas-vendedor"} | {f"stone-{x}" for x in ("bench", "drop", "focus", "seismic", "geo", "phys", "sim", "sonar", "wind")}  # apps de repos privados: sin código aquí; la versión está en version.txt
+HOSTED = {"neobanco", "gigas", "gigas-vendedor"} | {f"stone-{x}" for x in ("bench", "drop", "focus", "seismic", "geo", "phys", "sim", "sonar", "wind")}  # apps de repos privados: sin código aquí; la versión está en version.txt
 OWN_README = {"arka-servidor", "luma-busqueda", "stone-enjambre"} | HOSTED
 GRADLES = ("build.gradle.kts", "build.gradle")  # Kotlin, y Groovy (Arka 2, con React Native)
 

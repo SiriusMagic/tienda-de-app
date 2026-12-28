@@ -41,7 +41,7 @@ actualiza solo, y en la propia Tienda.
 | [Brújula](https://github.com/SiriusMagic/Br-jula-mcp...) | Rumbo, alineación en 3D y contador de giros |
 | [Redes](https://github.com/SiriusMagic/Analizador-de-redes-mcp) | Analizador de redes y prueba de velocidad |
 | **Otros proyectos** | |
-| [Neobanco](https://github.com/SiriusMagic/Neobanco-v3-react19) | Banca digital (prototipo) |
+| [Neobanco](neobanco/README.md) | Banca digital (prototipo) |
 | [Ahorro Familiar](https://github.com/SiriusMagic/Ahorro-familiar) | Caja de ahorro familiar |
 | [Trophy Truck](https://github.com/SiriusMagic/Trophy-truck-dashboard) | Panel de control para una camioneta de competición |
 | **La tienda** | |
