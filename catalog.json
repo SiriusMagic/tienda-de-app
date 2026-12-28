@@ -862,21 +862,37 @@
       "id": "stone-bench",
       "name": "Stone Bench",
       "package": "com.zirakusa.stone.bench",
-      "versionCode": 1,
-      "versionName": "0.1.0",
-      "apk": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/stone/bench/Stone-Bench-0.1.0.apk",
-      "notes": "Batería, memoria y sensores en vivo, Diagnóstico rápido, Compartir informe",
+      "versionCode": 2,
+      "versionName": "0.2.0",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/stone/bench/Stone-Bench-0.2.0.apk",
+      "notes": "Ficha del teléfono, Pruebas de hardware, Informe en imagen, Reparto de la memoria",
       "color": "#4DB6AC",
-      "size": 2999516,
+      "size": 3805754,
       "category": "Herramientas",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/stone-bench.png",
       "developer": "Zirakusa",
       "minSdk": 26,
       "permissions": [
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.BLUETOOTH",
+        "android.permission.CAMERA",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.VIBRATE",
         "com.zirakusa.stone.bench.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
-      "about": "El hardware de tu teléfono en vivo: temperatura, corriente y ciclos de la batería, memoria, acelerómetro, luz y magnetómetro, con un diagnóstico rápido. Si tu teléfono no da un dato, dice por qué. No pide permisos ni usa internet. Versión de prueba.",
-      "screenshots": []
+      "about": "Todo sobre tu teléfono: batería, memoria y sensores en vivo con un diagnóstico, una ficha completa (procesador, pantalla, cámaras, sensores…) y quince pruebas para saber si la pantalla, el toque, el altavoz, el micrófono o las cámaras funcionan. Comparte el informe como imagen. Si tu teléfono no da un dato, dice por qué. Sin internet, cuentas ni anuncios; el micrófono y la cámara se piden solo al abrir su prueba. Versión de prueba.",
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "49bb42560d31e177d9de3035ebdeb651563b545f75e945f25a8c27954046a424",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/stone-bench-0.1.0-0.2.0.parche",
+          "size": 983100,
+          "sha256": "ce95702ef1638670db6c3f108364a64b645b9d47a1e92bbf083ab9b62f5872e8"
+        }
+      ]
     },
     {
       "id": "stone-drop",
