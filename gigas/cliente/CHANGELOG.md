@@ -2,7 +2,7 @@
 
 ## 0.6.0
 
-- **Colores nuevos.**
+- **Aspecto nuevo**: tu saldo en grande y botones más cómodos.
 - **Pregúntale a Arka** cuántas gigas te quedan, o dile «recarga mis gigas» y te abre la pantalla. Se enciende en Conexión con Arka; pagar sigue siendo contigo.
 
 ## 0.5.0
