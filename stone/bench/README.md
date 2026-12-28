@@ -1,3 +1,3 @@
 # Stone Bench
 
-El hardware de tu teléfono en vivo: temperatura, corriente y ciclos de la batería, memoria, acelerómetro, luz y magnetómetro, con un diagnóstico rápido. Si tu teléfono no da un dato, dice por qué. No pide permisos ni usa internet. Versión de prueba.
+Todo sobre tu teléfono: batería, memoria y sensores en vivo con un diagnóstico, una ficha completa (procesador, pantalla, cámaras, sensores…) y quince pruebas para saber si la pantalla, el toque, el altavoz, el micrófono o las cámaras funcionan. Comparte el informe como imagen. Si tu teléfono no da un dato, dice por qué. Sin internet, cuentas ni anuncios; el micrófono y la cámara se piden solo al abrir su prueba. Versión de prueba.
