@@ -123,12 +123,12 @@
       "id": "gateway-hub",
       "name": "Arka",
       "package": "com.zirakusa.gatewayhub",
-      "versionCode": 112,
-      "versionName": "2.3.5",
-      "apk": "https://raw.githubusercontent.com/SiriusMagic/Gateway-Hub-MCP/main/arka2/android/Arka-2.3.5.apk",
-      "notes": "Escuchar juntos (Stone 2.2.0)",
+      "versionCode": 113,
+      "versionName": "2.3.6",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/Gateway-Hub-MCP/main/arka2/android/Arka-2.3.6.apk",
+      "notes": "Laboratorio (Herramientas 1.3.0)",
       "color": "#E8B931",
-      "size": 91048336,
+      "size": 91054848,
       "category": "Asistente",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/gateway-hub.png",
       "developer": "Zirakusa",
@@ -166,10 +166,10 @@
       "screenshots": [],
       "patches": [
         {
-          "from": "9300fa5af7cc881ebd10ad5455162409cdfe765c95e561b9f339fc2d24ea8daa",
-          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/gateway-hub-2.3.4-2.3.5.parche",
-          "size": 697277,
-          "sha256": "27735dfa10bc674a2deba6221738e6d0fe7a4a9aea87cd98433343fa087a9e06"
+          "from": "27735dfa10bc674a2deba6221738e6d0fe7a4a9aea87cd98433343fa087a9e06",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/gateway-hub-2.3.5-2.3.6.parche",
+          "size": 780600,
+          "sha256": "40d305431a8167d14338f18b129fe6164b323f35d593571a629cc162cf2f904e"
         }
       ]
     },
@@ -535,19 +535,24 @@
       "id": "nivel",
       "name": "Herramientas",
       "package": "com.zirakusa.nivel",
-      "versionCode": 18,
-      "versionName": "1.2.0",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Nivel-burbuja-mcp/main/android/Herramientas-1.2.0.apk",
-      "notes": "Cortes de tablero, «Ahorrar tableros», Cortes de listón, Rápido, Modo MCP",
+      "versionCode": 19,
+      "versionName": "1.3.0",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Nivel-burbuja-mcp/main/android/Herramientas-1.3.0.apk",
+      "notes": "Nueva sección «Laboratorio», Sonar, Sismógrafo, Revisar un motor",
       "color": "#C6F135",
-      "size": 3998548,
+      "size": 7335020,
       "category": "Herramientas",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/nivel.png",
       "developer": "Zirakusa",
       "minSdk": 26,
       "permissions": [
         "android.permission.CAMERA",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+        "android.permission.HIGH_SAMPLING_RATE_SENSORS",
         "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.WAKE_LOCK",
         "com.zirakusa.nivel.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
       "about": "Caja de herramientas de obra para Android, con fondo azul marino de curvas de nivel y acento lima: nivel de burbuja, metro con la cámara y con ARCore, plano, doblado de tubo EMT, calculadoras de obra, conversor, cortes, ingletes, medidas sobre fotos y formularios. Parte de la familia de Stone, Luma, Calculadora, Notas y Filem: tu IA (Claude, ChatGPT…) puede leer y calcular con ella por MCP.",
@@ -563,10 +568,10 @@
       "video": "https://raw.githubusercontent.com/SiriusMagic/Nivel-burbuja-mcp/main/store/preview.mp4",
       "patches": [
         {
-          "from": "63b9d92c7919f3270c0cbc2f054d54b5756560e8d9e459c34e2ec6d721bb1be7",
-          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/nivel-1.1.1-1.2.0.parche",
-          "size": 380880,
-          "sha256": "f83200236ec3ed6cea056c38e31209f05a5c200b0b591537aade814484843854"
+          "from": "f83200236ec3ed6cea056c38e31209f05a5c200b0b591537aade814484843854",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/nivel-1.2.0-1.3.0.parche",
+          "size": 1878867,
+          "sha256": "1c8d67e9199695795734e14461376230514bd51988745322f3388f410df42c53"
         }
       ]
     },
