@@ -910,12 +910,12 @@
       "id": "stone-drop",
       "name": "Stone Drop",
       "package": "com.zirakusa.stone.drop",
-      "versionCode": 1,
-      "versionName": "0.1.0",
-      "apk": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/stone/drop/Stone-Drop-0.1.0.apk",
-      "notes": "En el mismo Wi-Fi, Sin Wi-Fi, Si se corta, sigue, Solo red local",
+      "versionCode": 2,
+      "versionName": "0.2.0",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/stone/drop/Stone-Drop-0.2.0.apk",
+      "notes": "Pantallas nuevas, botones siempre a la vista, Ajustes con temas, y en español e inglés",
       "color": "#1F62A8",
-      "size": 1108104,
+      "size": 1677880,
       "category": "Archivos",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/stone-drop.png",
       "developer": "Zirakusa",
@@ -939,8 +939,16 @@
         "android.permission.WRITE_EXTERNAL_STORAGE",
         "com.zirakusa.stone.drop.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
-      "about": "Pasa fotos, APK y carpetas enteras a otro teléfono Android cercano, sin cables, sin internet y sin cuenta. Todo va cifrado y nada llega sin que quien recibe lo acepte. Hacen falta dos teléfonos con la app. Versión de prueba.",
-      "screenshots": []
+      "about": "Pasa fotos, APK y carpetas enteras a otro teléfono Android cercano, sin cables, sin internet y sin cuenta. Todo va cifrado y nada llega sin que quien recibe lo acepte. Hacen falta dos teléfonos con la app. En español e inglés, con tema claro, oscuro y negro. Desde Filem se abre con «Enviar a otro teléfono». Versión de prueba.",
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "ddb73468e78260d12bb349fe6a298528ef77c3796cf3b2e3ce38440d75fa79ed",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/stone-drop-0.1.0-0.2.0.parche",
+          "size": 750836,
+          "sha256": "393b30250f8c7a07bbe9acd492e243c834ccc307c8e04c43bb46ec39e81583d8"
+        }
+      ]
     },
     {
       "id": "stone-focus",
