@@ -112,12 +112,12 @@
       "id": "gateway-hub",
       "name": "Arka",
       "package": "com.zirakusa.gatewayhub",
-      "versionCode": 108,
-      "versionName": "2.3.1",
-      "apk": "https://raw.githubusercontent.com/SiriusMagic/Gateway-Hub-MCP/main/arka2/android/Arka-2.3.1.apk",
-      "notes": "«Iguala el volumen de mis canciones»",
+      "versionCode": 109,
+      "versionName": "2.3.2",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/Gateway-Hub-MCP/main/arka2/android/Arka-2.3.2.apk",
+      "notes": "Pregúntale por tu teléfono",
       "color": "#E8B931",
-      "size": 91030784,
+      "size": 91036100,
       "category": "Asistente",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/gateway-hub.png",
       "developer": "Zirakusa",
@@ -155,10 +155,10 @@
       "screenshots": [],
       "patches": [
         {
-          "from": "7fcfd0ca39c789ff718f53898bc72a7b80cc25de396c3b841d967306c7c1aebc",
-          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/gateway-hub-2.3.0-2.3.1.parche",
-          "size": 690705,
-          "sha256": "4da3acb79b2f41e6d3de58ff760eae50c89dc5893e9e75c42840f9479bd4c95c"
+          "from": "4da3acb79b2f41e6d3de58ff760eae50c89dc5893e9e75c42840f9479bd4c95c",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/gateway-hub-2.3.1-2.3.2.parche",
+          "size": 739967,
+          "sha256": "7b8e5d7219dd214c1efacc16230b290c2a2dc16148f7a4c7d5307a682532bbd7"
         }
       ]
     },
