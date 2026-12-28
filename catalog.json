@@ -112,12 +112,12 @@
       "id": "gateway-hub",
       "name": "Arka",
       "package": "com.zirakusa.gatewayhub",
-      "versionCode": 109,
-      "versionName": "2.3.2",
-      "apk": "https://raw.githubusercontent.com/SiriusMagic/Gateway-Hub-MCP/main/arka2/android/Arka-2.3.2.apk",
-      "notes": "Pregúntale por tu teléfono",
+      "versionCode": 110,
+      "versionName": "2.3.3",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/Gateway-Hub-MCP/main/arka2/android/Arka-2.3.3.apk",
+      "notes": "Pregunta por tus gigas, Recargar y cobrar, siempre con tu dedo",
       "color": "#E8B931",
-      "size": 91036100,
+      "size": 91041508,
       "category": "Asistente",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/gateway-hub.png",
       "developer": "Zirakusa",
@@ -155,10 +155,10 @@
       "screenshots": [],
       "patches": [
         {
-          "from": "4da3acb79b2f41e6d3de58ff760eae50c89dc5893e9e75c42840f9479bd4c95c",
-          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/gateway-hub-2.3.1-2.3.2.parche",
-          "size": 739967,
-          "sha256": "7b8e5d7219dd214c1efacc16230b290c2a2dc16148f7a4c7d5307a682532bbd7"
+          "from": "7b8e5d7219dd214c1efacc16230b290c2a2dc16148f7a4c7d5307a682532bbd7",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/gateway-hub-2.3.2-2.3.3.parche",
+          "size": 720224,
+          "sha256": "32f0d9528b2b88027db6853284534ef1d0cda82d87c903ae34bb00ecd88b1fc0"
         }
       ]
     },
@@ -818,33 +818,42 @@
       "id": "gigas",
       "name": "Gigas",
       "package": "com.zirakusa.gigas",
-      "versionCode": 6,
-      "versionName": "0.5.0",
-      "apk": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/gigas/cliente/Gigas-0.5.0.apk",
-      "notes": "App solo para el cliente, La recarga aparece sola",
-      "color": "#0B6E4F",
-      "size": 1299205,
+      "versionCode": 7,
+      "versionName": "0.6.0",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/gigas/cliente/Gigas-0.6.0.apk",
+      "notes": "Aspecto nuevo, Pregúntale a Arka",
+      "color": "#075BEA",
+      "size": 1613864,
       "category": "Herramientas",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/gigas.png",
       "developer": "Zirakusa",
       "minSdk": 26,
       "permissions": [
         "android.permission.INTERNET",
+        "android.permission.POST_NOTIFICATIONS",
         "com.zirakusa.gigas.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
       "about": "Mira cuántos gigas de wifi te quedan y recárgalos: elige el combo, muestra el QR al vendedor y paga en efectivo. La recarga aparece sola en tu teléfono. Versión de prueba: abre con datos de ejemplo hasta que se pone la dirección del servidor.",
-      "screenshots": []
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "232a4f360c6ef9c2dbbd60b792257ee9355813fd5a386f4137e97cb9bca77a4e",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/gigas-0.5.0-0.6.0.parche",
+          "size": 617438,
+          "sha256": "1f319d3399c8f50bbba7ae5cc4c467088931903451abb9e69d8bee10f30d4ed4"
+        }
+      ]
     },
     {
       "id": "gigas-vendedor",
       "name": "Gigas Vendedor",
       "package": "com.zirakusa.gigas.vendedor",
-      "versionCode": 6,
-      "versionName": "0.5.0",
-      "apk": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/gigas/vendedor/Gigas-Vendedor-0.5.0.apk",
-      "notes": "Escanear QR y cobrar, Vender y administrar",
-      "color": "#1E5AA8",
-      "size": 2494985,
+      "versionCode": 7,
+      "versionName": "0.6.0",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/gigas/vendedor/Gigas-Vendedor-0.6.0.apk",
+      "notes": "Conecta tu MikroTik sin abrir WinBox, Aspecto nuevo, Se entra más fácil, Pregúntale a Arka",
+      "color": "#091B38",
+      "size": 2759964,
       "category": "Negocios",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/gigas-vendedor.png",
       "developer": "Zirakusa",
@@ -853,10 +862,19 @@
         "android.permission.ACCESS_NETWORK_STATE",
         "android.permission.CAMERA",
         "android.permission.INTERNET",
+        "android.permission.POST_NOTIFICATIONS",
         "com.zirakusa.gigas.vendedor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
-      "about": "Para quien vende y administra el wifi por gigas: escanea el QR del cliente, dice cuánto cobrar en efectivo y recarga. El dueño también ve planes, ventas, caja, vendedores y conectados. Versión de prueba: abre con datos de ejemplo hasta que se pone la dirección del servidor.",
-      "screenshots": []
+      "about": "Para quien vende y administra el wifi por gigas: escanea el QR del cliente, dice cuánto cobrar en efectivo y recarga. El dueño también ve planes, ventas, caja, vendedores y conectados, y conecta el MikroTik desde la misma app. Versión de prueba: abre con datos de ejemplo hasta que se pone la dirección del servidor.",
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "6b84d1e71e2e5506e3f6df0177aa791ae5beb03ace3584abb00046d79ccfa7c4",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/gigas-vendedor-0.5.0-0.6.0.parche",
+          "size": 827138,
+          "sha256": "43d4b3002d2fd63aa80af9c2263f456e7b5699fe1eca0b4e5f05004db3150425"
+        }
+      ]
     },
     {
       "id": "stone-bench",
