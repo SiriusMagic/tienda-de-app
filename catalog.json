@@ -5,12 +5,12 @@
       "id": "stone",
       "name": "Stone",
       "package": "com.zirakusa.stone.kotlin.preview",
-      "versionCode": 114,
-      "versionName": "2.0.0",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Stone/main/android-native/Stone-2.0.0-optimized.apk",
-      "notes": "Stone reproduce tus archivos tal como están, Convertir es opcional., Ningún códec ajeno dentro de la app, Sin duplicados",
+      "versionCode": 115,
+      "versionName": "2.1.0",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Stone/main/android-native/Stone-2.1.0-optimized.apk",
+      "notes": "Igualar el volumen, Etiquetas, portada y letra también en WAV, AAC y Opus., Letras guardadas en un WAV",
       "color": "#8E7CF0",
-      "size": 8714638,
+      "size": 11792270,
       "category": "Música",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/stone.png",
       "developer": "Zirakusa",
@@ -34,7 +34,15 @@
         "com.zirakusa.stone.kotlin.preview.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
       "about": "un reproductor de música",
-      "screenshots": []
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "bafd7cd7410477270ec20907fa2a443ac3e81a8593b99451303741e26e875ee8",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/stone-2.0.0-2.1.0.parche",
+          "size": 2066719,
+          "sha256": "14e80258c7d500aac37ddb6637d4db4486e7245e07b1ddf124b018c3af2b6ca8"
+        }
+      ]
     },
     {
       "id": "stone-lite",
@@ -104,12 +112,12 @@
       "id": "gateway-hub",
       "name": "Arka",
       "package": "com.zirakusa.gatewayhub",
-      "versionCode": 107,
-      "versionName": "2.3.0",
-      "apk": "https://raw.githubusercontent.com/SiriusMagic/Gateway-Hub-MCP/main/arka2/android/Arka-2.3.0.apk",
-      "notes": "Teléfono servidor, Por tu Wi-Fi o sin router, Se empareja con un QR, Arka sigue sin puertos",
+      "versionCode": 108,
+      "versionName": "2.3.1",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/Gateway-Hub-MCP/main/arka2/android/Arka-2.3.1.apk",
+      "notes": "«Iguala el volumen de mis canciones»",
       "color": "#E8B931",
-      "size": 91030004,
+      "size": 91030784,
       "category": "Asistente",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/gateway-hub.png",
       "developer": "Zirakusa",
@@ -144,7 +152,15 @@
         "com.zirakusa.gatewayhub.permission.LINK"
       ],
       "about": "Arka es un asistente para teléfonos Android que funciona en el propio aparato. Haz una pregunta y contesta un modelo de inteligencia artificial que descargas una vez y corre dentro del teléfono; di o escribe una orden («pon una alarma a las 7», «pon música») y la hace al momento, sin internet y sin modelo. También maneja las demás apps de la familia, como Stone, Notas o Reloj, si se lo permites. No tiene cuentas, anuncios ni estadísticas. En español y en inglés.",
-      "screenshots": []
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "7fcfd0ca39c789ff718f53898bc72a7b80cc25de396c3b841d967306c7c1aebc",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/gateway-hub-2.3.0-2.3.1.parche",
+          "size": 690705,
+          "sha256": "4da3acb79b2f41e6d3de58ff760eae50c89dc5893e9e75c42840f9479bd4c95c"
+        }
+      ]
     },
     {
       "id": "arka-servidor",
@@ -403,12 +419,12 @@
       "id": "qr",
       "name": "QR",
       "package": "com.zirakusa.qr",
-      "versionCode": 11,
-      "versionName": "1.0.1",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Qr-mcp/main/android/QR-1.0.1.apk",
-      "notes": "La clave del Wi‑Fi sí le llegaba a la IA, La IA borraba sin preguntar, Crear o fusionar podía empujar fuera códigos viejos, Una imagen compartida por otra ap…",
+      "versionCode": 12,
+      "versionName": "1.1.0",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Qr-mcp/main/android/QR-1.1.0.apk",
+      "notes": "Motor nuevo en Rust para QR, Data Matrix y Aztec",
       "color": "#26A69A",
-      "size": 3538682,
+      "size": 6373088,
       "category": "Herramientas",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/qr.png",
       "developer": "Zirakusa",
@@ -421,18 +437,26 @@
         "com.zirakusa.qr.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
       "about": "Lector y creador de códigos QR y de barras para Android, en negro con acento azul. Parte de la familia de Stone, Luma, Calculadora, Notas, Filem, Brújula, Nivel, Reloj, Calendario e Inicio: tu IA (Claude, ChatGPT…) puede leer tu historial y crear códigos por MCP.",
-      "screenshots": []
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "2eb7325b696da806ce04dbef57bb7d59b4a28a90cc2fe3bcd1c807a0f4006e47",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/qr-1.0.1-1.1.0.parche",
+          "size": 1397941,
+          "sha256": "f160de52135ade33642f8141de945f39919d6c4c49cd78a2f0f9e8a8693fb70f"
+        }
+      ]
     },
     {
       "id": "redes",
       "name": "Redes",
       "package": "com.zirakusa.redes",
-      "versionCode": 19,
-      "versionName": "1.0.3",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Analizador-de-redes-mcp/main/android/Redes-1.0.3.apk",
-      "notes": "Medidor redondo, Descarga, subida, ping y jitter, «Sirve para», Internet → punto de acceso → teléfono",
+      "versionCode": 20,
+      "versionName": "1.1.0",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Analizador-de-redes-mcp/main/android/Redes-1.1.0.apk",
+      "notes": "«Con la red ocupada», Mismos permisos, servidor y tiempo, Arka",
       "color": "#2E9E5B",
-      "size": 3460392,
+      "size": 3462960,
       "category": "Herramientas",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/redes.png",
       "developer": "Zirakusa",
@@ -454,7 +478,15 @@
         "com.zirakusa.redes.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
       "about": "Analizador de redes para Android en negro con acento verde. Parte de la familia de Stone, Luma, Calculadora, Notas, Filem, Brújula, Nivel, Reloj, Calendario, Inicio, QR y Clima: tu IA (Claude, ChatGPT…) puede ver tu conexión y tus pruebas de velocidad por MCP.",
-      "screenshots": []
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "c1d2c297eafae0d954566fee9a11416791ae5d125941295b0733cddd69aad8de",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/redes-1.0.3-1.1.0.parche",
+          "size": 400528,
+          "sha256": "2f8f1dfc0564696f46db34fc87e5cb0d1ab1b035138cbf7e7d42ed75b8ee2ba7"
+        }
+      ]
     },
     {
       "id": "brujula",
@@ -523,12 +555,12 @@
       "id": "calculadora",
       "name": "Calculadora",
       "package": "com.zirakusa.calculadora",
-      "versionCode": 21,
-      "versionName": "1.0.1",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Calculadora.mcp/main/android/Calculadora-1.0.1.apk",
-      "notes": "Otra app podía borrar tu historial., Los números no se tapan., Solo tú la enciendes, dentro de Calculadora, Dura 1, 7 o 30 días",
+      "versionCode": 22,
+      "versionName": "1.0.2",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Calculadora.mcp/main/android/Calculadora-1.0.2.apk",
+      "notes": "√, π, e y las potencias enteras calculan con 34 cifras, 1,0000001^10000000, Dicho claramente",
       "color": "#FFB300",
-      "size": 2067420,
+      "size": 2067416,
       "category": "Herramientas",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/calculadora.png",
       "developer": "Zirakusa",
@@ -544,18 +576,26 @@
         "com.zirakusa.family.permission.ACT"
       ],
       "about": "Calculadora Android sencilla y exacta. La meta del proyecto es que una IA (Claude, ChatGPT…) pueda usar tu calculadora y consultar su historial, igual que Stone ofrece su música por MCP.",
-      "screenshots": []
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "9d89432a31cc10944278869fe4e93364cde6cd202891bdfa5f869ffdd8e909a6",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/calculadora-1.0.1-1.0.2.parche",
+          "size": 183884,
+          "sha256": "0ad530d74ff0d26357597d6964b6f702e141842c26cc12c54100bc60c7334b4c"
+        }
+      ]
     },
     {
       "id": "filem",
       "name": "Filem",
       "package": "com.zirakusa.filem",
-      "versionCode": 18,
-      "versionName": "1.1.0",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Filem.mcp/main/android/Filem-1.1.0.apk",
-      "notes": "No probado en un teléfono real., Más rápido y con menos memoria, Nuevo, 7z, TAR, .tar.gz, .tar.bz2, .tar.xz, .tar.zst",
+      "versionCode": 19,
+      "versionName": "1.1.1",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Filem.mcp/main/android/Filem-1.1.1.apk",
+      "notes": "Si nada se llama como escribiste, Filem enseña lo que se parece",
       "color": "#7FD49B",
-      "size": 7535671,
+      "size": 7555255,
       "category": "Archivos",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/filem.png",
       "developer": "Zirakusa",
@@ -569,18 +609,26 @@
         "com.zirakusa.filem.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
       "about": "Administrador de archivos para Android con servidor MCP, de la familia de Stone, Luma, Calculadora y Notas.",
-      "screenshots": []
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "94293364286136873de3f036f28770964c3773a378c7a82c36efd9bf04ba0fbc",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/filem-1.1.0-1.1.1.parche",
+          "size": 221238,
+          "sha256": "a2a9855623ca4e2665e1c8c10a48679f619e73822797174124283e38f4d5b110"
+        }
+      ]
     },
     {
       "id": "luma",
       "name": "Galería",
       "package": "app.luma.gallery",
-      "versionCode": 28,
-      "versionName": "1.4.0",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Galer-a-mcp/main/android/Luma-1.4.0.apk",
-      "notes": "Cifrado de verdad, La clave la guarda el chip de seguridad del teléfono, Código de rescate, Lo que ya tenías oculto se cifra solo",
+      "versionCode": 29,
+      "versionName": "1.4.1",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Galer-a-mcp/main/android/Luma-1.4.1.apk",
+      "notes": "«HD ×2», Desenfocar",
       "color": "#B388FF",
-      "size": 7330529,
+      "size": 7345473,
       "category": "Fotografía",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/luma.png",
       "developer": "Zirakusa",
@@ -597,7 +645,15 @@
         "app.luma.gallery.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
       "about": "Luma es una galería Android local, privada y sin publicidad. La meta del proyecto es que una IA (Claude, ChatGPT…) pueda buscar y ordenar tus fotos sin verlas, a través de Arka, igual que Stone ofrece su música por MCP.",
-      "screenshots": []
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "34853bc5627bbbad2f63e8fd5fd8f183c161d9a6d1793910bf933973c8755ba2",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/luma-1.4.0-1.4.1.parche",
+          "size": 363667,
+          "sha256": "0fe7605c5cbcd603a78e3d490380735daa86bb8f7c98e54297831ab5e8548dd0"
+        }
+      ]
     },
     {
       "id": "luma-busqueda",
