@@ -62,8 +62,8 @@ APPS = [
     ("trophy-truck", "Trophy Truck", "Trophy-truck-dashboard", "Trophy-truck-dashboard", "android-native", "TrophyTruck-{v}.apk", "com.zirakusa.trophytruck", "#FF6B00"),
     ("walkie", "Walkie-Talkie", "walki-talkie-", "Walki-talkie-", "android", "Walkie-{v}.apk", "com.zirakusa.walkie", "#00BFA5"),
     # Gigas: su repo es privado, así que aquí solo están los APK, su version.txt, su README y su CHANGELOG (carpeta gigas/).
-    ("gigas", "Gigas", os.path.basename(ROOT), "tienda-de-app", "gigas/cliente", "Gigas-{v}.apk", "com.zirakusa.gigas", "#0B6E4F"),
-    ("gigas-vendedor", "Gigas Vendedor", os.path.basename(ROOT), "tienda-de-app", "gigas/vendedor", "Gigas-Vendedor-{v}.apk", "com.zirakusa.gigas.vendedor", "#1E5AA8"),
+    ("gigas", "Gigas", os.path.basename(ROOT), "tienda-de-app", "gigas/cliente", "Gigas-{v}.apk", "com.zirakusa.gigas", "#075BEA"),
+    ("gigas-vendedor", "Gigas Vendedor", os.path.basename(ROOT), "tienda-de-app", "gigas/vendedor", "Gigas-Vendedor-{v}.apk", "com.zirakusa.gigas.vendedor", "#091B38"),
     # Las apps Stone de prueba: sus repos son privados, así que aquí solo están los APK y sus textos (carpeta stone/).
     ("stone-bench", "Stone Bench", os.path.basename(ROOT), "tienda-de-app", "stone/bench", "Stone-Bench-{v}.apk", "com.zirakusa.stone.bench", "#4DB6AC"),
     ("stone-drop", "Stone Drop", os.path.basename(ROOT), "tienda-de-app", "stone/drop", "Stone-Drop-{v}.apk", "com.zirakusa.stone.drop", "#1F62A8"),

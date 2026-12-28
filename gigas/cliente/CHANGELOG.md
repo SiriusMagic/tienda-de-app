@@ -1,5 +1,10 @@
 # Gigas
 
+## 0.6.0
+
+- **Colores nuevos.**
+- **Pregúntale a Arka** cuántas gigas te quedan, o dile «recarga mis gigas» y te abre la pantalla. Se enciende en Conexión con Arka; pagar sigue siendo contigo.
+
 ## 0.5.0
 
 - **App solo para el cliente**: saldo, elegir recarga y QR para pagar en efectivo.
