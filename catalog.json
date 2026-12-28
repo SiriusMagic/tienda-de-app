@@ -366,12 +366,12 @@
       "id": "clima",
       "name": "Clima",
       "package": "com.zirakusa.clima",
-      "versionCode": 11,
-      "versionName": "1.0.1",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Clima-mcp/main/android/Clima-1.0.1.apk",
-      "notes": "Otra app podía quitar tus lugares., La IA recibía las coordenadas de «Mi ubicación», Solo tú la enciendes, dentro de Clima, Dura 1, 7 o 30 días",
+      "versionCode": 12,
+      "versionName": "1.1.0",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Clima-mcp/main/android/Clima-1.1.0.apk",
+      "notes": "El tiempo viene de MET Norway, Buscar una ciudad ya no usa internet, «Ahora» avanza con el reloj, Un widget solo ya no gasta internet en segundo plano.",
       "color": "#2F80ED",
-      "size": 2239498,
+      "size": 4459754,
       "category": "El tiempo",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/clima.png",
       "developer": "Zirakusa",
@@ -385,7 +385,15 @@
         "com.zirakusa.clima.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
       "about": "El tiempo para Android, sobre un cielo que cambia con el clima y la noche, con acento naranja. Parte de la familia de Stone, Luma, Calculadora, Notas, Filem, Brújula, Nivel, Reloj, Calendario, Inicio y QR: tu IA (Claude, ChatGPT…) puede consultar el clima de tus lugares por MCP.",
-      "screenshots": []
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "16dc34dd2ae50964d236d48d6b7eb2327424cbd1de84d37367d3d85c90521482",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/clima-1.0.1-1.1.0.parche",
+          "size": 2593851,
+          "sha256": "98b77d0a1a1243d4b29334c6ee366d8afe7761e7c5539be16cc60f06cff057b7"
+        }
+      ]
     },
     {
       "id": "camara",
