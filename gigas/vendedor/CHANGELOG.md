@@ -1,5 +1,16 @@
 # Gigas
 
+## 0.8.0
+
+- **Reportes:** cuánto entró cada día, lo que vendió cada vendedor y su comisión, cuántas fichas ya se usaron, a qué horas hay más gente y quién gasta más. De 7 días, este mes o el pasado.
+- **Conectados, con la curva del día** comparada con hace una semana, el plan de cada uno y lo que le queda.
+- **Vender en dos toques:** tu plan más vendido sale primero y el botón dice cuánto cobrar.
+- **Ponle nombre a una ficha**, si quieres, para reconocer a tu cliente y escribirle por WhatsApp. Solo lo ves tú y se borra cuando quieras.
+- **Ficha del vendedor:** último pago, lo que vendió cada mes, y cambias su teléfono, comisión o PIN.
+- **Para empezar a vender:** Inicio te dice qué falta por configurar.
+- **Pregúntale a Arka 2.3.4** «cuánto vendí este mes» o «cuánta gente hay conectada a mi wifi».
+- Actualiza antes el servidor a la 0.8.0.
+
 ## 0.7.0
 
 - **Una sola app para tu negocio:** se instala encima de Gigas Vendedor. Tus clientes no instalan nada: usan la página del wifi.
