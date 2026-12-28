@@ -210,12 +210,12 @@
       "id": "sms",
       "name": "SMS",
       "package": "com.zirakusa.sms",
-      "versionCode": 12,
-      "versionName": "1.0.2",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/SMS/main/android/SMS-1.0.2.apk",
-      "notes": "Para no estropear los demás avisos, Solo tú la enciendes, y dentro de SMS, Dura 1, 7 o 30 días, Al actualizar queda apagada",
+      "versionCode": 13,
+      "versionName": "1.1.0",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/SMS/main/android/SMS-1.1.0.apk",
+      "notes": "Un MMS mal hecho podía dejar SMS colgada., Busca en todos tus mensajes, Las palabras valen en cualquier orden",
       "color": "#4FC3F7",
-      "size": 2076401,
+      "size": 2092785,
       "category": "Comunicación",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/sms.png",
       "developer": "Zirakusa",
@@ -236,7 +236,15 @@
         "com.zirakusa.sms.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
       "about": "Mensajes de texto para Android en negro con acento azul. Parte de la familia de Stone, Luma, Calculadora, Notas, Filem, Brújula, Nivel, Reloj, Calendario, Inicio, QR, Clima, Redes, Contactos, Cámara y Teléfono. Por MCP tu IA lee tus mensajes con los códigos, tarjetas y cuentas tapados y puede proponerte un mensaje; nunca envía sola.",
-      "screenshots": []
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "5a83cb070880e0ff81400c14ec263ed330b0a8eff99c9544165a0a805b70d995",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/sms-1.0.2-1.1.0.parche",
+          "size": 326515,
+          "sha256": "c3eca517973fef9f91cc7ed211549aa371e0cab23e83c3c75e80297cbab0e1e3"
+        }
+      ]
     },
     {
       "id": "reloj",
@@ -271,12 +279,12 @@
       "id": "calendario",
       "name": "Calendario",
       "package": "com.zirakusa.calendario",
-      "versionCode": 12,
-      "versionName": "1.0.1",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Calendario-mcp/main/android/Calendario-1.0.1.apk",
-      "notes": "Cambiar, mover, eliminar un evento o posponer su aviso: todo se confirma dentro de Calendario., Crear un evento sigue siendo inmediato,, Título, lugar y come…",
+      "versionCode": 13,
+      "versionName": "1.0.2",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Calendario-mcp/main/android/Calendario-1.0.2.apk",
+      "notes": "Un evento semanal de Google ya se repite., «Hasta» termina el día correcto., Una repetición movida ya no sale dos veces,, Las horas de Outlook respetan su zona",
       "color": "#EB4D3D",
-      "size": 2063177,
+      "size": 2079565,
       "category": "Productividad",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/calendario.png",
       "developer": "Zirakusa",
@@ -293,18 +301,26 @@
         "com.zirakusa.calendario.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
       "about": "Calendario para Android en negro con acento rojo. Parte de la familia de Stone, Luma, Calculadora, Notas, Filem, Nivel y Reloj: tu IA (Claude, ChatGPT…) puede leer y crear tus eventos por MCP.",
-      "screenshots": []
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "3a251f8e399b7df9aa1a3d5d313f3345c3b8dcedf47511e197a1cc26cffb1667",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/calendario-1.0.1-1.0.2.parche",
+          "size": 227095,
+          "sha256": "5ce65bb6aa0b3ff98ee6f98aefd191ac794c6dca36d4b92dbb5c9eab0f4c5c2c"
+        }
+      ]
     },
     {
       "id": "notas",
       "name": "Notas",
       "package": "com.zirakusa.notas",
-      "versionCode": 16,
-      "versionName": "1.0.2",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Notas.mcp/main/android/Notas-1.0.2.apk",
-      "notes": "Con Arka 2, Notas explica qué falta., «Abrir Arka»",
+      "versionCode": 17,
+      "versionName": "1.0.3",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Notas.mcp/main/android/Notas-1.0.3.apk",
+      "notes": "Buscar responde al instante también con miles de notas.",
       "color": "#F5C518",
-      "size": 16596533,
+      "size": 16596537,
       "category": "Productividad",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/notas.png",
       "developer": "Zirakusa",
@@ -320,7 +336,15 @@
         "com.zirakusa.notas.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
       "about": "Bloc de notas Android con el aspecto de las notas del teléfono. La meta del proyecto es que una IA (Claude, ChatGPT…) pueda leer y escribir tus notas y tareas por MCP, igual que Stone, Luma y Calculadora.",
-      "screenshots": []
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "41d87bf93cbc338a1d09f87a7023caf779ece484ddb6b7103da6576d618be812",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/notas-1.0.2-1.0.3.parche",
+          "size": 349539,
+          "sha256": "389ba758271ac669eef73998d0726bd8116f352217e2dbfb2d2e62b983e98f32"
+        }
+      ]
     },
     {
       "id": "clima",
@@ -460,12 +484,12 @@
       "id": "nivel",
       "name": "Herramientas",
       "package": "com.zirakusa.nivel",
-      "versionCode": 17,
-      "versionName": "1.1.1",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Nivel-burbuja-mcp/main/android/Herramientas-1.1.1.apk",
-      "notes": "Lo que escribes salía tal cual, Solo tú la enciendes, dentro de Herramientas, Dura 1, 7 o 30 días, Toda petición va firmada",
+      "versionCode": 18,
+      "versionName": "1.2.0",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Nivel-burbuja-mcp/main/android/Herramientas-1.2.0.apk",
+      "notes": "Cortes de tablero, «Ahorrar tableros», Cortes de listón, Rápido, Modo MCP",
       "color": "#C6F135",
-      "size": 3981584,
+      "size": 3998548,
       "category": "Herramientas",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/nivel.png",
       "developer": "Zirakusa",
@@ -485,7 +509,15 @@
         "https://raw.githubusercontent.com/SiriusMagic/Nivel-burbuja-mcp/main/store/screenshots/6-nivel-ar-metro.png",
         "https://raw.githubusercontent.com/SiriusMagic/Nivel-burbuja-mcp/main/store/screenshots/7-nivel-incline.png"
       ],
-      "video": "https://raw.githubusercontent.com/SiriusMagic/Nivel-burbuja-mcp/main/store/preview.mp4"
+      "video": "https://raw.githubusercontent.com/SiriusMagic/Nivel-burbuja-mcp/main/store/preview.mp4",
+      "patches": [
+        {
+          "from": "63b9d92c7919f3270c0cbc2f054d54b5756560e8d9e459c34e2ec6d721bb1be7",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/nivel-1.1.1-1.2.0.parche",
+          "size": 380880,
+          "sha256": "f83200236ec3ed6cea056c38e31209f05a5c200b0b591537aade814484843854"
+        }
+      ]
     },
     {
       "id": "calculadora",
@@ -1000,12 +1032,12 @@
       "id": "tienda",
       "name": "Store",
       "package": "com.zirakusa.tienda",
-      "versionCode": 17,
-      "versionName": "0.8.0",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/tienda-de-app/main/android/Tienda-0.8.0.apk",
-      "notes": "Vídeo en la ficha, Catálogo",
+      "versionCode": 18,
+      "versionName": "0.9.0",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/tienda-de-app/main/android/Tienda-0.9.0.apk",
+      "notes": "Actualizaciones pequeñas, Igual de seguro, Motor en Rust",
       "color": "#3DDC97",
-      "size": 2225796,
+      "size": 3462891,
       "category": "Tienda",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/tienda.png",
       "developer": "Zirakusa",
@@ -1018,8 +1050,16 @@
         "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION",
         "com.zirakusa.tienda.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
-      "about": "Instala y actualiza las apps de la familia (Stone, Stone Video, Gateway Hub, Teléfono, SMS, Reloj, Calendario, Notas, Clima, Cámara, QR, Redes, Brújula, Nivel, Calculadora, Filem, Luma y la propia Tienda) desde sus repos de GitHub, sin copiar APK a mano.",
-      "screenshots": []
+      "about": "Instala y actualiza las 38 apps de la familia, de Stone y Arka a Herramientas y la propia Tienda, desde sus repos de GitHub, sin copiar APK a mano. En el teléfono se llama Store.",
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "5bc4a8b6c5985ab35d99180f1c039482ed65b0fee735f2ad40cc675012984108",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/tienda-0.8.0-0.9.0.parche",
+          "size": 816605,
+          "sha256": "af6408c838561055916199853da2b3e732b2a9ff20625a31e31cd6a4b7c72662"
+        }
+      ]
     }
   ]
 }
