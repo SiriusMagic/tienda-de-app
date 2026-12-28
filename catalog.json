@@ -622,12 +622,12 @@
       "id": "filem",
       "name": "Filem",
       "package": "com.zirakusa.filem",
-      "versionCode": 19,
-      "versionName": "1.1.1",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Filem.mcp/main/android/Filem-1.1.1.apk",
-      "notes": "Si nada se llama como escribiste, Filem enseña lo que se parece",
+      "versionCode": 20,
+      "versionName": "1.2.0",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Filem.mcp/main/android/Filem-1.2.0.apk",
+      "notes": "Envía archivos y carpetas enteras a otro teléfono con Stone Drop, sin internet",
       "color": "#7FD49B",
-      "size": 7555255,
+      "size": 7561667,
       "category": "Archivos",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/filem.png",
       "developer": "Zirakusa",
@@ -644,10 +644,10 @@
       "screenshots": [],
       "patches": [
         {
-          "from": "94293364286136873de3f036f28770964c3773a378c7a82c36efd9bf04ba0fbc",
-          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/filem-1.1.0-1.1.1.parche",
-          "size": 221238,
-          "sha256": "a2a9855623ca4e2665e1c8c10a48679f619e73822797174124283e38f4d5b110"
+          "from": "a2a9855623ca4e2665e1c8c10a48679f619e73822797174124283e38f4d5b110",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/filem-1.1.1-1.2.0.parche",
+          "size": 349002,
+          "sha256": "af581e61839a3eeb56df27f133b6fc0ec025cabe83a4a4ff330353eb6ee04a5c"
         }
       ]
     },

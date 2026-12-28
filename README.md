@@ -34,7 +34,7 @@ actualiza solo, y en la propia Tienda.
 | [Cámara](https://github.com/SiriusMagic/C-mara-mcp) | Fotos y video |
 | [Galería](https://github.com/SiriusMagic/Galer-a-mcp) | Galería local y privada (Luma) |
 | [Búsqueda de Galería](https://github.com/SiriusMagic/Galer-a-mcp/tree/main/android/busqueda) | Complemento de Galería: buscar fotos por lo que se ve |
-| [Filem](https://github.com/SiriusMagic/Filem.mcp) | Administrador de archivos |
+| [Filem](https://github.com/SiriusMagic/Filem.mcp) | Administrador de archivos; envía carpetas a otro teléfono con Stone Drop |
 | [QR](https://github.com/SiriusMagic/Qr-mcp) | Lee y crea códigos QR y de barras |
 | **Taller y medición** | |
 | [Herramientas](https://github.com/SiriusMagic/Nivel-burbuja-mcp) | Nivel, metro, doblado de tubo EMT y calculadoras de obra (antes Nivel) |
