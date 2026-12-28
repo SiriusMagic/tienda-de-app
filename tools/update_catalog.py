@@ -62,9 +62,8 @@ APPS = [
     ("ahorro-familiar", "Ahorro Familiar", "Ahorro-familiar", "Ahorro-familiar", "android-native", "AhorroFamiliar-{v}.apk", "com.zirakusa.ahorrofamiliar", "#10B981"),
     ("trophy-truck", "Trophy Truck", "Trophy-truck-dashboard", "Trophy-truck-dashboard", "android-native", "TrophyTruck-{v}.apk", "com.zirakusa.trophytruck", "#FF6B00"),
     ("walkie", "Walkie-Talkie", "walki-talkie-", "Walki-talkie-", "android", "Walkie-{v}.apk", "com.zirakusa.walkie", "#00BFA5"),
-    # Gigas: su repo es privado, así que aquí solo están los APK, su version.txt, su README y su CHANGELOG (carpeta gigas/).
-    ("gigas", "Gigas", os.path.basename(ROOT), "tienda-de-app", "gigas/cliente", "Gigas-{v}.apk", "com.zirakusa.gigas", "#075BEA"),
-    ("gigas-vendedor", "Gigas Vendedor", os.path.basename(ROOT), "tienda-de-app", "gigas/vendedor", "Gigas-Vendedor-{v}.apk", "com.zirakusa.gigas.vendedor", "#091B38"),
+    # Gigas: su repo es privado, así que aquí solo están el APK, su version.txt, su README y su CHANGELOG (carpeta gigas/).
+    ("gigas-vendedor", "Gigas", os.path.basename(ROOT), "tienda-de-app", "gigas/vendedor", "Gigas-{v}.apk", "com.zirakusa.gigas.vendedor", "#091B38"),
     # Las apps Stone de prueba: sus repos son privados, así que aquí solo están los APK y sus textos (carpeta stone/).
     ("stone-bench", "Stone Bench", os.path.basename(ROOT), "tienda-de-app", "stone/bench", "Stone-Bench-{v}.apk", "com.zirakusa.stone.bench", "#4DB6AC"),
     ("stone-drop", "Stone Drop", os.path.basename(ROOT), "tienda-de-app", "stone/drop", "Stone-Drop-{v}.apk", "com.zirakusa.stone.drop", "#1F62A8"),
@@ -88,7 +87,7 @@ CATEGORIES = {
     "qr": "Herramientas", "redes": "Herramientas", "brujula": "Herramientas", "nivel": "Herramientas",
     "calculadora": "Herramientas", "filem": "Archivos", "luma": "Fotografía", "luma-busqueda": "Fotografía", "grabadora": "Audio",
     "neobanco": "Finanzas", "ahorro-familiar": "Finanzas", "trophy-truck": "Negocios", "walkie": "Comunicación",
-    "tienda": "Tienda", "gigas": "Herramientas", "gigas-vendedor": "Negocios",
+    "tienda": "Tienda", "gigas-vendedor": "Negocios",
     "stone-bench": "Herramientas",
     "stone-drop": "Archivos",
     "stone-focus": "Herramientas",
@@ -124,7 +123,7 @@ def badging(tool, apk):
     return m.group(1), int(m.group(2)), m.group(3)
 
 
-HOSTED = {"neobanco", "gigas", "gigas-vendedor"} | {f"stone-{x}" for x in ("bench", "drop", "focus", "seismic", "geo", "phys", "sim", "sonar", "wind")}  # apps de repos privados: sin código aquí; la versión está en version.txt
+HOSTED = {"neobanco", "gigas-vendedor"} | {f"stone-{x}" for x in ("bench", "drop", "focus", "seismic", "geo", "phys", "sim", "sonar", "wind")}  # apps de repos privados: sin código aquí; la versión está en version.txt
 OWN_README = {"arka-servidor", "luma-busqueda", "stone-enjambre"} | HOSTED
 GRADLES = ("build.gradle.kts", "build.gradle")  # Kotlin, y Groovy (Arka 2, con React Native)
 

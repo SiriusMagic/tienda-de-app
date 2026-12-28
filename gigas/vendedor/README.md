@@ -1,3 +1,3 @@
-# Gigas Vendedor
+# Gigas
 
-Para quien vende y administra el wifi por gigas: escanea el QR del cliente, dice cuánto cobrar en efectivo y recarga. El dueño también ve planes, ventas, caja, vendedores y conectados, y conecta el MikroTik desde la misma app. Versión de prueba: abre con datos de ejemplo hasta que se pone la dirección del servidor.
+Vende internet de tu wifi por fichas y cóbralas en efectivo. Crea la ficha, envíala por WhatsApp o imprime hojas para cortar, mira quién está conectado, lleva la caja y las cuentas de tus vendedores, y conecta el MikroTik desde la misma app. Tus clientes no instalan nada. Versión de prueba: abre con datos de ejemplo hasta que ingresas con tu servidor.

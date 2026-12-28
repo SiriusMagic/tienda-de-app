@@ -1,4 +1,14 @@
-# Gigas Vendedor
+# Gigas
+
+## 0.7.0
+
+- **Una sola app para tu negocio:** se instala encima de Gigas Vendedor. Tus clientes no instalan nada: usan la página del wifi.
+- **Empiezas más fácil:** bienvenida nueva, y eliges si cobras solo tú o también otras personas.
+- **Envía la ficha como imagen** por WhatsApp u otra app, con su QR y el nombre de tu negocio.
+- **Imprime hojas de fichas** para cortar, 24 en cada hoja A4. Las de papel no entran solas en la caja.
+- **Anula una venta o repón una ficha perdida**, con el motivo escrito. La vieja deja de servir.
+- **Fía cupo a tus vendedores:** cuánto te deben, sus abonos y el cierre de cada mes. Pregúntale a Arka 2.3.4 «cuánto me deben los vendedores».
+- Actualiza antes el servidor a la 0.7.0.
 
 ## 0.6.0
 
