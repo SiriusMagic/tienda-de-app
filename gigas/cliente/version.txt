@@ -1,3 +1,0 @@
-applicationId = "com.zirakusa.gigas"
-versionCode = 7
-versionName = "0.6.0"
