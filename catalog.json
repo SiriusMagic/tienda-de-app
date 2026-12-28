@@ -965,6 +965,38 @@
       "screenshots": []
     },
     {
+      "id": "stone-enjambre",
+      "name": "Stone Enjambre",
+      "package": "com.zirakusa.stone.enjambre",
+      "versionCode": 1,
+      "versionName": "0.1.0",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Stone/main/enjambre/Stone-Enjambre-0.1.0.apk",
+      "notes": "El concierto, El pez, Si uno se apaga, el enjambre sigue, Clic de prueba y ajuste por altavoz",
+      "color": "#FF9D45",
+      "size": 2819320,
+      "category": "Música",
+      "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/stone-enjambre.png",
+      "developer": "Zirakusa",
+      "minSdk": 26,
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN",
+        "android.permission.BLUETOOTH_ADVERTISE",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.CHANGE_NETWORK_STATE",
+        "android.permission.CHANGE_WIFI_STATE",
+        "android.permission.NEARBY_WIFI_DEVICES",
+        "com.zirakusa.stone.enjambre.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "about": "Varios teléfonos en fila sobre la mesa se convierten en uno solo: cada uno toca un instrumento de la misma canción y un pez nada de una pantalla a la siguiente. Sin internet, sin cuentas y sin servidor. Es un primer prototipo para probar.",
+      "screenshots": []
+    },
+    {
       "id": "tienda",
       "name": "Store",
       "package": "com.zirakusa.tienda",

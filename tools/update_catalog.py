@@ -74,6 +74,7 @@ APPS = [
     ("stone-sim", "Stone Sim", os.path.basename(ROOT), "tienda-de-app", "stone/sim", "Stone-Sim-{v}.apk", "com.zirakusa.stonesim", "#26C6DA"),
     ("stone-sonar", "Stone Sonar", os.path.basename(ROOT), "tienda-de-app", "stone/sonar", "Stone-Sonar-{v}.apk", "com.zirakusa.sonar", "#00ACC1"),
     ("stone-wind", "Stone Wind", os.path.basename(ROOT), "tienda-de-app", "stone/wind", "Stone-Wind-{v}.apk", "com.stone.wind", "#EC7063"),
+    ("stone-enjambre", "Stone Enjambre", "Stone", "Stone", "enjambre", "Stone-Enjambre-{v}.apk", "com.zirakusa.stone.enjambre", "#FF9D45"),
     # Tienda: este repo, en GitHub `tienda-de-app` (antes Contactos-mcp; la app prueba los dos nombres).
     ("tienda", "Store", os.path.basename(ROOT), "tienda-de-app", "android", "Tienda-{v}.apk", "com.zirakusa.tienda", "#3DDC97"),
 ]
@@ -96,6 +97,7 @@ CATEGORIES = {
     "stone-sim": "Herramientas",
     "stone-sonar": "Herramientas",
     "stone-wind": "Fotografía",
+    "stone-enjambre": "Música",
 }
 ICONS = os.path.join(ROOT, "icons")
 STORE_REPO = "tienda-de-app"
@@ -122,7 +124,7 @@ def badging(tool, apk):
 
 
 HOSTED = {"gigas", "gigas-vendedor"} | {f"stone-{x}" for x in ("bench", "drop", "focus", "seismic", "geo", "phys", "sim", "sonar", "wind")}  # apps de repos privados: sin código aquí; la versión está en version.txt
-OWN_README = {"arka-servidor", "luma-busqueda"} | HOSTED
+OWN_README = {"arka-servidor", "luma-busqueda", "stone-enjambre"} | HOSTED
 GRADLES = ("build.gradle.kts", "build.gradle")  # Kotlin, y Groovy (Arka 2, con React Native)
 
 

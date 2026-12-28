@@ -1,6 +1,6 @@
 # Tienda (la tienda de la familia)
 
-Instala y actualiza las 37 apps de la familia, de Stone y Arka a Herramientas y la propia Tienda, desde sus repos de
+Instala y actualiza las 38 apps de la familia, de Stone y Arka a Herramientas y la propia Tienda, desde sus repos de
 GitHub, sin copiar APK a mano. En el teléfono se llama **Store**.
 
 **Descargar:** [`android/Tienda-0.8.0.apk`](android/Tienda-0.8.0.apk) · Android 8.0 o posterior · `com.zirakusa.tienda`
