@@ -165,8 +165,8 @@ class StoreStateTest {
         val gate = kotlinx.coroutines.CompletableDeferred<Unit>()
         val started = mutableListOf<String>()
         val slow = object : com.zirakusa.tienda.ui.Engine by FakeEngine() {
-            override suspend fun install(app: com.zirakusa.tienda.data.CatalogApp, onJob: (com.zirakusa.tienda.ui.Phase, Float) -> Unit): Failure? {
-                started += app.id; onJob(com.zirakusa.tienda.ui.Phase.DOWNLOADING, 0.3f); gate.await(); return null
+            override suspend fun install(app: com.zirakusa.tienda.data.CatalogApp, onJob: (com.zirakusa.tienda.ui.Phase, Float, Long) -> Unit): Failure? {
+                started += app.id; onJob(com.zirakusa.tienda.ui.Phase.DOWNLOADING, 0.3f, app.size); gate.await(); return null
             }
         }
         val state = StoreState(slow, scope, "com.zirakusa.tienda").apply { start() }

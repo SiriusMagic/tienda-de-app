@@ -7,6 +7,10 @@
   y anótalo en `CHANGELOG.md`. El catálogo se actualiza solo: `.github/workflows/catalog.yml` corre cada 10 minutos (o al recibir `apk-publicado`) y ejecuta
   `python3 tools/update_catalog.py --remote`, que lee cada app de su repo en GitHub y solo anuncia un APK que de verdad
   descarga (si no, se queda la versión anterior). No hace falta tocar `catalog.json` a mano; «Run workflow» lo fuerza.
+- Parches: `tools/parches.py` (también lo corre el workflow) hace `patches/<app>-<vieja>-<nueva>.parche` con el motor en Rust
+  `android/motor` y lo apunta en `catalog.json` solo si el APK rehecho es idéntico. La zlib de `motor/zlib` va sin cambios y
+  dentro del motor: con otra (la del teléfono, miniz, zlib-rs) el APK no saldría igual. Un parche nunca decide nada: el
+  resultado pasa por el SHA-256 y por `ApkCheck.verify`, y cualquier fallo acaba en la descarga entera.
 - A mano (opcional, con las carpetas locales): `python3 tools/update_catalog.py` (lee los repos locales; con `--check`
   comprueba que cada APK ya está en GitHub) y sube `catalog.json` e `icons/`. Los iconos los dibuja `tools/icons.py` y
   necesita `pip install cairosvg pillow`; el modo remoto no los regenera, solo usa los que ya están en `icons/`.

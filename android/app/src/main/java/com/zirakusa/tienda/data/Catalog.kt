@@ -40,6 +40,8 @@ data class CatalogApp(
     val rating: AgeRating? = null,
     /** A short preview video (MP4 on [AllowedHost], from the app's store/preview.mp4); null = none. */
     val video: String? = null,
+    /** Small files that turn an older APK into this one (only what changed); empty = always the whole APK. */
+    val patches: List<Patch> = emptyList(),
 )
 
 /** The developer's own age rating (no rating body reviews it): [age] is 3, 10, 13 or 17, [reason] a short line. */
@@ -75,6 +77,8 @@ object CatalogParser {
     private val DATE = Regex("^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$")
     private val PERMISSION = Regex("^[A-Za-z][A-Za-z0-9_.]{0,119}$")
     private val ABI = Regex("^(arm64-v8a|armeabi-v7a|armeabi|x86|x86_64|riscv64)$")
+    private val SHA256 = Regex("^[0-9a-f]{64}$")
+    private const val MAX_PATCHES = 4
     private val LICENSE = Regex("^[A-Za-z0-9.+\\-]{1,40}$")
 
     fun parse(text: String): Catalog {
@@ -147,7 +151,16 @@ object CatalogParser {
             AgeRating(age, (it.opt("reason") as? String).orEmpty().trim().take(120))
         }
         val video = (o.opt("video") as? String)?.trim()?.takeIf { AllowedHost.allowed(it) && it.lowercase().endsWith(".mp4") }
+        // A wrong patch is left out: the whole APK is always there.
+        val patches = o.optJSONArray("patches")?.let { list ->
+            (0 until list.length()).mapNotNull { list.optJSONObject(it) }.mapNotNull { p ->
+                val url = (p.opt("url") as? String)?.trim()?.takeIf { AllowedHost.allowed(it) && it.lowercase().endsWith(".parche") } ?: return@mapNotNull null
+                val bytes = (p.opt("size") as? Number)?.toLong()?.takeIf { it in 1..Patches.MAX_BYTES && (size == 0L || it < size) } ?: return@mapNotNull null
+                val (from, to) = listOf("from", "sha256").map { (p.opt(it) as? String).orEmpty() }
+                if (SHA256.matches(from) && SHA256.matches(to)) Patch(from, url, bytes, to) else null
+            }.take(MAX_PATCHES)
+        }.orEmpty()
         return CatalogApp(id, name, pkg, code, versionName, apk, notes, color, size, category, icon,
-            shots, summary, description, minSdk, updated, license, tags, offeredBy, released, permissions, abis, safety, rating, video)
+            shots, summary, description, minSdk, updated, license, tags, offeredBy, released, permissions, abis, safety, rating, video, patches)
     }
 }

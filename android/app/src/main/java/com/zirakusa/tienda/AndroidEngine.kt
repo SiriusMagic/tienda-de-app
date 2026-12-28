@@ -12,6 +12,7 @@ import com.zirakusa.tienda.data.CatalogApp
 import com.zirakusa.tienda.data.CatalogException
 import com.zirakusa.tienda.data.CatalogParser
 import com.zirakusa.tienda.data.Installed
+import com.zirakusa.tienda.data.Patches
 import com.zirakusa.tienda.data.Problem
 import com.zirakusa.tienda.data.Sources
 import com.zirakusa.tienda.ui.Engine
@@ -119,30 +120,43 @@ class AndroidEngine(
         file.takeIf { it.exists() && it.length() > 0 }
     }
 
-    override suspend fun install(app: CatalogApp, onJob: (Phase, Float) -> Unit): Failure? {
+    override suspend fun install(app: CatalogApp, onJob: (Phase, Float, Long) -> Unit): Failure? {
         if (!platform.canInstall()) return Failure(Problem.NOT_ALLOWED)
         val file = File(apks, "${app.id}.apk")
         try {
-            download(app, file) { p -> onJob(Phase.DOWNLOADING, p) }?.let { return it }
-            post { onJob(Phase.VERIFYING, 1f) }
+            if (!update(app, file, onJob)) download(app.apk, ApkCheck.MAX_BYTES, file) { p -> onJob(Phase.DOWNLOADING, p, app.size) }?.let { return it }
+            post { onJob(Phase.VERIFYING, 1f, app.size) }
             val problem = withContext(Dispatchers.IO) {
                 ApkCheck.verify(platform.archiveFacts(file), app, platform.ownCertificates())
             }
             if (problem != null) return Failure(problem)
-            post { onJob(Phase.INSTALLING, 1f) }
+            post { onJob(Phase.INSTALLING, 1f, app.size) }
             return Installer(context).install(file, app.packageName, platform.installedByTienda(app.packageName), start)
         } finally {
             file.delete()
         }
     }
 
-    private suspend fun download(app: CatalogApp, file: File, progress: (Float) -> Unit): Failure? =
+    /** Only what changed: true when [file] is, byte for byte, the new APK. False for any reason = download it whole. */
+    private suspend fun update(app: CatalogApp, file: File, onJob: (Phase, Float, Long) -> Unit): Boolean {
+        val installed = platform.installedApk(app.packageName)
+        val patch = withContext(Dispatchers.IO) { Patches.find(app, installed) } ?: return false
+        val small = File(apks, "${app.id}.parche")
+        return try {
+            download(patch.url, patch.size, small) { p -> onJob(Phase.DOWNLOADING, p, patch.size) } == null && installed != null && run {
+                post { onJob(Phase.VERIFYING, 1f, patch.size) }   // rebuilding a big app takes a few seconds
+                withContext(Dispatchers.IO) { Patches.apply(patch, installed, small, file) }
+            }
+        } finally { small.delete() }
+    }
+
+    private suspend fun download(address: String, max: Long, file: File, progress: (Float) -> Unit): Failure? =
         withContext(Dispatchers.IO) {
             var shown = -1
             var failure = Failure(Problem.NETWORK)
-            for (url in Sources.candidates(app.apk)) {
+            for (url in Sources.candidates(address)) {
                 try {
-                    net.download(url, file, ApkCheck.MAX_BYTES) { p ->
+                    net.download(url, file, max) { p ->
                         if (!isActive) throw kotlinx.coroutines.CancellationException("Cancelar")   // stops reading at once
                         val percent = (p * 100).toInt()
                         if (percent != shown) { shown = percent; post { progress(p.coerceAtLeast(0f)) } }

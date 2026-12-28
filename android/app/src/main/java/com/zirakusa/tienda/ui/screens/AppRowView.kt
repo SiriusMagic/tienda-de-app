@@ -63,7 +63,7 @@ import com.zirakusa.tienda.ui.theme.StoreColors
                 Text(subtitle(row, self), color = StoreColors.Muted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     when {
-                        job != null -> Chip(progressText(job, app.size))
+                        job != null -> Chip(progressText(job))
                         queued -> Chip(stringResource(R.string.queued))
                         else -> {
                             Formats.size(app.size).takeIf { it.isNotEmpty() }?.let { Chip(it) }
@@ -139,8 +139,8 @@ import com.zirakusa.tienda.ui.theme.StoreColors
     return listOf(app.category, version).filter { it.isNotBlank() }.joinToString(" · ")
 }
 
-@Composable private fun progressText(job: Job, size: Long): String = when (job.phase) {
-    Phase.DOWNLOADING -> Formats.size(size).let { total ->
+@Composable private fun progressText(job: Job): String = when (job.phase) {
+    Phase.DOWNLOADING -> Formats.size(job.size).let { total ->
         if (total.isEmpty()) stringResource(R.string.downloading, Formats.percent(job.progress))
         else stringResource(R.string.downloading_of, Formats.percent(job.progress), total)
     }

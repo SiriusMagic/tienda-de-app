@@ -14,6 +14,7 @@ Carpeta = package (`android/app/src/main/java/com/zirakusa/tienda/`):
 | `Net.kt` | OkHttp con un guardián (`AllowedHost`) en cada petición y cada redirección; texto con tope y descarga con progreso. |
 | `Platform.kt` | PackageManager: versión instalada, firmas (propias y del APK: `GET_SIGNING_CERTIFICATES` en 28+, `GET_SIGNATURES` antes), «Instalar apps desconocidas», abrir una app. |
 | `Installer.kt` | Sesión de `PackageInstaller`, `InstallReceiver` (no exportado) e `Installs` (respuestas por sesión). En 31+, `USER_ACTION_NOT_REQUIRED` para apps que Tienda ya instaló. |
+| `data/Patches`, `data/Motor`, `motor/` | «Bajar solo lo que cambia»: `Patches` busca el parche cuyo `from` es el SHA-256 del APK instalado y comprueba el del rehecho; `Motor` es el puente JNI; `motor/` (Rust: `apk` lee el ZIP, `zlib` la zlib oficial incluida, `lib` aplica, `crea` y `bin/parche` hacen parches solo en el ordenador). Trabaja a trozos con un archivo en `cache/apks`. |
 | `AndroidEngine.kt` | El `Engine` real: catálogo (y su copia para abrir sin internet), descarga a `cache/apks`, `ApkCheck.verify`, instalación y borrado del APK; capturas de la ficha en `cache/shots` (máx. 3 MB cada una, reducidas al ancho de la pantalla). |
 | `MainActivity.kt` | Crea el estado y vuelve a leer todo al volver a la app (tras Ajustes o una instalación). |
 
@@ -28,6 +29,9 @@ los hosts permitidos), `summary` (≤80), `description` (≤4000), `minSdk`, `up
 `tools/app_page.py` los lee de la carpeta `fastlane/metadata/android/` de cada app, la misma que usa F-Droid: un solo
 juego de capturas sirve para las dos tiendas. Solo cuentan los archivos confirmados en git; las capturas se ven en Store
 cuando están en `main` del repo de la app.
+
+`patches` (opcional, hasta 4): `[{from, url, size, sha256}]`; `from` es el SHA-256 del APK viejo, `sha256` el del nuevo y `url` un
+`.parche` de `patches/`, más pequeño que el APK. Lo escribe `tools/parches.py`; uno mal escrito se ignora.
 
 `video` (opcional): `store/preview.mp4` en `main` del repo de la app, hasta 12 MB. Store lo baja con `Net` a
 `cache/videos` (solo el último) y lo reproduce con `VideoView` desde el archivo local: nunca le pasa una URL al

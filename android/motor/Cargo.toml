@@ -1,0 +1,35 @@
+[package]
+name = "tienda-motor"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Motor de Tienda en Rust: rehace el APK nuevo con el instalado y un parche pequeño. Sin red."
+
+[lib]
+name = "tienda_motor"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "parche"
+required-features = ["crear"]
+
+[features]
+# Hacer parches: solo en el ordenador (tools/parches.py); el teléfono nada más los aplica.
+crear = ["dep:qbsdiff", "dep:bzip2", "lzma-rust2/encoder"]
+
+[dependencies]
+jni = { version = "0.21", default-features = false }
+lzma-rust2 = { version = "0.23", default-features = false, features = ["std"] }
+qbsdiff = { version = "1.4", optional = true }
+bzip2 = { version = "0.6", optional = true }
+
+[build-dependencies]
+cc = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+# "unwind": un parche dañado que haga fallar al lector se atrapa en vez de cerrar Tienda.
+panic = "unwind"

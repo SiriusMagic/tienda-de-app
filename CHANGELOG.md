@@ -1,3 +1,14 @@
+# Tienda 0.9.0: actualizar bajando solo lo que cambia
+
+- **Actualizaciones pequeñas:** si el catálogo tiene un parche para la versión que está en el teléfono, Tienda baja solo lo
+  que cambió y rehace el APK nuevo con el instalado. Medido con versiones ya publicadas: Arka 2.2.0 → 2.3.0 baja 4,2 MB en
+  vez de 91; Stone 1.9.1 → 2.0.0, 1,4 en vez de 8,7; Galería 1.3.0 → 1.4.0, 0,7 en vez de 7,3.
+- **Igual de seguro:** el APK rehecho tiene que ser idéntico, byte por byte (SHA-256), al publicado, y después pasa la misma
+  comprobación de paquete, versión y firma que siempre. Si algo no cuadra, se baja el APK entero.
+- **Motor en Rust** (`android/motor`), con la zlib oficial dentro y unos 20 MB de memoria aunque la app sea grande. Los
+  parches los hace `tools/parches.py`, que solo anuncia los que salen idénticos.
+- El progreso dice lo que de verdad se baja.
+
 # Tienda 0.8.0: vídeo de vista previa
 
 - **Vídeo en la ficha:** si la app tiene `store/preview.mp4` en `main` (hasta 12 MB), la ficha muestra primero un

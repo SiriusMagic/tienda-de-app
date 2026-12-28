@@ -42,9 +42,9 @@ class FakeEngine(
     override fun installed(packageName: String) = installed[packageName]
     override fun canInstall() = allowed
     override fun allowInstalls() { log += "allow" }
-    override suspend fun install(app: CatalogApp, onJob: (Phase, Float) -> Unit): Failure? {
+    override suspend fun install(app: CatalogApp, onJob: (Phase, Float, Long) -> Unit): Failure? {
         log += "install ${app.id}"
-        onJob(Phase.DOWNLOADING, 0.5f)
+        onJob(Phase.DOWNLOADING, 0.5f, app.size)
         failWith[app.packageName]?.let { return it }
         installed[app.packageName] = Installed(app.versionCode, app.versionName)
         return null

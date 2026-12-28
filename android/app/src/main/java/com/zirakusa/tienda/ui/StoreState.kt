@@ -23,7 +23,8 @@ import kotlinx.coroutines.launch
 /** What an install is doing right now. [progress] is 0..1 while downloading. */
 enum class Phase { DOWNLOADING, VERIFYING, INSTALLING }
 
-data class Job(val packageName: String, val phase: Phase, val progress: Float = 0f)
+/** [size]: the bytes this download really brings (the whole APK, or only what changed); 0 = unknown. */
+data class Job(val packageName: String, val phase: Phase, val progress: Float = 0f, val size: Long = 0)
 
 /** An install that did not happen: which app, why, and Android's own words when it refused. */
 data class Failure(val problem: Problem, val detail: String? = null)
@@ -45,8 +46,9 @@ interface Engine {
     fun canInstall(): Boolean
     /** Opens Android's «Instalar apps desconocidas» page for Tienda. */
     fun allowInstalls()
-    /** Downloads, verifies and installs [app]; null when it was installed. [onJob] is called on the main thread. */
-    suspend fun install(app: CatalogApp, onJob: (Phase, Float) -> Unit): Failure?
+    /** Downloads, verifies and installs [app]; null when it was installed. When the catalog has a patch for what is
+     * installed, only what changed is downloaded. [onJob] gets phase, progress and bytes to download, on the main thread. */
+    suspend fun install(app: CatalogApp, onJob: (Phase, Float, Long) -> Unit): Failure?
     /** Opens an installed app (only ever after a tap of the user). */
     fun open(packageName: String)
     /** The phone is on Wi‑Fi or another network that does not spend mobile data. */
@@ -230,7 +232,7 @@ class StoreState(private val engine: Engine, private val scope: CoroutineScope, 
                 for (app in apps) {
                     queue = queue - app.packageName
                     job = Job(app.packageName, Phase.DOWNLOADING)
-                    val failed = engine.install(app) { phase, p -> job = Job(app.packageName, phase, p) }
+                    val failed = engine.install(app) { phase, p, size -> job = Job(app.packageName, phase, p, size) }
                     if (failed != null) {
                         if (failed.problem == Problem.NOT_ALLOWED) { canInstall = false; queue = emptyList(); break }
                         failure = FailedApp(app.name, failed, app.packageName)

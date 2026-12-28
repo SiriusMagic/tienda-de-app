@@ -30,6 +30,11 @@ class Platform(private val context: Context) {
             Installed(PackageInfoCompat.getLongVersionCode(it), it.versionName.orEmpty(), signedByTienda(packageName))
         }
 
+    /** The installed app's own APK, to update it with only what changed; null when it isn't here or came in several files. */
+    fun installedApk(packageName: String): File? = runCatching {
+        @Suppress("DEPRECATION") pm.getApplicationInfo(packageName, 0)
+    }.getOrNull()?.takeIf { it.splitSourceDirs.isNullOrEmpty() }?.sourceDir?.let(::File)?.takeIf { it.canRead() }
+
     /** True only when the installed copy is signed with exactly Tienda's own certificates. */
     private fun signedByTienda(packageName: String): Boolean {
         val own = ownCertificates()

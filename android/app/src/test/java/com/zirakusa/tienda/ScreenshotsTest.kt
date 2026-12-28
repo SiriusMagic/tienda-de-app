@@ -96,8 +96,8 @@ class ScreenshotsTest {
     @Test fun updatingAllAndLight() {
         val gate = CompletableDeferred<Unit>()
         val slow = object : Engine by FakeEngine() {
-            override suspend fun install(app: com.zirakusa.tienda.data.CatalogApp, onJob: (Phase, Float) -> Unit): Failure? {
-                onJob(Phase.DOWNLOADING, 0.42f); gate.await(); return null
+            override suspend fun install(app: com.zirakusa.tienda.data.CatalogApp, onJob: (Phase, Float, Long) -> Unit): Failure? {
+                onJob(Phase.DOWNLOADING, 0.42f, app.size); gate.await(); return null
             }
         }
         val state = StoreState(slow, CoroutineScope(Dispatchers.Unconfined), "com.zirakusa.tienda").apply { start() }

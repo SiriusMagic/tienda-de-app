@@ -38,6 +38,14 @@ jobs:
       - name: Regenerar catalog.json desde GitHub
         run: python3 tools/update_catalog.py --remote
 
+      # Solo cuando hay una versión nueva: compila el motor y hace el parche desde la anterior. Si falla, se publica sin él.
+      - name: Parches (bajar solo lo que cambia)
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/parches.py
+
       - name: Publicar si cambió
         run: |
           if git diff --quiet -- catalog.json; then
@@ -47,5 +55,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add catalog.json
+          if [ -d patches ]; then git add -A patches; fi
           git commit -m "catalog: actualizar desde los repos de la familia"
           git push

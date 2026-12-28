@@ -5,6 +5,7 @@ import com.zirakusa.tienda.data.AllowedHost
 import com.zirakusa.tienda.data.CatalogException
 import com.zirakusa.tienda.data.CatalogParser
 import com.zirakusa.tienda.data.DataSafety
+import com.zirakusa.tienda.data.Patch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
@@ -63,6 +64,17 @@ class CatalogTest {
     }
 
     /** The preview video: an MP4 on an allowed host, or nothing (a wrong one never stops the app from showing). */
+    @Test fun aWrongPatchIsLeftOutAndTheAppStays() {
+        val a = "a".repeat(64); val b = "b".repeat(64); val url = "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/reloj-1-2.parche"
+        fun patches(size: Any, vararg p: String) = CatalogParser.parse("""{"apps":[${good.dropLast(1)},"size":$size,"patches":[${p.joinToString()}]}]}""").apps.single().patches
+        fun one(from: String = a, u: String = url, size: Any = 900, sha: String = b) = """{"from":"$from","url":"$u","size":$size,"sha256":"$sha"}"""
+        assertEquals(listOf(Patch(a, url, 900, b)), patches(5000, one()))
+        assertEquals(emptyList<Patch>(), patches(5000, one(from = "A".repeat(64)), one(sha = "b"), one(u = "https://example.com/x.parche"), one(u = url.dropLast(7) + ".apk"),
+            one(size = 5000), one(size = 0), one(size = -1), one(size = "\"9\""), "7", "null"))
+        assertEquals(4, patches(5000, *Array(9) { one() }).size)
+        assertEquals(emptyList<Patch>(), CatalogParser.parse("""{"apps":[${good.dropLast(1)},"patches":{"x":1}}]}""").apps.single().patches)
+    }
+
     @Test fun previewVideoIsAnAllowedMp4() {
         assertEquals(null, CatalogParser.parse("""{"apps":[$good]}""").apps.single().video)
         val mp4 = "https://raw.githubusercontent.com/SiriusMagic/Nivel-burbuja-mcp/main/store/preview.mp4"

@@ -3,7 +3,7 @@
 Instala y actualiza las 38 apps de la familia, de Stone y Arka a Herramientas y la propia Tienda, desde sus repos de
 GitHub, sin copiar APK a mano. En el teléfono se llama **Store**.
 
-**Descargar:** [`android/Tienda-0.8.0.apk`](android/Tienda-0.8.0.apk) · Android 8.0 o posterior · `com.zirakusa.tienda`
+**Descargar:** [`android/Tienda-0.9.0.apk`](android/Tienda-0.9.0.apk) · Android 8.0 o posterior · `com.zirakusa.tienda`
 
 ## Las apps
 
@@ -47,10 +47,12 @@ actualiza solo, y en la propia Tienda.
 | **La tienda** | |
 | Store (este repo) | Instala y actualiza todas las anteriores |
 
-## Qué hace (0.8.0)
+## Qué hace (0.9.0)
 
 - **Lista de apps:** cada una con su icono, su versión instalada y la nueva, y el botón **Instalar**, **Actualizar** o
   **Abrir**. **Actualizar todo** va una tras otra, y la Tienda se deja para el final. Desliza hacia abajo para recargar.
+- **Actualizaciones pequeñas:** si el catálogo tiene un parche para tu versión, baja solo lo que cambió (por ejemplo, 4,2 MB
+  en vez de 91 para Arka 2.2.0 → 2.3.0). El APK que sale es idéntico al publicado; si no, se baja entero.
 - **Ficha de cada app:** vídeo de vista previa y capturas a pantalla completa (si la app los publica), novedades y
   «Acerca de esta app», con permisos en palabras, tamaño, Android requerido, compatibilidad con tu teléfono y seguridad
   de los datos.
@@ -62,7 +64,7 @@ actualiza solo, y en la propia Tienda.
 
 ## Primeros pasos
 
-1. **Instálala a mano una vez:** descarga [`android/Tienda-0.8.0.apk`](android/Tienda-0.8.0.apk) en el teléfono y ábrelo.
+1. **Instálala a mano una vez:** descarga [`android/Tienda-0.9.0.apk`](android/Tienda-0.9.0.apk) en el teléfono y ábrelo.
 2. La primera vez que pulses Instalar, la Tienda te lleva a Ajustes: **permite «Instalar apps desconocidas»**.
 3. Desde ahí se actualiza sola la lista, y cada app (también la Tienda) con un toque.
 

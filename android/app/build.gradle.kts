@@ -4,7 +4,17 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// El motor en Rust (android/motor): `cargo ndk` deja libtienda_motor.so en build/motor/jniLibs/<abi>/, y para las pruebas se compila
+// además para este ordenador. Necesita `rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android`,
+// `cargo install cargo-ndk` y el NDK.
+val motorDir = rootProject.file("motor")
+val motorOut = layout.buildDirectory.dir("motor/jniLibs")
+val motorPc = layout.buildDirectory.file("motor/pc/libtienda_motor.so")
+// CARGO_TARGET_DIR, si está puesto, manda también aquí.
+val motorTarget = System.getenv("CARGO_TARGET_DIR")?.let(::File) ?: motorDir.resolve("target")
+
 android {
+    ndkVersion = "27.3.13750724"
     namespace = "com.zirakusa.tienda"
     compileSdk = 36
 
@@ -12,9 +22,11 @@ android {
         applicationId = "com.zirakusa.tienda"
         minSdk = 26
         targetSdk = 36
-        versionCode = 17
-        versionName = "0.8.0"
+        versionCode = 18
+        versionName = "0.9.0"
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
+    sourceSets.getByName("main").jniLibs.srcDir(motorOut)
     buildFeatures { compose = true; buildConfig = true }
     buildTypes {
         release {
@@ -32,7 +44,10 @@ android {
     testOptions {
         unitTests.isIncludeAndroidResources = true
         // Screenshots of the screens land in app/build/screenshots .
-        unitTests.all { it.systemProperty("roborazzi.test.record", "true") }
+        unitTests.all {
+            it.systemProperty("roborazzi.test.record", "true")
+            it.systemProperty("java.library.path", motorPc.get().asFile.parent) // el motor, para este ordenador
+        }
     }
 }
 
@@ -58,3 +73,30 @@ dependencies {
 
 // The shared module's tests run with the app's (":app:testDebugUnitTest").
 tasks.matching { it.name == "testDebugUnitTest" }.configureEach { dependsOn(":familia:testDebugUnitTest") }
+
+fun Exec.fuentes() { workingDir = motorDir; inputs.dir(motorDir.resolve("src")); inputs.dir(motorDir.resolve("zlib")); inputs.files(motorDir.resolve("build.rs")); inputs.files(motorDir.resolve("Cargo.toml"), motorDir.resolve("Cargo.lock")) }
+val buildMotor by tasks.registering(Exec::class) {
+    description = "Compila el motor en Rust para Android."
+    fuentes(); outputs.dir(motorOut)
+    val ndk = android.ndkDirectory.absolutePath
+    environment("ANDROID_NDK_HOME", ndk)
+    commandLine("cargo", "ndk", "-t", "arm64-v8a", "-t", "armeabi-v7a", "-t", "x86_64", "-P", "26",
+        "-o", motorOut.get().asFile.absolutePath, "build", "--release", "--locked")
+    // cargo-ndk copia también la .so de una biblioteca que ya va dentro; la app solo carga libtienda_motor.so.
+    val out = motorOut.get().asFile
+    doLast { out.walk().filter { it.isFile && it.name != "libtienda_motor.so" }.forEach { it.delete() } }
+}
+val testMotor by tasks.registering(Exec::class) {
+    description = "Pruebas del motor en Rust."
+    fuentes(); inputs.dir(motorDir.resolve("tests"))
+    commandLine("cargo", "test", "--release", "--locked", "--features", "crear")
+}
+val buildMotorPc by tasks.registering(Exec::class) {
+    description = "Compila el motor en Rust para este ordenador: lo usan las pruebas de la app."
+    fuentes(); outputs.file(motorPc)
+    commandLine("cargo", "build", "--release", "--locked")
+    val de = motorTarget.resolve("release/libtienda_motor.so"); val a = motorPc.get().asFile
+    doLast { de.copyTo(a, overwrite = true) }
+}
+tasks.named("preBuild") { dependsOn(buildMotor) }
+tasks.matching { it.name.startsWith("test") && it.name.endsWith("UnitTest") }.configureEach { dependsOn(testMotor, buildMotorPc) }
