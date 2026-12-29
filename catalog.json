@@ -1055,12 +1055,12 @@
       "id": "stone-sim",
       "name": "Stone Sim",
       "package": "com.zirakusa.stonesim",
-      "versionCode": 1,
-      "versionName": "0.1.0",
-      "apk": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/stone/sim/Stone-Sim-0.1.0.apk",
-      "notes": "Fluidos, calor, cargas y corrientes, ondas y lentes, Dibuja con el dedo, Malla ajustable",
+      "versionCode": 2,
+      "versionName": "0.2.0",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/stone/sim/Stone-Sim-0.2.0.apk",
+      "notes": "Portada con las nueve escenas y su explicación, pausa, temas y dos fallos corregidos.",
       "color": "#26C6DA",
-      "size": 5849917,
+      "size": 6587068,
       "category": "Herramientas",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/stone-sim.png",
       "developer": "Zirakusa",
@@ -1068,8 +1068,16 @@
       "permissions": [
         "com.zirakusa.stonesim.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
-      "about": "Simulador táctil de física en 2D, sin conexión: fluidos, calor, cargas, ondas y lentes. Trabaja en la GPU del teléfono y puede calentarlo. Solo para teléfonos de 64 bits. Versión de prueba.",
-      "screenshots": []
+      "about": "Simulador táctil de física en 2D, sin conexión: fluidos, calor, cargas, ondas y lentes. Cada escena explica lo que estás viendo. Trabaja en la GPU del teléfono y puede calentarlo. Solo para teléfonos de 64 bits. Versión de prueba.",
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "bbb3dddcc832b8b9f2db2e3257c74a9a987227b21e3795224388d405f6eb77cc",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/stone-sim-0.1.0-0.2.0.parche",
+          "size": 953705,
+          "sha256": "3b3a3135ddca3d15df4bf8ddadb0945e58a3ae1d63bee8df7384b173a6664e24"
+        }
+      ]
     },
     {
       "id": "stone-sonar",
