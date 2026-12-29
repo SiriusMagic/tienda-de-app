@@ -90,23 +90,34 @@
       "id": "stone-video",
       "name": "Stone Video",
       "package": "com.zirakusa.stone.video",
-      "versionCode": 18,
-      "versionName": "1.1.0",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Stone-v-deo-mcp/main/android-native/StoneVideo-1.1.0.apk",
-      "notes": "Shorts a pantalla completa, Retardo de los subtítulos, Tamaño, color y fondo de los subtítulos, Subtítulos que ya no se cortan",
+      "versionCode": 19,
+      "versionName": "1.2.0",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Stone-v-deo-mcp/main/android-native/StoneVideo-1.2.0.apk",
+      "notes": "Escuchar juntos: varios teléfonos cercanos oyen a la vez el sonido de tu video, sin internet.",
       "color": "#E85D9A",
-      "size": 5061992,
+      "size": 6825438,
       "category": "Video",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/stone-video.png",
       "developer": "Zirakusa",
       "minSdk": 26,
       "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN",
+        "android.permission.BLUETOOTH_ADVERTISE",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.CHANGE_NETWORK_STATE",
+        "android.permission.CHANGE_WIFI_STATE",
         "android.permission.FOREGROUND_SERVICE",
         "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
         "android.permission.INTERNET",
         "android.permission.MANAGE_EXTERNAL_STORAGE",
         "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.NEARBY_WIFI_DEVICES",
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.READ_MEDIA_AUDIO",
@@ -117,18 +128,26 @@
         "com.zirakusa.stone.video.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
       "about": "Reproductor de video para Android con servidor MCP, hecho a partir de Stone 1.7.23.",
-      "screenshots": []
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "8652c4e222024194857b20eef44e49f6a5df7094b8c2f183afb3fb06cc75204a",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/stone-video-1.1.0-1.2.0.parche",
+          "size": 1837983,
+          "sha256": "550e7031982dbd98cf81fd8e921e41fbea8431f2890f3bfa57b76324c89c08c2"
+        }
+      ]
     },
     {
       "id": "gateway-hub",
       "name": "Arka",
       "package": "com.zirakusa.gatewayhub",
-      "versionCode": 115,
-      "versionName": "2.3.8",
-      "apk": "https://raw.githubusercontent.com/SiriusMagic/Gateway-Hub-MCP/main/arka2/android/Arka-2.3.8.apk",
-      "notes": "Entrena con la voz: pregunta, pausa y sigue en Stone Focus.",
+      "versionCode": 116,
+      "versionName": "2.3.9",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/Gateway-Hub-MCP/main/arka2/android/Arka-2.3.9.apk",
+      "notes": "Pide por voz compartir el sonido de tu video con otros teléfonos (Stone Video).",
       "color": "#E8B931",
-      "size": 91063344,
+      "size": 91064168,
       "category": "Asistente",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/gateway-hub.png",
       "developer": "Zirakusa",
@@ -166,10 +185,10 @@
       "screenshots": [],
       "patches": [
         {
-          "from": "803f8e423b973c7101a2c544ea99242ef87433e9343ec28c16ea20c4009549c0",
-          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/gateway-hub-2.3.7-2.3.8.parche",
-          "size": 726750,
-          "sha256": "035d2ce382ff2811b014f74410ec59ca0345b4fad3289717ce79f4486cedfbd5"
+          "from": "035d2ce382ff2811b014f74410ec59ca0345b4fad3289717ce79f4486cedfbd5",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/gateway-hub-2.3.8-2.3.9.parche",
+          "size": 609818,
+          "sha256": "4bd9d0397027b0a96e1f46e1ccd3b0fed4703c86220ccfb449468d5f2e4bdf2f"
         }
       ]
     },
