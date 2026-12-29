@@ -123,12 +123,12 @@
       "id": "gateway-hub",
       "name": "Arka",
       "package": "com.zirakusa.gatewayhub",
-      "versionCode": 114,
-      "versionName": "2.3.7",
-      "apk": "https://raw.githubusercontent.com/SiriusMagic/Gateway-Hub-MCP/main/arka2/android/Arka-2.3.7.apk",
-      "notes": "Geología (Brújula 1.2.0)",
+      "versionCode": 115,
+      "versionName": "2.3.8",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/Gateway-Hub-MCP/main/arka2/android/Arka-2.3.8.apk",
+      "notes": "Entrena con la voz: pregunta, pausa y sigue en Stone Focus.",
       "color": "#E8B931",
-      "size": 91058880,
+      "size": 91063344,
       "category": "Asistente",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/gateway-hub.png",
       "developer": "Zirakusa",
@@ -166,10 +166,10 @@
       "screenshots": [],
       "patches": [
         {
-          "from": "40d305431a8167d14338f18b129fe6164b323f35d593571a629cc162cf2f904e",
-          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/gateway-hub-2.3.6-2.3.7.parche",
-          "size": 709386,
-          "sha256": "803f8e423b973c7101a2c544ea99242ef87433e9343ec28c16ea20c4009549c0"
+          "from": "803f8e423b973c7101a2c544ea99242ef87433e9343ec28c16ea20c4009549c0",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/gateway-hub-2.3.7-2.3.8.parche",
+          "size": 726750,
+          "sha256": "035d2ce382ff2811b014f74410ec59ca0345b4fad3289717ce79f4486cedfbd5"
         }
       ]
     },
@@ -954,12 +954,12 @@
       "id": "stone-focus",
       "name": "Stone Focus",
       "package": "com.zirakusa.focus",
-      "versionCode": 1,
-      "versionName": "0.1.0",
-      "apk": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/stone/focus/Stone-Focus-0.1.0.apk",
-      "notes": "Intervalos y series, Botones de volumen, Progreso",
+      "versionCode": 2,
+      "versionName": "0.2.0",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/stone/focus/Stone-Focus-0.2.0.apk",
+      "notes": "Conexión con Arka, temas y colores, y pregunta antes de borrar una rutina.",
       "color": "#A4D233",
-      "size": 3287500,
+      "size": 3600950,
       "category": "Herramientas",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/stone-focus.png",
       "developer": "Zirakusa",
@@ -972,8 +972,16 @@
         "android.permission.WAKE_LOCK",
         "com.zirakusa.focus.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
-      "about": "Entrena sin tocar la pantalla: intervalos, series y progreso, con los botones de volumen o un gesto, y avisos encima de tu música sin pausarla. En Android 12 los botones no funcionan con la pantalla apagada. Versión de prueba.",
-      "screenshots": []
+      "about": "Entrena sin tocar la pantalla: intervalos, series y progreso, con los botones de volumen o un gesto, y avisos encima de tu música sin pausarla. En Android 12 los botones no funcionan con la pantalla apagada. Con Arka puedes preguntar por tu progreso y pausar o seguir con la voz. Versión de prueba.",
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "0d31db8289e3e7703adedb74420d087c2be3166a92a63aace1914f2649a63638",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/stone-focus-0.1.0-0.2.0.parche",
+          "size": 625556,
+          "sha256": "3ea628a19b10e3c1f6cdbfa138b351ddc0d6778557d4ca6f30654e704928f9c4"
+        }
+      ]
     },
     {
       "id": "stone-seismic",
