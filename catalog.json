@@ -5,12 +5,12 @@
       "id": "stone",
       "name": "Stone",
       "package": "com.zirakusa.stone.kotlin.preview",
-      "versionCode": 116,
-      "versionName": "2.2.0",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Stone/main/android-native/Stone-2.2.0-optimized.apk",
-      "notes": "Escuchar juntos, Cola entre todos, Cada quien, a su manera",
+      "versionCode": 117,
+      "versionName": "2.2.1",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Stone/main/android-native/Stone-2.2.1-optimized.apk",
+      "notes": "Al borrar, las canciones y los videos se deshacen en burbujas y desaparecen.",
       "color": "#8E7CF0",
-      "size": 12759157,
+      "size": 12759153,
       "category": "Música",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/stone.png",
       "developer": "Zirakusa",
@@ -48,10 +48,10 @@
       "screenshots": [],
       "patches": [
         {
-          "from": "14e80258c7d500aac37ddb6637d4db4486e7245e07b1ddf124b018c3af2b6ca8",
-          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/stone-2.1.0-2.2.0.parche",
-          "size": 1635775,
-          "sha256": "0aa9b2d535cdf5e461b5c247bbafb6294805982e54bf8bdb07bf8ce9117b38ef"
+          "from": "0aa9b2d535cdf5e461b5c247bbafb6294805982e54bf8bdb07bf8ce9117b38ef",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/stone-2.2.0-2.2.1.parche",
+          "size": 372914,
+          "sha256": "381a9c5b22f6c6a3a57de57337b2dd5a81984e5a1915f1ce43aa05205a79231c"
         }
       ]
     },
@@ -142,12 +142,12 @@
       "id": "gateway-hub",
       "name": "Arka",
       "package": "com.zirakusa.gatewayhub",
-      "versionCode": 116,
-      "versionName": "2.3.9",
-      "apk": "https://raw.githubusercontent.com/SiriusMagic/Gateway-Hub-MCP/main/arka2/android/Arka-2.3.9.apk",
-      "notes": "Pide por voz compartir el sonido de tu video con otros teléfonos (Stone Video).",
+      "versionCode": 117,
+      "versionName": "2.3.10",
+      "apk": "https://raw.githubusercontent.com/SiriusMagic/Gateway-Hub-MCP/main/arka2/android/Arka-2.3.10.apk",
+      "notes": "Entiende «busca el archivo factura en descargas» (con Filem 1.2.1).",
       "color": "#E8B931",
-      "size": 91064168,
+      "size": 91064592,
       "category": "Asistente",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/gateway-hub.png",
       "developer": "Zirakusa",
@@ -185,10 +185,10 @@
       "screenshots": [],
       "patches": [
         {
-          "from": "035d2ce382ff2811b014f74410ec59ca0345b4fad3289717ce79f4486cedfbd5",
-          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/gateway-hub-2.3.8-2.3.9.parche",
-          "size": 609818,
-          "sha256": "4bd9d0397027b0a96e1f46e1ccd3b0fed4703c86220ccfb449468d5f2e4bdf2f"
+          "from": "4bd9d0397027b0a96e1f46e1ccd3b0fed4703c86220ccfb449468d5f2e4bdf2f",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/gateway-hub-2.3.9-2.3.10.parche",
+          "size": 615264,
+          "sha256": "96b4a029b3c8af326fca0e7a29db369c18feba68c130e78d23158423dfc7f617"
         }
       ]
     },
@@ -641,12 +641,12 @@
       "id": "filem",
       "name": "Filem",
       "package": "com.zirakusa.filem",
-      "versionCode": 20,
-      "versionName": "1.2.0",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Filem.mcp/main/android/Filem-1.2.0.apk",
-      "notes": "Envía archivos y carpetas enteras a otro teléfono con Stone Drop, sin internet",
+      "versionCode": 21,
+      "versionName": "1.2.1",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Filem.mcp/main/android/Filem-1.2.1.apk",
+      "notes": "Lupa en cada carpeta: busca solo dentro de ella, o en todo el teléfono con un toque.",
       "color": "#7FD49B",
-      "size": 7561667,
+      "size": 7563943,
       "category": "Archivos",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/filem.png",
       "developer": "Zirakusa",
@@ -663,10 +663,10 @@
       "screenshots": [],
       "patches": [
         {
-          "from": "a2a9855623ca4e2665e1c8c10a48679f619e73822797174124283e38f4d5b110",
-          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/filem-1.1.1-1.2.0.parche",
-          "size": 349002,
-          "sha256": "af581e61839a3eeb56df27f133b6fc0ec025cabe83a4a4ff330353eb6ee04a5c"
+          "from": "af581e61839a3eeb56df27f133b6fc0ec025cabe83a4a4ff330353eb6ee04a5c",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/filem-1.2.0-1.2.1.parche",
+          "size": 317830,
+          "sha256": "bb0d690674c8b8703bb52b5e2a36dc889f086912d9013f2956c2e32314739220"
         }
       ]
     },
@@ -824,12 +824,12 @@
       "id": "walkie",
       "name": "Walkie-Talkie",
       "package": "com.zirakusa.walkie",
-      "versionCode": 3,
-      "versionName": "1.1.0",
-      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Walki-talkie-/main/android/Walkie-1.1.0.apk",
-      "notes": "La app limpia la voz de las llamadas, «Limpieza de voz propia», Licencias, Arka",
+      "versionCode": 4,
+      "versionName": "1.2.0",
+      "apk": "https://media.githubusercontent.com/media/SiriusMagic/Walki-talkie-/main/android/Walkie-1.2.0.apk",
+      "notes": "Arreglo de conexión: insiste hasta conectar y vuelve a unirse sola. Fotos con la cámara o desde la galería. Avisa si falta Bluetooth o Ubicación.",
       "color": "#00BFA5",
-      "size": 3313407,
+      "size": 3316323,
       "category": "Comunicación",
       "icon": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/icons/walkie.png",
       "developer": "Zirakusa",
@@ -855,7 +855,15 @@
         "com.zirakusa.walkie.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
       ],
       "about": "Chat y voz directa entre teléfonos cercanos, sin internet ni señal celular: de celular a celular por Bluetooth, Wi-Fi Direct o la Wi-Fi local (Nearby Connections elige lo que funcione entre los teléfonos). Es parte de la familia Zirakusa y se instala desde la Tienda.",
-      "screenshots": []
+      "screenshots": [],
+      "patches": [
+        {
+          "from": "1715f6b4e5db7999980261c1244e550d92a879ed4ef0b86602c201be8eac8865",
+          "url": "https://raw.githubusercontent.com/SiriusMagic/tienda-de-app/main/patches/walkie-1.1.0-1.2.0.parche",
+          "size": 400838,
+          "sha256": "bcce73921988537d5df85921e7016f03eefb5111da1e5fc691ad02d1262f3290"
+        }
+      ]
     },
     {
       "id": "gigas-vendedor",

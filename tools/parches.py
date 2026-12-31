@@ -65,7 +65,7 @@ def split(url):
 def old_apk(url, path):
     """El APK de una versión anterior: sigue en main, o en el último commit de su repo que lo tenía."""
     repo, name = split(url)
-    listed = subprocess.run(["gh", "api", "-X", "GET", f"repos/{repo}/commits", "-f", f"path={name}", "-f", "per_page=5", "--jq", ".[].sha"],
+    listed = subprocess.run(["gh", "api", "-X", "GET", f"repos/{repo}/commits", "-f", f"path={name}", "-f", "sha=main", "-f", "per_page=5", "--jq", ".[].sha"],
                             capture_output=True, text=True, check=True).stdout.split()
     return any(download(f"{base}{repo}/{ref}/{name}", path) for ref in ["main"] + listed for base in (MEDIA, RAW))
 
